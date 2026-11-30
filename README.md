@@ -1,11 +1,1 @@
-
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get node ceadecldlx053.nprd.caixa -o jsonpath='{.metadata.annotations}' | tr ',' '\n' | grep -iE "ip|addr|cidr"
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
+oc get events -A --field-selector reason=FailedMount 2>/dev/null | grep -i "nfsctcnprd" | awk '{print $1}' | sort | uniq -c
