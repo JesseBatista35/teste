@@ -1,1 +1,3 @@
-Falha na release do SISME (step Configura Control-M) causada por indisponibilidade do NFS nfsctcnprd.ctc.caixa (export /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME). A VM caddeapllx1790 (10.116.200.211) não conecta na porta TCP/2049 em nenhum IP do pool (192.168.224.100–107) desde ~12:57 de 30/11. É o mesmo incidente do chamado [nº do chamado do SIGCB], que afeta também vários namespaces do OKD4 NPRD. A esteira está correta; a release pode ser reexecutada após a normalização do storage.
+WO0000082496981 = ESSA W.O É DO SIMSME-ROTINAS
+
+WO0000082492950 = ESSA W.O É DO SIGCB-BACKENED
