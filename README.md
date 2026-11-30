@@ -1,9 +1,1 @@
-
-[p585600@caddeapllx1790 ~]$
-[p585600@caddeapllx1790 ~]$ for ip in 100 104; do curl -s --connect-timeout 5 --interface ens256 telnet://192.168.224.$ip:2049 </dev/null >/dev/null 2>&1; echo "ens256 -> .$ip: rc=$?"; done
-for ip in 100 104; do curl -s --connect-timeout 5 --interface ens192 telnet://192.168.224.$ip:2049 </dev/null >/dev/null 2>&1; echo "ens192 -> .$ip: rc=$?"; done
-ens256 -> .100: rc=28
-ens256 -> .104: rc=28
-ens192 -> .100: rc=28
-ens192 -> .104: rc=28
-[p585600@caddeapllx1790 ~]$
+Falha na release do SISME (step Configura Control-M) causada por indisponibilidade do NFS nfsctcnprd.ctc.caixa (export /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME). A VM caddeapllx1790 (10.116.200.211) não conecta na porta TCP/2049 em nenhum IP do pool (192.168.224.100–107) desde ~12:57 de 30/11. É o mesmo incidente do chamado [nº do chamado do SIGCB], que afeta também vários namespaces do OKD4 NPRD. A esteira está correta; a release pode ser reexecutada após a normalização do storage.
