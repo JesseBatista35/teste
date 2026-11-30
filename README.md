@@ -1,30 +1,9 @@
-Você colou os comandos do Cloud Shell no editor de Logs do portal, que só entende KQL. Como você já está dentro do Logs, apague tudo e cole só a consulta abaixo:
 
-kusto
-ContainerLogV2
-| where TimeGenerated > ago(3h)
-| where PodNamespace startswith "aks-istio"
-| where LogMessage has "gestao-canais"
-| project TimeGenerated, PodName, LogMessage
-| order by TimeGenerated desc
-| take 50
 
-Clique em Executar. Depois apague e rode esta:
+<img width="1569" height="696" alt="image" src="https://github.com/user-attachments/assets/55e722a6-7352-44ed-a94c-1dbe31fba87b" />
 
-kusto
-KubePodInventory
-| where TimeGenerated > ago(1h)
-| where Name has "gestao-canais"
-| summarize arg_max(TimeGenerated, *) by Name
-| project Namespace, Name, PodStatus, PodIp, ServiceName
 
-Se a primeira voltar vazia, rode esta para ver o que o gateway do Istio está registrando:
+<img width="1476" height="691" alt="image" src="https://github.com/user-attachments/assets/2ccbdbc3-6cab-4ebe-847d-d5d4b6b16310" />
 
-kusto
-ContainerLogV2
-| where TimeGenerated > ago(1h)
-| where PodNamespace startswith "aks-istio"
-| project TimeGenerated, PodNamespace, PodName, LogMessage
-| take 20
 
-Manda os resultados (pode ser print).
+<img width="1881" height="896" alt="image" src="https://github.com/user-attachments/assets/25313f15-dba4-46f2-8fe5-6d0b7a9b44e7" />
