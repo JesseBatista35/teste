@@ -8,7 +8,7 @@ Repos
 Files
 /
 
-SIRTA-config
+SIBDO-web-config
 Search
 
 
@@ -18,107 +18,107 @@ Search
 
 
 
-SIRTA-config
+SIBDO-web-config
 
-configuration
-vault-des
-VAULT.dat
-vaultcaixa.keystore
-vault-prd
-saida.txt
-VAULT.dat
-vaultcaixa.keystore
+httpd
+00-mpm.conf
+httpd.conf
+vhost.conf
+jboss
 jboss-custom.cli
 jboss-deployments
 jboss-modules-custom
-README.md
 standalone-full-ha.xml
 standalone.conf
-vhost.conf
+README.md
 
-SIRTA_EAP74-VM
+master
 
 /
-jboss-deployments
-jboss-deployments
+Type to find a file or folder...
+Files
+failed
 
-Edit
+Clone
 
 Contents
 History
-Compare
-Blame
 
-123
-group_id:artifact_id:version:extension
-com.ibm.mq:wmq.jmsra:9.9:rar
-oracle:ojdbc:6:jar
-Showing 11 items.
+httpd
+29 de out.
+9a4d29e5
+Deleted teste Rafael Ferreira Sampaio
+jboss
+22 de out.
+f2247802
+Alterar driver do postgresql Diego Luiz Diogenes Menezes
+README.md
+10 de nov. de 2023
+1d39e649
+Primeiro commit Rafael Augusto Soares
+Exemplo de Repositório de Configuração para JBOSS (VM)
+Esse repositório está organizado por pastas
 
-Finished loading items
+Pastas Disponíveis
+ansible
+httpd
+jboss
+so
+Para novos sistemas utilizar essa estrutura de pastas. Obs: A antiga estrutura ainda irá funcionar, mas futuramente será descontinuada
 
-Expanded
+Template JBOSS EAP
+Template de config utilizado com as aplicações Jboss em VM
 
-Searching...
+Arquivos
+/jboss/standalone-full-ha.xml (Obrigatório)
+/jboss/standalone.conf (Obrigatório)
+/jboss/jboss-deployments (Opcional)
+/jboss/jboss-custom.cli (Opcional)
+/jboss/jboss-modules-custom (Opcional)
+/jboss/configuration/custom.sh (Opcional)
+/httpd/httpd.conf (Opcional)
+/httpd/vhost.conf (Opcional)
+/httpd/00-mpm.conf (Opcional)
+/httpd/00-proxy.conf (Opcional)
+/so/etc/host-{{ ambiente }} (Opcional)
+/ansible/groups_var/{{ grupo_variavel }} (Opcional)
+/ansible/inventory/{{ grupo_inventário }} (Opcional)
+/jboss/standalone-full-ha.xml
+Arquivo responsável pelas configurações básicas do sistema com datasource, logs, system-properties, filas MQ, entre outros.
 
-Showing 9 filtered items.
+/jboss/standalone.conf
+Arquivo responsável pelas configurações iniciais do JBOSS como memoria a ser utilizada, inicialização de bibliotecas, jks, configurações de proxy entre outras.
 
-Showing 9 filtered items.
+/jboss/jboss-deployments
+Arquivo responsável por adicionar Deployments adicionais que não estão disponíveis por padrão nas imagens das VMs. Conforme descrito na WIKI
 
-Collapsed
+/jboss/jboss-custom.cli
+Arquivo responsável por executar alguma configuração adcional via jboss-cli.
 
+/jboss/jboss-modules-custom
+Arquivo responsável por adicionar Módulos adicionais que não estão disponíveis por padrão nas imagens das VMs.
 
+/jboss/configuration/custom.sh
+Arquivo responsável por executar um script customizado em bash.
 
+/httpd/httpd.conf
+O arquivo "httpd.conf" é usado para definir as diretrizes que o Apache segue ao iniciar e executar, e também fornece aos administradores de sistemas a capacidade de personalizar o comportamento do Apache para atender às suas necessidades específicas. Algumas das configurações comuns incluem a porta que o Apache escuta, o local dos arquivos de log, a configuração de virtual hosts, entre outros.
 
-esse estrutra da config ta cerrra?
+/httpd/vhost.conf
+O arquivo "vhost.conf" é responsável para customizar as configurações do apache.
 
+/httpd/00-mpm.conf
+O arquivo 00-mpm.conf é usado para configurar o MPM (Mod_Process_Management) do Apache. O MPM é responsável por gerenciar as solicitações HTTP para o servidor Apache e determinar como os processos serão gerenciados e escalados para atender a essas solicitações. O arquivo 00-mpm.conf permite que você configure o MPM do Apache para suas necessidades específicas.
 
+/httpd/00-proxy.conf
+Arquivo responsável para habilitar e desabilitar módulos especificos do proxy.
 
-[root@caddeapllx2898 deployments]#
-[root@caddeapllx2898 deployments]#
-[root@caddeapllx2898 deployments]#
-[root@caddeapllx2898 deployments]# cd /opt/jboss-eap/standalone/configuration/
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]# grep -c -E "OracleSirtaDS|jaas-sirta|SidConnectionFactory|wmq" standalone-full-ha.xml
-0
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]# ls -la standalone_xml_history/ ; ls -la *.cli *.properties 2>/dev/null
-total 224
-drwxrwxr-x 4 jboss jboss  4096 nov 30 14:50 .
-drwxrwxr-x 3 jboss jboss  4096 nov 30 14:52 ..
-drwxrwxr-x 2 jboss jboss    39 nov 30 14:50 current
-drwxrwxr-x 2 jboss jboss     6 nov 25 14:27 snapshot
--rwxrwxr-x 1 jboss jboss 29987 nov 25 14:27 standalone.boot.xml
--rwxrwxr-x 1 jboss jboss 37803 nov 25 14:27 standalone-full-ha.boot.xml
--rwxrwxr-x 1 jboss jboss 37803 nov 25 14:27 standalone-full-ha.initial.xml
--rw-r--r-- 1 jboss jboss 37803 nov 30 14:50 standalone-full-ha.last.xml
--rwxrwxr-x 1 jboss jboss 29987 nov 25 14:27 standalone.initial.xml
--rwxrwxr-x 1 jboss jboss 29987 nov 25 14:27 standalone.last.xml
--rwxrwxr-x 1 jboss jboss  711 nov 25 14:27  application-roles.properties
--rwxrwxr-x 1 jboss jboss  935 nov 25 14:27  application-users.properties
--rwxrwxr-x 1 jboss jboss 1510 nov 30 14:32  logging.properties
--rwxrwxr-x 1 jboss jboss  669 nov 25 14:27  mgmt-groups.properties
--rwxrwxr-x 1 jboss jboss 1111 nov 25 14:27  mgmt-users.properties
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]# mkdir -p /opt/jboss-eap/modules/com/oracle/main
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]# cp /opt/jboss-eap/modules/system/layers/base/oracle/main/* /opt/jboss-eap/modules/com/oracle/main/
-[root@caddeapllx2898 configuration]# chown -R jboss:jboss /opt/jboss-eap/modules/com
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]# cp wmq.jmsra-9.9.rar /opt/jboss-eap/standalone/deployments/wmq.jmsra.rar
-cp: não foi possível obter estado de 'wmq.jmsra-9.9.rar': Arquivo ou diretório inexistente
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]#
-[root@caddeapllx2898 configuration]# chown jboss:jboss /opt/jboss-eap/standalone/deployments/wmq.jmsra.rar
-chown: não foi possível acessar '/opt/jboss-eap/standalone/deployments/wmq.jmsra.rar': Arquivo ou diretório inexistente
-[root@caddeapllx2898 configuration]#
+/so/etc/host-{{ ambiente }}
+Arquivo responsável para acrescentar/modificar o arquivo de hosts do sistema operacional de acordo com o ambiente (des,tqs,hmp,prd).
+
+/ansible/groups_var/{{ grupo_variavel }}
+Arquivo responsável por alterar os grupos de variáveis para grupos específicos que contém variáveis que não se aplicam ao padrão da esteira.
+
+/ansible/inventory/{{ grupo_inventário }}
+Arquivo responsável por alterar os grupos de inventário para grupos específicos que contém invetários que não se aplicam ao padrão da esteira.
 
