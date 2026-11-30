@@ -22,3 +22,7 @@ KubePodInventory
 | where Name has "gestao-canais"
 | summarize arg_max(TimeGenerated, *) by Name
 | project Namespace, Name, PodStatus, PodIp, ServiceName'
+
+
+
+<img width="1597" height="701" alt="image" src="https://github.com/user-attachments/assets/e19c3050-d702-4df4-8164-f3c41765ba03" />
