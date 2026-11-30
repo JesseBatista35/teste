@@ -1,46 +1,603 @@
-ncaminhamento – Equipe DBA
+Após atendimento da REQ000147165037, mesmo com sucesso, os deploy's passaram a apresentar 404 apenas em DES, enquanto TQS está operante. 
 
-Assunto: Aplicações do SIDCX (DES) sem conseguir abrir conexão no banco ORAD01BC – ORA-17002
+https://github.com/caixagithub/siiga-frontend-mfe-gestao-canais/actions/runs/45892920403
 
-Banco de destino
 
-Host: cnpexdadvm01-scan8.extra.caixa.gov.br, porta 1521
-IPs SCAN: 10.116.101.25, 10.116.101.26, 10.116.101.27
-Service: ORAD01BC
-Usuário: SDCXDS01
+<img width="768" height="684" alt="Captura+de+tela+2026-11-25+171225 (1)" src="https://github.com/user-attachments/assets/239735f6-25af-4f53-b2da-14913ab7f167" />
 
-Origem
 
-Cluster OKD4 NPRD (api.nprd.caixa), namespace sidcx-des
+Skip to content
+GitHub Enterprise
+Users managed by Caixa Economica Federal
+caixagithub
+siiga-frontend-mfe-gestao-canais
+Repository navigation
+Code
+Issues
+Pull requests
+3
+ (3)
+Actions
+Projects
+Wiki
+Security and quality
+25
+ (25)
+Insights
+Settings
+CI/CD Workflow Generic
+__. #242
+All jobs
+Run details
+Annotations
+1 warning
+CI_DES / BUILD / BUILD
+succeeded 4 days ago in 4m 53s
+Search logs
+7s
+Current runner version: '2.338.2'
+Runner name: 'arc-runner-set-default-nprod-mgqst-runner-25c28'
+Runner group name: 'default'
+Machine name: 'arc-runner-set-default-nprod-mgqst-runner-25c28'
+GITHUB_TOKEN Permissions
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/create-github-app-token@v2' (SHA:fee1f7d63c2ff003460e3d139729b119787bc349)
+Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+Download action repository 'caixagithub/DevSecOps-Actions@main' (SHA:881e281c1f130e928a57673e8f437271046a902b)
+Getting action download info
+Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Getting action download info
+Download action repository 'actions/setup-python@v4' (SHA:7f4fc3e22c37d6ff65e88745f38bd3157c663f7c)
+Getting action download info
+Getting action download info
+Getting action download info
+Download action repository 'docker/setup-qemu-action@v3' (SHA:c7c53464625b32c7a7e944ae62b3e17d2b600130)
+Download action repository 'docker/setup-buildx-action@v3' (SHA:8d2750c68a42422c14e847fe6c8ac0403b4cbd6f)
+Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+Download action repository 'aws-actions/amazon-ecr-login@v2' (SHA:7290e214a610b32bc0eef81748948b6d466a8783)
+Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+Download action repository 'docker/metadata-action@v5' (SHA:c299e40c65443455700f0fdfc63efafe5b349051)
+Download action repository 'docker/build-push-action@v6' (SHA:10e90e3645eae34f1e60eeb005ba3a3d33f178e8)
+Uses: caixagithub/DevSecOps-Workflow-Jobs/.github/workflows/default-container-build-job.yaml@refs/heads/main (448d7af0f09f6f564fdd96edcdb813a7fe85d9fb)
+ Inputs
+Complete job name: CI_DES / BUILD / BUILD
+0s
+1s
+1s
+12s
+0s
+9s
+1m 1s
+0s
+3m 5s
+0s
+10s
+0s
+1s
+0s
+1s
+0s
 
-Sintoma
-Desde aproximadamente 17/11/2026, as aplicações do namespace não conseguem abrir conexões novas no banco. O erro retornado é:
 
-ORA-17002: I/O error: Socket read interrupted, Authentication lapse 0 ms
 
-Análise realizada pela esteira
 
-A conexão TCP com a porta 1521 abre normalmente nos três IPs do SCAN. O teste foi feito de dentro do pod e não há bloqueio de firewall na porta.
-Pelo trace do driver JDBC, o cliente envia o pacote de CONNECT do SQL*Net (365 bytes), mas o listener não envia nenhuma resposta. A tentativa é encerrada por timeout após cerca de 5 segundos. O erro ocorre antes da etapa de autenticação, então não se trata de usuário ou senha.
-O problema afeta três aplicações distintas, com builds e versões de Java diferentes (17 e 21), todas apontando para o mesmo banco:
-sidcx-backend-quarkus-des
-sidcx-transferegov-backend-des
-sidcx-transferegov-api-des
-A configuração de conexão (URL JDBC, usuário e service) não foi alterada. O último deploy bem-sucedido conectando ao banco foi em 16/11/2026.
+log do pod: pod
+siiga-frontend-mfe-gestao-canais-des-58558855c9-klg4f
 
-Com isso, descartamos causa na aplicação, na versão publicada e na esteira de deploy.
 
-Solicitação à equipe DBA
-Por favor, verificar:
 
-O estado dos listeners SCAN e locais do cluster cnpexdadvm01, e se o service ORAD01BC está registrado e disponível.
-No listener.log, se as tentativas de conexão vindas do OKD4 NPRD estão chegando, especialmente hoje (30/11) entre 08:40 e 11:05.
-Se o banco atingiu o limite de processes/sessions, ou se há outro motivo para o listener não estar aceitando conexões novas.
-Se houve alguma mudança (CRQ, manutenção ou patch) no banco ou nos listeners entre 16/11 e 17/11/2026.
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/11/30 14:05:39 [notice] 1#1: using the "epoll" event method
+2026/11/30 14:05:39 [notice] 1#1: nginx/1.31.10
+2026/11/30 14:05:39 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0)
+2026/11/30 14:05:39 [notice] 1#1: OS: Linux 6.8.0-1073-azure
+2026/11/30 14:05:39 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+2026/11/30 14:05:39 [notice] 1#1: start worker processes
+2026/11/30 14:05:39 [notice] 1#1: start worker process 29
+2026/11/30 14:05:39 [notice] 1#1: start worker process 30
+2026/11/30 14:05:39 [notice] 1#1: start worker process 31
+2026/11/30 14:05:39 [notice] 1#1: start worker process 32
+192.168.29.1 - - [30/Nov/2026:14:05:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:06:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:07:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:08:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:09:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:10:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:11:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:23 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:12:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:13:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:14:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:53 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:15:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:16:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:17:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:18:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:19:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:20:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:21:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:08 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:22:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:23:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:24:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:38 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:25:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:08 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:26:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:27:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:28:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:29:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:30:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:31:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:32:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:33:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:34:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:35:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:36:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:37:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:38:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:25 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:39:55 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:40:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:38 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:41:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:42:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:43:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:44:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:38 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:45:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:25 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:46:55 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:47:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:48:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:49:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:50:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:51:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:52:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:53:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:54:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:23 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:55:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:56:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:23 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:57:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:25 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:58:55 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:14:59:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:00:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:01:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:10 +0000] "GET / HTTP/1.1" 200 112944 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:02:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:03:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:38 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:04:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:40 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:05:55 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:10 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:23 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:25 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:38 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:40 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:53 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:06:55 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:07:08 +0000] "GET / HTTP/1.1" 200 65536 "-" "kube-probe/1.35" "-"
+192.168.29.1 - - [30/Nov/2026:15:07:10 +0000] "GET / HTTP/1.1" 200 127165 "-" "kube-probe/1.35" "-"
 
-Caso o banco e os listeners estejam normais
-Se as conexões vindas do OKD4 NPRD não aparecerem no listener.log, o tráfego está sendo interrompido no caminho de rede (por exemplo, inspeção de SQL*Net em firewall ou IPS). Nesse caso, solicitamos que a demanda seja encaminhada à equipe de Redes, com as informações de origem e destino acima.
-
-Fico à disposição para repetir os testes a partir dos pods.
-
-Jessé Batista – CESTI / Esteiras DevOps DES/TQS
