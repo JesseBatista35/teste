@@ -1,17 +1,328 @@
-
-[root@caddeapllx2898 p585600]# ls -la /opt/jboss-eap/standalone/deployments/
-total 90964
-drwxrwxr-x 2 jboss jboss       55 nov 30 15:32 .
-drwxrwxr-x 8 jboss jboss       91 nov 25 14:27 ..
--rwxrw-rw- 1 jboss jboss 93140146 nov 30 15:32 sirta-ear.ear
--rw-r--r-- 1 jboss jboss     3836 nov 30 15:32 sirta-ear.ear.failed
-[root@caddeapllx2898 p585600]# ls -la --time-style=full-iso /opt/jboss-eap/standalone/configuration/standalone-full-ha.xml
--rwxrwxr-x 1 jboss jboss 37803 2026-11-25 14:27:37.000000000 -0300 /opt/jboss-eap/standalone/configuration/standalone-full-ha.xml
-[root@caddeapllx2898 p585600]#
-[root@caddeapllx2898 p585600]#
-[root@caddeapllx2898 p585600]#
-[root@caddeapllx2898 p585600]# ls -la --time-style=full-iso /opt/jboss-eap/standalone/configuration/standalone-full-ha.xml
--rwxrwxr-x 1 jboss jboss 37803 2026-11-25 14:27:37.000000000 -0300 /opt/jboss-eap/standalone/configuration/standalone-full-ha.xml
-[root@caddeapllx2898 p585600]# grep -c -E "OracleSirtaDS|jaas-sirta|SidConnectionFactory" /opt/jboss-eap/standalone/configuration/standalone-full-ha.xml
-0
-[root@caddeapllx2898 p585600]#
+2026-11-30T18:31:23.4688880Z ##[section]Starting: Deploy Config no JBOSS
+2026-11-30T18:31:23.4692348Z ==============================================================================
+2026-11-30T18:31:23.4692428Z Task         : Bash
+2026-11-30T18:31:23.4692590Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-11-30T18:31:23.4692669Z Version      : 3.227.0
+2026-11-30T18:31:23.4692713Z Author       : Microsoft Corporation
+2026-11-30T18:31:23.4692762Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-11-30T18:31:23.4692849Z ==============================================================================
+2026-11-30T18:31:24.4187809Z Generating script.
+2026-11-30T18:31:24.4200490Z ========================== Starting Command Output ===========================
+2026-11-30T18:31:24.4208865Z [command]/bin/bash /opt/ads-agent/_work/_temp/3b024c03-de2c-4509-bd90-cc96544dc7a4.sh
+2026-11-30T18:31:24.4335093Z /opt/ads-agent/_work/_temp/3b024c03-de2c-4509-bd90-cc96544dc7a4.sh: line 2: quantidade_vm: comando não encontrado
+2026-11-30T18:31:24.4359553Z /opt/ads-agent/_work/_temp/3b024c03-de2c-4509-bd90-cc96544dc7a4.sh: line 2: USE_WMQ: comando não encontrado
+2026-11-30T18:31:26.7847340Z 
+2026-11-30T18:31:26.7847897Z PLAY [local] *******************************************************************
+2026-11-30T18:31:26.8160137Z 
+2026-11-30T18:31:26.8160480Z PLAY [Configurando o DNS] ******************************************************
+2026-11-30T18:31:27.0219387Z 
+2026-11-30T18:31:27.0219937Z PLAY [local] *******************************************************************
+2026-11-30T18:31:27.0254764Z 
+2026-11-30T18:31:27.0255209Z PLAY [Verificando serviços] ****************************************************
+2026-11-30T18:31:27.0353324Z 
+2026-11-30T18:31:27.0353613Z PLAY [Configuração LDAP] *******************************************************
+2026-11-30T18:31:27.0401146Z [WARNING]: Found variable using reserved name: when
+2026-11-30T18:31:27.0406684Z 
+2026-11-30T18:31:27.0407119Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:27.0799702Z 
+2026-11-30T18:31:27.0800323Z PLAY [Stack Jboss] *************************************************************
+2026-11-30T18:31:27.1038131Z Monday 30 November 2026  15:31:27 -0300 (0:00:00.379)       0:00:00.379 ******* 
+2026-11-30T18:31:27.5603624Z 
+2026-11-30T18:31:27.5604528Z TASK [Verifica ser o Jboss já foi instalado] ***********************************
+2026-11-30T18:31:27.5605548Z [DEPRECATION WARNING]: Distribution rhel 9.9 on host 
+2026-11-30T18:31:27.5605788Z caddeapllx2898.agil.nprd.caixa.gov.br should use /usr/libexec/platform-python, 
+2026-11-30T18:31:27.5605976Z but is using /usr/bin/python for backward compatibility with prior Ansible 
+2026-11-30T18:31:27.5606140Z releases. A future Ansible release will default to using the discovered 
+2026-11-30T18:31:27.5606305Z platform python for this host. See https://docs.ansible.com/ansible/2.9/referen
+2026-11-30T18:31:27.5606473Z ce_appendices/interpreter_discovery.html for more information. This feature 
+2026-11-30T18:31:27.5606662Z will be removed in version 2.12. Deprecation warnings can be disabled by 
+2026-11-30T18:31:27.5606813Z setting deprecation_warnings=False in ansible.cfg.
+2026-11-30T18:31:27.5640537Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:27.5640722Z 
+2026-11-30T18:31:27.5640942Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:27.5719928Z Monday 30 November 2026  15:31:27 -0300 (0:00:00.468)       0:00:00.848 ******* 
+2026-11-30T18:31:28.0210524Z 
+2026-11-30T18:31:28.0211071Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
+2026-11-30T18:31:28.0211245Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:28.0254182Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.453)       0:00:01.301 ******* 
+2026-11-30T18:31:28.0738286Z included: /opt/ads-agent/_work/r13920/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx2898.agil.nprd.caixa.gov.br
+2026-11-30T18:31:28.0788018Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.053)       0:00:01.355 ******* 
+2026-11-30T18:31:28.1373859Z 
+2026-11-30T18:31:28.1374569Z TASK [nfs : Criar variáveis] ***************************************************
+2026-11-30T18:31:28.1375137Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:28.1427869Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.064)       0:00:01.419 ******* 
+2026-11-30T18:31:28.7006722Z 
+2026-11-30T18:31:28.7007424Z TASK [nfs : Coletar variáveis de ambiente] *************************************
+2026-11-30T18:31:28.7009475Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:28.7044869Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.561)       0:00:01.980 ******* 
+2026-11-30T18:31:28.7497935Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.045)       0:00:02.025 ******* 
+2026-11-30T18:31:28.8091708Z 
+2026-11-30T18:31:28.8092425Z TASK [nfs : Criar variáveis] ***************************************************
+2026-11-30T18:31:28.8092645Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:28.8145288Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.064)       0:00:02.090 ******* 
+2026-11-30T18:31:28.8595576Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.044)       0:00:02.135 ******* 
+2026-11-30T18:31:28.9033598Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.043)       0:00:02.179 ******* 
+2026-11-30T18:31:28.9455988Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.042)       0:00:02.221 ******* 
+2026-11-30T18:31:28.9889175Z Monday 30 November 2026  15:31:28 -0300 (0:00:00.043)       0:00:02.265 ******* 
+2026-11-30T18:31:29.0331050Z Monday 30 November 2026  15:31:29 -0300 (0:00:00.044)       0:00:02.309 ******* 
+2026-11-30T18:31:29.0774027Z Monday 30 November 2026  15:31:29 -0300 (0:00:00.044)       0:00:02.353 ******* 
+2026-11-30T18:31:29.1252413Z Monday 30 November 2026  15:31:29 -0300 (0:00:00.047)       0:00:02.401 ******* 
+2026-11-30T18:31:29.1687694Z Monday 30 November 2026  15:31:29 -0300 (0:00:00.043)       0:00:02.444 ******* 
+2026-11-30T18:31:29.2127987Z 
+2026-11-30T18:31:29.2128833Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:29.2173806Z 
+2026-11-30T18:31:29.2174378Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:29.2216635Z Monday 30 November 2026  15:31:29 -0300 (0:00:00.053)       0:00:02.497 ******* 
+2026-11-30T18:31:30.0995914Z 
+2026-11-30T18:31:30.0996479Z TASK [Gathering Facts] *********************************************************
+2026-11-30T18:31:30.1164513Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:30.1164942Z Monday 30 November 2026  15:31:30 -0300 (0:00:00.894)       0:00:03.392 ******* 
+2026-11-30T18:31:31.5596297Z 
+2026-11-30T18:31:31.5596967Z TASK [Gerando fatos de servicos] ***********************************************
+2026-11-30T18:31:31.5597190Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:31.6069161Z Monday 30 November 2026  15:31:31 -0300 (0:00:01.490)       0:00:04.883 ******* 
+2026-11-30T18:31:31.6675117Z 
+2026-11-30T18:31:31.6675505Z TASK [Gerando lista de units jboss] ********************************************
+2026-11-30T18:31:31.6675702Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:31.6929776Z Monday 30 November 2026  15:31:31 -0300 (0:00:00.086)       0:00:04.969 ******* 
+2026-11-30T18:31:31.7593056Z Monday 30 November 2026  15:31:31 -0300 (0:00:00.066)       0:00:05.035 ******* 
+2026-11-30T18:31:31.7722499Z 
+2026-11-30T18:31:31.7723105Z PLAY [Copiando deployments adicionais] *****************************************
+2026-11-30T18:31:31.7993672Z Monday 30 November 2026  15:31:31 -0300 (0:00:00.040)       0:00:05.075 ******* 
+2026-11-30T18:31:31.8552086Z 
+2026-11-30T18:31:31.8553024Z TASK [Cria variável build_repository_name] *************************************
+2026-11-30T18:31:31.8553236Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:31.8817887Z Monday 30 November 2026  15:31:31 -0300 (0:00:00.082)       0:00:05.157 ******* 
+2026-11-30T18:31:31.9409139Z 
+2026-11-30T18:31:31.9409593Z TASK [Buscando diretorio de config] ********************************************
+2026-11-30T18:31:31.9409757Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:31.9657790Z Monday 30 November 2026  15:31:31 -0300 (0:00:00.084)       0:00:05.241 ******* 
+2026-11-30T18:31:32.0212674Z 
+2026-11-30T18:31:32.0213203Z TASK [Buscando diretorio de config] ********************************************
+2026-11-30T18:31:32.0213371Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:32.0534933Z Monday 30 November 2026  15:31:32 -0300 (0:00:00.087)       0:00:05.329 ******* 
+2026-11-30T18:31:32.6780664Z 
+2026-11-30T18:31:32.6781226Z TASK [Create a symbolic link] **************************************************
+2026-11-30T18:31:32.6781862Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:33.0879563Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:33.1191286Z Monday 30 November 2026  15:31:33 -0300 (0:00:01.065)       0:00:06.395 ******* 
+2026-11-30T18:31:33.7694675Z 
+2026-11-30T18:31:33.7695251Z TASK [Verifica se o arquivo  existe] *******************************************
+2026-11-30T18:31:33.7695670Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:34.1307805Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:34.1599590Z Monday 30 November 2026  15:31:34 -0300 (0:00:01.040)       0:00:07.435 ******* 
+2026-11-30T18:31:34.2129600Z 
+2026-11-30T18:31:34.2130056Z PLAY [Copiando modules adicionais] *********************************************
+2026-11-30T18:31:34.2398035Z Monday 30 November 2026  15:31:34 -0300 (0:00:00.079)       0:00:07.515 ******* 
+2026-11-30T18:31:34.2952459Z 
+2026-11-30T18:31:34.2953133Z TASK [Cria variável build_repository_name] *************************************
+2026-11-30T18:31:34.2953313Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:34.3206428Z Monday 30 November 2026  15:31:34 -0300 (0:00:00.080)       0:00:07.596 ******* 
+2026-11-30T18:31:34.3764121Z 
+2026-11-30T18:31:34.3764701Z TASK [Buscando diretorio de config] ********************************************
+2026-11-30T18:31:34.3764876Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:34.4017644Z Monday 30 November 2026  15:31:34 -0300 (0:00:00.081)       0:00:07.677 ******* 
+2026-11-30T18:31:34.4540034Z 
+2026-11-30T18:31:34.4540564Z TASK [Buscando diretorio de config] ********************************************
+2026-11-30T18:31:34.4540806Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:34.4836577Z Monday 30 November 2026  15:31:34 -0300 (0:00:00.081)       0:00:07.759 ******* 
+2026-11-30T18:31:34.9353850Z 
+2026-11-30T18:31:34.9354491Z TASK [Create a directory] ******************************************************
+2026-11-30T18:31:34.9354975Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:36.3749338Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:36.4060213Z Monday 30 November 2026  15:31:36 -0300 (0:00:01.922)       0:00:09.682 ******* 
+2026-11-30T18:31:36.8540369Z 
+2026-11-30T18:31:36.8540869Z TASK [Verifica se o arquivo  existe] *******************************************
+2026-11-30T18:31:36.8541350Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:37.2534880Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:37.2800787Z Monday 30 November 2026  15:31:37 -0300 (0:00:00.874)       0:00:10.556 ******* 
+2026-11-30T18:31:37.3330095Z 
+2026-11-30T18:31:37.3331009Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:37.3609841Z Monday 30 November 2026  15:31:37 -0300 (0:00:00.080)       0:00:10.637 ******* 
+2026-11-30T18:31:37.4214773Z 
+2026-11-30T18:31:37.4215355Z TASK [Setando a versão do Jboss] ***********************************************
+2026-11-30T18:31:37.4215535Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:37.4468123Z Monday 30 November 2026  15:31:37 -0300 (0:00:00.085)       0:00:10.723 ******* 
+2026-11-30T18:31:37.5032653Z 
+2026-11-30T18:31:37.5033121Z TASK [Cria variável build_repository_name_tfs] *********************************
+2026-11-30T18:31:37.5033287Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:37.5291092Z Monday 30 November 2026  15:31:37 -0300 (0:00:00.082)       0:00:10.805 ******* 
+2026-11-30T18:31:37.5880640Z 
+2026-11-30T18:31:37.5881249Z TASK [Buscando diretorio de config] ********************************************
+2026-11-30T18:31:37.5881503Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:37.6139510Z Monday 30 November 2026  15:31:37 -0300 (0:00:00.084)       0:00:10.890 ******* 
+2026-11-30T18:31:38.1572293Z 
+2026-11-30T18:31:38.1572789Z TASK [Copy common_start.sh] ****************************************************
+2026-11-30T18:31:38.1573037Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:38.1829936Z Monday 30 November 2026  15:31:38 -0300 (0:00:00.569)       0:00:11.459 ******* 
+2026-11-30T18:31:38.9884477Z 
+2026-11-30T18:31:38.9885027Z TASK [Copy template script] ****************************************************
+2026-11-30T18:31:38.9885203Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:39.0146338Z Monday 30 November 2026  15:31:39 -0300 (0:00:00.831)       0:00:12.290 ******* 
+2026-11-30T18:31:39.6866054Z 
+2026-11-30T18:31:39.6866599Z TASK [JBoss systemd wrapper for sysvinit script mode domain] *******************
+2026-11-30T18:31:39.6866769Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:39.7132878Z Monday 30 November 2026  15:31:39 -0300 (0:00:00.698)       0:00:12.989 ******* 
+2026-11-30T18:31:40.4300382Z 
+2026-11-30T18:31:40.4301523Z TASK [Realiza copia do arquivo de Trust Store] *********************************
+2026-11-30T18:31:40.4301853Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:40.4567916Z Monday 30 November 2026  15:31:40 -0300 (0:00:00.743)       0:00:13.732 ******* 
+2026-11-30T18:31:40.5269510Z Monday 30 November 2026  15:31:40 -0300 (0:00:00.070)       0:00:13.803 ******* 
+2026-11-30T18:31:40.6108976Z Monday 30 November 2026  15:31:40 -0300 (0:00:00.083)       0:00:13.886 ******* 
+2026-11-30T18:31:41.0800009Z 
+2026-11-30T18:31:41.0801042Z TASK [Check directory configuration exists] ************************************
+2026-11-30T18:31:41.0801514Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:41.4824831Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:41.5108150Z Monday 30 November 2026  15:31:41 -0300 (0:00:00.899)       0:00:14.786 ******* 
+2026-11-30T18:31:41.5926919Z Monday 30 November 2026  15:31:41 -0300 (0:00:00.081)       0:00:14.868 ******* 
+2026-11-30T18:31:42.0235389Z 
+2026-11-30T18:31:42.0236195Z TASK [Get standalone-full-ha.xml status] ***************************************
+2026-11-30T18:31:42.0236602Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:42.4489768Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:42.4754722Z Monday 30 November 2026  15:31:42 -0300 (0:00:00.882)       0:00:15.751 ******* 
+2026-11-30T18:31:42.5576295Z Monday 30 November 2026  15:31:42 -0300 (0:00:00.082)       0:00:15.833 ******* 
+2026-11-30T18:31:43.0002486Z 
+2026-11-30T18:31:43.0003216Z TASK [Get standalone-ha.xml status] ********************************************
+2026-11-30T18:31:43.0003810Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:43.3662379Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:43.3928818Z Monday 30 November 2026  15:31:43 -0300 (0:00:00.835)       0:00:16.668 ******* 
+2026-11-30T18:31:43.4730222Z Monday 30 November 2026  15:31:43 -0300 (0:00:00.080)       0:00:16.748 ******* 
+2026-11-30T18:31:43.8987059Z 
+2026-11-30T18:31:43.8987614Z TASK [Get standalone.xml status] ***********************************************
+2026-11-30T18:31:43.8988035Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:44.2710640Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:44.2975910Z Monday 30 November 2026  15:31:44 -0300 (0:00:00.824)       0:00:17.573 ******* 
+2026-11-30T18:31:44.3769619Z Monday 30 November 2026  15:31:44 -0300 (0:00:00.079)       0:00:17.653 ******* 
+2026-11-30T18:31:44.8218837Z 
+2026-11-30T18:31:44.8219425Z TASK [Get standalone.conf status] **********************************************
+2026-11-30T18:31:44.8219862Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:45.2030397Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/jboss)
+2026-11-30T18:31:45.2285133Z Monday 30 November 2026  15:31:45 -0300 (0:00:00.851)       0:00:18.504 ******* 
+2026-11-30T18:31:45.3060685Z Monday 30 November 2026  15:31:45 -0300 (0:00:00.077)       0:00:18.582 ******* 
+2026-11-30T18:31:45.9411243Z 
+2026-11-30T18:31:45.9411961Z TASK [Restart Zabbix] **********************************************************
+2026-11-30T18:31:45.9412431Z fatal: [caddeapllx2898.agil.nprd.caixa.gov.br]: FAILED! => {"changed": false, "msg": "Could not find the requested service zabbix-agent: host"}
+2026-11-30T18:31:45.9412629Z ...ignoring
+2026-11-30T18:31:45.9668338Z Monday 30 November 2026  15:31:45 -0300 (0:00:00.660)       0:00:19.243 ******* 
+2026-11-30T18:31:46.0333160Z Monday 30 November 2026  15:31:46 -0300 (0:00:00.066)       0:00:19.309 ******* 
+2026-11-30T18:31:46.0682331Z [WARNING]: conditional statements should not include jinja2 templating
+2026-11-30T18:31:46.0682774Z delimiters such as {{ }} or {% %}. Found: {{ lookup('env','HSM') |
+2026-11-30T18:31:46.0682960Z default('false', true) | bool }}
+2026-11-30T18:31:46.0777563Z Monday 30 November 2026  15:31:46 -0300 (0:00:00.044)       0:00:19.353 ******* 
+2026-11-30T18:31:52.7729523Z 
+2026-11-30T18:31:52.7730517Z RUNNING HANDLER [Restart Jboss] ************************************************
+2026-11-30T18:31:52.7730768Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:52.7764460Z 
+2026-11-30T18:31:52.7764752Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:52.7799375Z 
+2026-11-30T18:31:52.7799639Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:52.7830383Z 
+2026-11-30T18:31:52.7830581Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:52.8088174Z Monday 30 November 2026  15:31:52 -0300 (0:00:06.730)       0:00:26.084 ******* 
+2026-11-30T18:31:52.8662746Z 
+2026-11-30T18:31:52.8663380Z TASK [Cria variável build_repository_name] *************************************
+2026-11-30T18:31:52.8663548Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:52.8915162Z Monday 30 November 2026  15:31:52 -0300 (0:00:00.082)       0:00:26.167 ******* 
+2026-11-30T18:31:52.9476205Z 
+2026-11-30T18:31:52.9476737Z TASK [Buscando diretorio de config] ********************************************
+2026-11-30T18:31:52.9476917Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:52.9772007Z Monday 30 November 2026  15:31:52 -0300 (0:00:00.085)       0:00:26.253 ******* 
+2026-11-30T18:31:53.4198359Z 
+2026-11-30T18:31:53.4199069Z TASK [Verifica se o arquivo {{ item }}/etc/hosts-{{ sistema_ambiente }} existe] ***
+2026-11-30T18:31:53.4199709Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config)
+2026-11-30T18:31:53.7881779Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br] => (item=/opt/ads-agent/_work/r13920/a/_SIRTA-legado-esteira-config/so)
+2026-11-30T18:31:53.8147567Z Monday 30 November 2026  15:31:53 -0300 (0:00:00.837)       0:00:27.090 ******* 
+2026-11-30T18:31:53.8676183Z 
+2026-11-30T18:31:53.8677063Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:53.8955941Z Monday 30 November 2026  15:31:53 -0300 (0:00:00.080)       0:00:27.171 ******* 
+2026-11-30T18:31:54.1421873Z 
+2026-11-30T18:31:54.1422643Z TASK [Verifica se o arquivo /opt/jboss-eap/standalone/configuration/custom.sh existe] ***
+2026-11-30T18:31:54.1422845Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:54.1682024Z Monday 30 November 2026  15:31:54 -0300 (0:00:00.272)       0:00:27.444 ******* 
+2026-11-30T18:31:54.2367124Z Monday 30 November 2026  15:31:54 -0300 (0:00:00.068)       0:00:27.512 ******* 
+2026-11-30T18:31:54.4844981Z 
+2026-11-30T18:31:54.4845544Z TASK [Verifica se o arquivo /opt/batch/config/configuration/custom.sh existe] ***
+2026-11-30T18:31:54.4845712Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T18:31:54.5104081Z Monday 30 November 2026  15:31:54 -0300 (0:00:00.273)       0:00:27.786 ******* 
+2026-11-30T18:31:54.5518966Z 
+2026-11-30T18:31:54.5519565Z PLAY [local] *******************************************************************
+2026-11-30T18:31:54.5546292Z [WARNING]: Could not match supplied host pattern, ignoring: instance_restart
+2026-11-30T18:31:54.5549833Z 
+2026-11-30T18:31:54.5550219Z PLAY [instance_restart] ********************************************************
+2026-11-30T18:31:54.5550392Z skipping: no hosts matched
+2026-11-30T18:31:54.5553177Z [WARNING]: Could not match supplied host pattern, ignoring: machine_reboot
+2026-11-30T18:31:54.5559168Z 
+2026-11-30T18:31:54.5559330Z PLAY [machine_reboot] **********************************************************
+2026-11-30T18:31:54.5559719Z skipping: no hosts matched
+2026-11-30T18:31:54.5565818Z 
+2026-11-30T18:31:54.5566094Z PLAY [local] *******************************************************************
+2026-11-30T18:31:54.5589635Z [WARNING]: Could not match supplied host pattern, ignoring: instance_stop
+2026-11-30T18:31:54.5593892Z 
+2026-11-30T18:31:54.5594146Z PLAY [instance_stop] ***********************************************************
+2026-11-30T18:31:54.5594393Z skipping: no hosts matched
+2026-11-30T18:31:54.5598221Z 
+2026-11-30T18:31:54.5598371Z PLAY [machine_reboot] **********************************************************
+2026-11-30T18:31:54.5598515Z skipping: no hosts matched
+2026-11-30T18:31:54.5619929Z 
+2026-11-30T18:31:54.5620141Z PLAY [local] *******************************************************************
+2026-11-30T18:31:54.5642218Z [WARNING]: Could not match supplied host pattern, ignoring: escopo_execucao
+2026-11-30T18:31:54.5645956Z 
+2026-11-30T18:31:54.5646257Z PLAY [Executar o Start do Sirot Connector no escopo definido] ******************
+2026-11-30T18:31:54.5646454Z skipping: no hosts matched
+2026-11-30T18:31:54.5652870Z 
+2026-11-30T18:31:54.5653097Z PLAY [local] *******************************************************************
+2026-11-30T18:31:54.5681824Z 
+2026-11-30T18:31:54.5682072Z PLAY [Executar o Stop do Sirot Connector] **************************************
+2026-11-30T18:31:54.5682217Z skipping: no hosts matched
+2026-11-30T18:31:54.5688695Z 
+2026-11-30T18:31:54.5688927Z PLAY [Configura TSM] ***********************************************************
+2026-11-30T18:31:54.5717969Z 
+2026-11-30T18:31:54.5718151Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.5742861Z 
+2026-11-30T18:31:54.5743196Z PLAY [Configura Control-M] *****************************************************
+2026-11-30T18:31:54.5780125Z 
+2026-11-30T18:31:54.5780328Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.5822823Z 
+2026-11-30T18:31:54.5823057Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.5870014Z 
+2026-11-30T18:31:54.5870237Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.5912941Z 
+2026-11-30T18:31:54.5913134Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.5943211Z 
+2026-11-30T18:31:54.5943437Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.5971337Z 
+2026-11-30T18:31:54.5971501Z PLAY [localhost] ***************************************************************
+2026-11-30T18:31:54.6002718Z 
+2026-11-30T18:31:54.6002992Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.6065125Z 
+2026-11-30T18:31:54.6065778Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.6105131Z 
+2026-11-30T18:31:54.6105583Z PLAY [jboss] *******************************************************************
+2026-11-30T18:31:54.6141615Z 
+2026-11-30T18:31:54.6142079Z PLAY RECAP *********************************************************************
+2026-11-30T18:31:54.6142577Z caddeapllx2898.agil.nprd.caixa.gov.br : ok=38   changed=6    unreachable=0    failed=0    skipped=26   rescued=0    ignored=1   
+2026-11-30T18:31:54.6142689Z 
+2026-11-30T18:31:54.6143683Z Monday 30 November 2026  15:31:54 -0300 (0:00:00.104)       0:00:27.890 ******* 
+2026-11-30T18:31:54.6143873Z =============================================================================== 
+2026-11-30T18:31:54.6148812Z Restart Jboss ----------------------------------------------------------- 6.73s
+2026-11-30T18:31:54.6149184Z Create a directory ------------------------------------------------------ 1.92s
+2026-11-30T18:31:54.6149425Z Gerando fatos de servicos ----------------------------------------------- 1.49s
+2026-11-30T18:31:54.6149702Z Create a symbolic link -------------------------------------------------- 1.07s
+2026-11-30T18:31:54.6150014Z Verifica se o arquivo  existe ------------------------------------------- 1.04s
+2026-11-30T18:31:54.6150315Z Check directory configuration exists ------------------------------------ 0.90s
+2026-11-30T18:31:54.6150613Z Gathering Facts --------------------------------------------------------- 0.89s
+2026-11-30T18:31:54.6150914Z Get standalone-full-ha.xml status --------------------------------------- 0.88s
+2026-11-30T18:31:54.6151373Z Verifica se o arquivo  existe ------------------------------------------- 0.87s
+2026-11-30T18:31:54.6151687Z Get standalone.conf status ---------------------------------------------- 0.85s
+2026-11-30T18:31:54.6151931Z Verifica se o arquivo {{ item }}/etc/hosts-{{ sistema_ambiente }} existe --- 0.84s
+2026-11-30T18:31:54.6152167Z Get standalone-ha.xml status -------------------------------------------- 0.84s
+2026-11-30T18:31:54.6152396Z Copy template script ---------------------------------------------------- 0.83s
+2026-11-30T18:31:54.6154852Z Get standalone.xml status ----------------------------------------------- 0.82s
+2026-11-30T18:31:54.6155135Z Realiza copia do arquivo de Trust Store --------------------------------- 0.74s
+2026-11-30T18:31:54.6155372Z JBoss systemd wrapper for sysvinit script mode domain ------------------- 0.70s
+2026-11-30T18:31:54.6155618Z Restart Zabbix ---------------------------------------------------------- 0.66s
+2026-11-30T18:31:54.6155847Z Copy common_start.sh ---------------------------------------------------- 0.57s
+2026-11-30T18:31:54.6156087Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.56s
+2026-11-30T18:31:54.6156316Z Verifica ser o Jboss já foi instalado ----------------------------------- 0.47s
+2026-11-30T18:31:54.6156730Z Playbook run took 0 days, 0 hours, 0 minutes, 27 seconds
+2026-11-30T18:31:54.6883057Z ##[section]Finishing: Deploy Config no JBOSS
