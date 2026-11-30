@@ -1,124 +1,202 @@
-Skip to main content
-projetos
-/
-Caixa
-/
-Repos
-/
-Files
-/
-
-SIBDO-web-config
-Search
-
-
-
-
-
-
-
-
-SIBDO-web-config
-
-httpd
-00-mpm.conf
-httpd.conf
-vhost.conf
-jboss
-jboss-custom.cli
-jboss-deployments
-jboss-modules-custom
-standalone-full-ha.xml
-standalone.conf
-README.md
-
-master
-
-/
-Type to find a file or folder...
-Files
-failed
-
-Clone
-
-Contents
-History
-
-httpd
-29 de out.
-9a4d29e5
-Deleted teste Rafael Ferreira Sampaio
-jboss
-22 de out.
-f2247802
-Alterar driver do postgresql Diego Luiz Diogenes Menezes
-README.md
-10 de nov. de 2023
-1d39e649
-Primeiro commit Rafael Augusto Soares
-Exemplo de Repositório de Configuração para JBOSS (VM)
-Esse repositório está organizado por pastas
-
-Pastas Disponíveis
-ansible
-httpd
-jboss
-so
-Para novos sistemas utilizar essa estrutura de pastas. Obs: A antiga estrutura ainda irá funcionar, mas futuramente será descontinuada
-
-Template JBOSS EAP
-Template de config utilizado com as aplicações Jboss em VM
-
-Arquivos
-/jboss/standalone-full-ha.xml (Obrigatório)
-/jboss/standalone.conf (Obrigatório)
-/jboss/jboss-deployments (Opcional)
-/jboss/jboss-custom.cli (Opcional)
-/jboss/jboss-modules-custom (Opcional)
-/jboss/configuration/custom.sh (Opcional)
-/httpd/httpd.conf (Opcional)
-/httpd/vhost.conf (Opcional)
-/httpd/00-mpm.conf (Opcional)
-/httpd/00-proxy.conf (Opcional)
-/so/etc/host-{{ ambiente }} (Opcional)
-/ansible/groups_var/{{ grupo_variavel }} (Opcional)
-/ansible/inventory/{{ grupo_inventário }} (Opcional)
-/jboss/standalone-full-ha.xml
-Arquivo responsável pelas configurações básicas do sistema com datasource, logs, system-properties, filas MQ, entre outros.
-
-/jboss/standalone.conf
-Arquivo responsável pelas configurações iniciais do JBOSS como memoria a ser utilizada, inicialização de bibliotecas, jks, configurações de proxy entre outras.
-
-/jboss/jboss-deployments
-Arquivo responsável por adicionar Deployments adicionais que não estão disponíveis por padrão nas imagens das VMs. Conforme descrito na WIKI
-
-/jboss/jboss-custom.cli
-Arquivo responsável por executar alguma configuração adcional via jboss-cli.
-
-/jboss/jboss-modules-custom
-Arquivo responsável por adicionar Módulos adicionais que não estão disponíveis por padrão nas imagens das VMs.
-
-/jboss/configuration/custom.sh
-Arquivo responsável por executar um script customizado em bash.
-
-/httpd/httpd.conf
-O arquivo "httpd.conf" é usado para definir as diretrizes que o Apache segue ao iniciar e executar, e também fornece aos administradores de sistemas a capacidade de personalizar o comportamento do Apache para atender às suas necessidades específicas. Algumas das configurações comuns incluem a porta que o Apache escuta, o local dos arquivos de log, a configuração de virtual hosts, entre outros.
-
-/httpd/vhost.conf
-O arquivo "vhost.conf" é responsável para customizar as configurações do apache.
-
-/httpd/00-mpm.conf
-O arquivo 00-mpm.conf é usado para configurar o MPM (Mod_Process_Management) do Apache. O MPM é responsável por gerenciar as solicitações HTTP para o servidor Apache e determinar como os processos serão gerenciados e escalados para atender a essas solicitações. O arquivo 00-mpm.conf permite que você configure o MPM do Apache para suas necessidades específicas.
-
-/httpd/00-proxy.conf
-Arquivo responsável para habilitar e desabilitar módulos especificos do proxy.
-
-/so/etc/host-{{ ambiente }}
-Arquivo responsável para acrescentar/modificar o arquivo de hosts do sistema operacional de acordo com o ambiente (des,tqs,hmp,prd).
-
-/ansible/groups_var/{{ grupo_variavel }}
-Arquivo responsável por alterar os grupos de variáveis para grupos específicos que contém variáveis que não se aplicam ao padrão da esteira.
-
-/ansible/inventory/{{ grupo_inventário }}
-Arquivo responsável por alterar os grupos de inventário para grupos específicos que contém invetários que não se aplicam ao padrão da esteira.
-
+2026-11-30T17:26:38.7080446Z ##[section]Starting: Check Deployments [JBOSS]
+2026-11-30T17:26:38.7083589Z ==============================================================================
+2026-11-30T17:26:38.7083678Z Task         : Bash
+2026-11-30T17:26:38.7083722Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-11-30T17:26:38.7083793Z Version      : 3.227.0
+2026-11-30T17:26:38.7083836Z Author       : Microsoft Corporation
+2026-11-30T17:26:38.7083885Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-11-30T17:26:38.7083966Z ==============================================================================
+2026-11-30T17:26:39.6877275Z Generating script.
+2026-11-30T17:26:39.6886348Z Script contents:
+2026-11-30T17:26:39.6887130Z ansible-playbook /opt/ads-agent/_work/r18544/a/esteira-jboss-vm-v2/site.yml --tags check_deployments -e sistema_ambiente=des -e sistema_nome=sirta-legado-esteira -e site=ctc_nprd
+2026-11-30T17:26:39.6892034Z ========================== Starting Command Output ===========================
+2026-11-30T17:26:39.6900927Z [command]/bin/bash /opt/ads-agent/_work/_temp/cadfb180-66d6-4747-adb7-b9e2d3424616.sh
+2026-11-30T17:26:41.9513565Z 
+2026-11-30T17:26:41.9514113Z PLAY [local] *******************************************************************
+2026-11-30T17:26:41.9828924Z 
+2026-11-30T17:26:41.9829439Z PLAY [Configurando o DNS] ******************************************************
+2026-11-30T17:26:42.1972980Z 
+2026-11-30T17:26:42.1973452Z PLAY [local] *******************************************************************
+2026-11-30T17:26:42.2009201Z 
+2026-11-30T17:26:42.2009827Z PLAY [Verificando serviços] ****************************************************
+2026-11-30T17:26:42.2100646Z 
+2026-11-30T17:26:42.2101409Z PLAY [Configuração LDAP] *******************************************************
+2026-11-30T17:26:42.2143350Z [WARNING]: Found variable using reserved name: when
+2026-11-30T17:26:42.2147121Z 
+2026-11-30T17:26:42.2147469Z PLAY [jboss] *******************************************************************
+2026-11-30T17:26:42.2546660Z 
+2026-11-30T17:26:42.2547245Z PLAY [Stack Jboss] *************************************************************
+2026-11-30T17:26:42.2773539Z Monday 30 November 2026  14:26:42 -0300 (0:00:00.387)       0:00:00.388 ******* 
+2026-11-30T17:26:42.7916309Z 
+2026-11-30T17:26:42.7917008Z TASK [Verifica ser o Jboss já foi instalado] ***********************************
+2026-11-30T17:26:42.7917201Z [DEPRECATION WARNING]: Distribution rhel 9.9 on host 
+2026-11-30T17:26:42.7917430Z caddeapllx2898.agil.nprd.caixa.gov.br should use /usr/libexec/platform-python, 
+2026-11-30T17:26:42.7917600Z but is using /usr/bin/python for backward compatibility with prior Ansible 
+2026-11-30T17:26:42.7917766Z releases. A future Ansible release will default to using the discovered 
+2026-11-30T17:26:42.7917928Z platform python for this host. See https://docs.ansible.com/ansible/2.9/referen
+2026-11-30T17:26:42.7918089Z ce_appendices/interpreter_discovery.html for more information. This feature 
+2026-11-30T17:26:42.7918321Z will be removed in version 2.12. Deprecation warnings can be disabled by 
+2026-11-30T17:26:42.7921500Z setting deprecation_warnings=False in ansible.cfg.
+2026-11-30T17:26:42.7921685Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T17:26:42.7944810Z 
+2026-11-30T17:26:42.7945192Z PLAY [jboss] *******************************************************************
+2026-11-30T17:26:42.7993853Z 
+2026-11-30T17:26:42.7994396Z PLAY [jboss] *******************************************************************
+2026-11-30T17:26:42.8039257Z 
+2026-11-30T17:26:42.8039753Z PLAY [jboss] *******************************************************************
+2026-11-30T17:26:42.8069648Z 
+2026-11-30T17:26:42.8069952Z PLAY [Copiando deployments adicionais] *****************************************
+2026-11-30T17:26:42.8096020Z 
+2026-11-30T17:26:42.8096247Z PLAY [Copiando modules adicionais] *********************************************
+2026-11-30T17:26:42.8123658Z 
+2026-11-30T17:26:42.8124351Z PLAY [jboss] *******************************************************************
+2026-11-30T17:26:42.8161152Z 
+2026-11-30T17:26:42.8161554Z PLAY [jboss] *******************************************************************
+2026-11-30T17:26:42.8190970Z 
+2026-11-30T17:26:42.8191264Z PLAY [jboss] *******************************************************************
+2026-11-30T17:26:42.8235580Z Monday 30 November 2026  14:26:42 -0300 (0:00:00.546)       0:00:00.934 ******* 
+2026-11-30T17:26:43.2288368Z 
+2026-11-30T17:26:43.2289251Z TASK [Wait for Jboss Management port] ******************************************
+2026-11-30T17:26:43.2290082Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T17:26:43.2338827Z Monday 30 November 2026  14:26:43 -0300 (0:00:00.410)       0:00:01.344 ******* 
+2026-11-30T17:26:44.1421859Z FAILED - RETRYING: Check if Jboss is Running (120 retries left).
+2026-11-30T17:26:49.5070445Z 
+2026-11-30T17:26:49.5070977Z TASK [Check if Jboss is Running] ***********************************************
+2026-11-30T17:26:49.5071165Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T17:26:49.5102373Z Monday 30 November 2026  14:26:49 -0300 (0:00:06.276)       0:00:07.621 ******* 
+2026-11-30T17:26:49.9249093Z FAILED - RETRYING: Check Deployment details looking for status OK (60 retries left).
+2026-11-30T17:26:55.3159092Z FAILED - RETRYING: Check Deployment details looking for status OK (59 retries left).
+2026-11-30T17:27:00.6766859Z FAILED - RETRYING: Check Deployment details looking for status OK (58 retries left).
+2026-11-30T17:27:06.0407387Z FAILED - RETRYING: Check Deployment details looking for status OK (57 retries left).
+2026-11-30T17:27:11.5024074Z FAILED - RETRYING: Check Deployment details looking for status OK (56 retries left).
+2026-11-30T17:27:16.8567946Z FAILED - RETRYING: Check Deployment details looking for status OK (55 retries left).
+2026-11-30T17:27:22.2417432Z FAILED - RETRYING: Check Deployment details looking for status OK (54 retries left).
+2026-11-30T17:27:27.6287421Z FAILED - RETRYING: Check Deployment details looking for status OK (53 retries left).
+2026-11-30T17:27:32.9922413Z FAILED - RETRYING: Check Deployment details looking for status OK (52 retries left).
+2026-11-30T17:27:38.3501086Z FAILED - RETRYING: Check Deployment details looking for status OK (51 retries left).
+2026-11-30T17:27:43.7194758Z FAILED - RETRYING: Check Deployment details looking for status OK (50 retries left).
+2026-11-30T17:27:49.0796915Z FAILED - RETRYING: Check Deployment details looking for status OK (49 retries left).
+2026-11-30T17:27:54.4262773Z FAILED - RETRYING: Check Deployment details looking for status OK (48 retries left).
+2026-11-30T17:27:59.7904465Z FAILED - RETRYING: Check Deployment details looking for status OK (47 retries left).
+2026-11-30T17:28:05.1587009Z FAILED - RETRYING: Check Deployment details looking for status OK (46 retries left).
+2026-11-30T17:28:10.7978470Z FAILED - RETRYING: Check Deployment details looking for status OK (45 retries left).
+2026-11-30T17:28:16.1769330Z FAILED - RETRYING: Check Deployment details looking for status OK (44 retries left).
+2026-11-30T17:28:21.5322510Z FAILED - RETRYING: Check Deployment details looking for status OK (43 retries left).
+2026-11-30T17:28:26.8885128Z FAILED - RETRYING: Check Deployment details looking for status OK (42 retries left).
+2026-11-30T17:28:32.2690577Z FAILED - RETRYING: Check Deployment details looking for status OK (41 retries left).
+2026-11-30T17:28:37.6241775Z FAILED - RETRYING: Check Deployment details looking for status OK (40 retries left).
+2026-11-30T17:28:42.9838551Z FAILED - RETRYING: Check Deployment details looking for status OK (39 retries left).
+2026-11-30T17:28:48.3699452Z FAILED - RETRYING: Check Deployment details looking for status OK (38 retries left).
+2026-11-30T17:28:53.7198637Z FAILED - RETRYING: Check Deployment details looking for status OK (37 retries left).
+2026-11-30T17:28:59.0751161Z FAILED - RETRYING: Check Deployment details looking for status OK (36 retries left).
+2026-11-30T17:29:04.4507935Z FAILED - RETRYING: Check Deployment details looking for status OK (35 retries left).
+2026-11-30T17:29:09.7996309Z FAILED - RETRYING: Check Deployment details looking for status OK (34 retries left).
+2026-11-30T17:29:15.1569503Z FAILED - RETRYING: Check Deployment details looking for status OK (33 retries left).
+2026-11-30T17:29:20.5557162Z FAILED - RETRYING: Check Deployment details looking for status OK (32 retries left).
+2026-11-30T17:29:25.9249682Z FAILED - RETRYING: Check Deployment details looking for status OK (31 retries left).
+2026-11-30T17:29:31.3186965Z FAILED - RETRYING: Check Deployment details looking for status OK (30 retries left).
+2026-11-30T17:29:36.6854965Z FAILED - RETRYING: Check Deployment details looking for status OK (29 retries left).
+2026-11-30T17:29:42.0855645Z FAILED - RETRYING: Check Deployment details looking for status OK (28 retries left).
+2026-11-30T17:29:47.4439347Z FAILED - RETRYING: Check Deployment details looking for status OK (27 retries left).
+2026-11-30T17:29:52.8251885Z FAILED - RETRYING: Check Deployment details looking for status OK (26 retries left).
+2026-11-30T17:29:58.1826364Z FAILED - RETRYING: Check Deployment details looking for status OK (25 retries left).
+2026-11-30T17:30:03.6183138Z FAILED - RETRYING: Check Deployment details looking for status OK (24 retries left).
+2026-11-30T17:30:11.0808991Z FAILED - RETRYING: Check Deployment details looking for status OK (23 retries left).
+2026-11-30T17:30:16.7880381Z FAILED - RETRYING: Check Deployment details looking for status OK (22 retries left).
+2026-11-30T17:30:22.4037804Z FAILED - RETRYING: Check Deployment details looking for status OK (21 retries left).
+2026-11-30T17:30:27.8833654Z FAILED - RETRYING: Check Deployment details looking for status OK (20 retries left).
+2026-11-30T17:30:33.4215916Z FAILED - RETRYING: Check Deployment details looking for status OK (19 retries left).
+2026-11-30T17:30:38.8843910Z FAILED - RETRYING: Check Deployment details looking for status OK (18 retries left).
+2026-11-30T17:30:44.3216762Z FAILED - RETRYING: Check Deployment details looking for status OK (17 retries left).
+2026-11-30T17:30:49.7612704Z FAILED - RETRYING: Check Deployment details looking for status OK (16 retries left).
+2026-11-30T17:30:55.1738144Z FAILED - RETRYING: Check Deployment details looking for status OK (15 retries left).
+2026-11-30T17:31:00.8865295Z FAILED - RETRYING: Check Deployment details looking for status OK (14 retries left).
+2026-11-30T17:31:06.3686372Z FAILED - RETRYING: Check Deployment details looking for status OK (13 retries left).
+2026-11-30T17:31:11.7616469Z FAILED - RETRYING: Check Deployment details looking for status OK (12 retries left).
+2026-11-30T17:31:17.1279584Z FAILED - RETRYING: Check Deployment details looking for status OK (11 retries left).
+2026-11-30T17:31:22.5772227Z FAILED - RETRYING: Check Deployment details looking for status OK (10 retries left).
+2026-11-30T17:31:27.9661681Z FAILED - RETRYING: Check Deployment details looking for status OK (9 retries left).
+2026-11-30T17:31:33.6205989Z FAILED - RETRYING: Check Deployment details looking for status OK (8 retries left).
+2026-11-30T17:31:39.0263259Z FAILED - RETRYING: Check Deployment details looking for status OK (7 retries left).
+2026-11-30T17:31:44.4186133Z FAILED - RETRYING: Check Deployment details looking for status OK (6 retries left).
+2026-11-30T17:31:49.7691422Z FAILED - RETRYING: Check Deployment details looking for status OK (5 retries left).
+2026-11-30T17:31:55.1303424Z FAILED - RETRYING: Check Deployment details looking for status OK (4 retries left).
+2026-11-30T17:32:00.5098045Z FAILED - RETRYING: Check Deployment details looking for status OK (3 retries left).
+2026-11-30T17:32:05.8717248Z FAILED - RETRYING: Check Deployment details looking for status OK (2 retries left).
+2026-11-30T17:32:11.3598301Z FAILED - RETRYING: Check Deployment details looking for status OK (1 retries left).
+2026-11-30T17:32:16.7179435Z 
+2026-11-30T17:32:16.7180080Z TASK [Check Deployment details looking for status OK] **************************
+2026-11-30T17:32:16.7185825Z fatal: [caddeapllx2898.agil.nprd.caixa.gov.br]: FAILED! => {"attempts": 60, "changed": false, "connection": "close", "content": "{\"outcome\" : \"success\", \"result\" : {\"sirta-ear.ear\" : {\"content\" : [{\"hash\" : { \"BYTES_VALUE\" : \"qHz3jv2PZPZdrv4W9E59jQ+UCik=\" }}], \"disabled-time\" : null, \"disabled-timestamp\" : null, \"enabled\" : true, \"enabled-time\" : 1796059594892, \"enabled-timestamp\" : \"2026-11-30 14:26:34,892 BRT\", \"managed\" : true, \"name\" : \"sirta-ear.ear\", \"owner\" : [{ \"subsystem\" : \"deployment-scanner\" },{ \"scanner\" : \"default\" }], \"persistent\" : false, \"runtime-name\" : \"sirta-ear.ear\", \"status\" : \"FAILED\", \"subdeployment\" : {\"sirta-web-06.68.01.04.war\" : null, \"sirta-api-06.68.01.04.war\" : null, \"sirta-api-tarifa-06.68.01.04.war\" : null, \"sirta-api-pix-06.68.01.04.war\" : null, \"sirta-api-ura-06.68.01.04.war\" : null, \"sirta-ejb-06.68.01.04.jar\" : null, \"sibar-ejb-06.68.01.04.jar\" : null}, \"subsystem\" : {\"logging\" : null}}}}", "content_encoding": "identity", "content_length": "809", "content_type": "application/json; charset=utf-8", "cookies": {}, "cookies_string": "", "date": "Mon, 30 Nov 2026 17:32:16 GMT", "elapsed": 0, "json": {"outcome": "success", "result": {"sirta-ear.ear": {"content": [{"hash": {"BYTES_VALUE": "qHz3jv2PZPZdrv4W9E59jQ+UCik="}}], "disabled-time": null, "disabled-timestamp": null, "enabled": true, "enabled-time": 1796059594892, "enabled-timestamp": "2026-11-30 14:26:34,892 BRT", "managed": true, "name": "sirta-ear.ear", "owner": [{"subsystem": "deployment-scanner"}, {"scanner": "default"}], "persistent": false, "runtime-name": "sirta-ear.ear", "status": "FAILED", "subdeployment": {"sibar-ejb-06.68.01.04.jar": null, "sirta-api-06.68.01.04.war": null, "sirta-api-pix-06.68.01.04.war": null, "sirta-api-tarifa-06.68.01.04.war": null, "sirta-api-ura-06.68.01.04.war": null, "sirta-ejb-06.68.01.04.jar": null, "sirta-web-06.68.01.04.war": null}, "subsystem": {"logging": null}}}}, "msg": "OK (809 bytes)", "redirected": false, "status": 200, "url": "http://10.116.202.84:9990/management/", "x_content_type_options": "nosniff", "x_frame_options": "SAMEORIGIN"}
+2026-11-30T17:32:16.7218104Z Monday 30 November 2026  14:32:16 -0300 (0:05:27.211)       0:05:34.832 ******* 
+2026-11-30T17:32:24.5918480Z 
+2026-11-30T17:32:24.5919512Z TASK [systemd] *****************************************************************
+2026-11-30T17:32:24.5919736Z changed: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T17:32:24.5961720Z Monday 30 November 2026  14:32:24 -0300 (0:00:07.874)       0:05:42.706 ******* 
+2026-11-30T17:32:24.8751323Z 
+2026-11-30T17:32:24.8751835Z TASK [Wait for Jboss Management port] ******************************************
+2026-11-30T17:32:24.8751988Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T17:32:24.8784574Z Monday 30 November 2026  14:32:24 -0300 (0:00:00.282)       0:05:42.989 ******* 
+2026-11-30T17:32:25.7971319Z FAILED - RETRYING: Check if Jboss is Running (120 retries left).
+2026-11-30T17:32:31.2492922Z FAILED - RETRYING: Check if Jboss is Running (119 retries left).
+2026-11-30T17:32:36.6183862Z 
+2026-11-30T17:32:36.6184406Z TASK [Check if Jboss is Running] ***********************************************
+2026-11-30T17:32:36.6184689Z ok: [caddeapllx2898.agil.nprd.caixa.gov.br]
+2026-11-30T17:32:36.6215264Z Monday 30 November 2026  14:32:36 -0300 (0:00:11.743)       0:05:54.732 ******* 
+2026-11-30T17:32:37.0463208Z FAILED - RETRYING: Check Deployment details looking for status OK (60 retries left).
+2026-11-30T17:32:42.6503397Z FAILED - RETRYING: Check Deployment details looking for status OK (59 retries left).
+2026-11-30T17:32:48.0297198Z FAILED - RETRYING: Check Deployment details looking for status OK (58 retries left).
+2026-11-30T17:32:53.3979085Z FAILED - RETRYING: Check Deployment details looking for status OK (57 retries left).
+2026-11-30T17:32:58.7503369Z FAILED - RETRYING: Check Deployment details looking for status OK (56 retries left).
+2026-11-30T17:33:04.1351355Z FAILED - RETRYING: Check Deployment details looking for status OK (55 retries left).
+2026-11-30T17:33:09.5133154Z FAILED - RETRYING: Check Deployment details looking for status OK (54 retries left).
+2026-11-30T17:33:14.8704491Z FAILED - RETRYING: Check Deployment details looking for status OK (53 retries left).
+2026-11-30T17:33:20.2641818Z FAILED - RETRYING: Check Deployment details looking for status OK (52 retries left).
+2026-11-30T17:33:25.6213869Z FAILED - RETRYING: Check Deployment details looking for status OK (51 retries left).
+2026-11-30T17:33:30.9856680Z FAILED - RETRYING: Check Deployment details looking for status OK (50 retries left).
+2026-11-30T17:33:36.3532377Z FAILED - RETRYING: Check Deployment details looking for status OK (49 retries left).
+2026-11-30T17:33:41.7181177Z FAILED - RETRYING: Check Deployment details looking for status OK (48 retries left).
+2026-11-30T17:33:47.0737214Z FAILED - RETRYING: Check Deployment details looking for status OK (47 retries left).
+2026-11-30T17:33:52.4750342Z FAILED - RETRYING: Check Deployment details looking for status OK (46 retries left).
+2026-11-30T17:33:57.8290486Z FAILED - RETRYING: Check Deployment details looking for status OK (45 retries left).
+2026-11-30T17:34:03.5003672Z FAILED - RETRYING: Check Deployment details looking for status OK (44 retries left).
+2026-11-30T17:34:08.8667481Z FAILED - RETRYING: Check Deployment details looking for status OK (43 retries left).
+2026-11-30T17:34:14.2224560Z FAILED - RETRYING: Check Deployment details looking for status OK (42 retries left).
+2026-11-30T17:34:19.5981384Z FAILED - RETRYING: Check Deployment details looking for status OK (41 retries left).
+2026-11-30T17:34:24.9649241Z FAILED - RETRYING: Check Deployment details looking for status OK (40 retries left).
+2026-11-30T17:34:30.3323169Z FAILED - RETRYING: Check Deployment details looking for status OK (39 retries left).
+2026-11-30T17:34:35.6883838Z FAILED - RETRYING: Check Deployment details looking for status OK (38 retries left).
+2026-11-30T17:34:41.0522719Z FAILED - RETRYING: Check Deployment details looking for status OK (37 retries left).
+2026-11-30T17:34:46.4026842Z FAILED - RETRYING: Check Deployment details looking for status OK (36 retries left).
+2026-11-30T17:34:51.7800176Z FAILED - RETRYING: Check Deployment details looking for status OK (35 retries left).
+2026-11-30T17:34:57.1641358Z FAILED - RETRYING: Check Deployment details looking for status OK (34 retries left).
+2026-11-30T17:35:02.8141527Z FAILED - RETRYING: Check Deployment details looking for status OK (33 retries left).
+2026-11-30T17:35:08.2479064Z FAILED - RETRYING: Check Deployment details looking for status OK (32 retries left).
+2026-11-30T17:35:13.7423448Z FAILED - RETRYING: Check Deployment details looking for status OK (31 retries left).
+2026-11-30T17:35:19.1462207Z FAILED - RETRYING: Check Deployment details looking for status OK (30 retries left).
+2026-11-30T17:35:24.5623084Z FAILED - RETRYING: Check Deployment details looking for status OK (29 retries left).
+2026-11-30T17:35:30.0575757Z FAILED - RETRYING: Check Deployment details looking for status OK (28 retries left).
+2026-11-30T17:35:35.4941022Z FAILED - RETRYING: Check Deployment details looking for status OK (27 retries left).
+2026-11-30T17:35:40.8858877Z FAILED - RETRYING: Check Deployment details looking for status OK (26 retries left).
+2026-11-30T17:35:46.3390994Z FAILED - RETRYING: Check Deployment details looking for status OK (25 retries left).
+2026-11-30T17:35:51.7146135Z FAILED - RETRYING: Check Deployment details looking for status OK (24 retries left).
+2026-11-30T17:35:57.0715491Z FAILED - RETRYING: Check Deployment details looking for status OK (23 retries left).
+2026-11-30T17:36:02.8379775Z FAILED - RETRYING: Check Deployment details looking for status OK (22 retries left).
+2026-11-30T17:36:08.2114182Z FAILED - RETRYING: Check Deployment details looking for status OK (21 retries left).
+2026-11-30T17:36:13.6699096Z FAILED - RETRYING: Check Deployment details looking for status OK (20 retries left).
+2026-11-30T17:36:19.0450829Z FAILED - RETRYING: Check Deployment details looking for status OK (19 retries left).
+2026-11-30T17:36:24.4249680Z FAILED - RETRYING: Check Deployment details looking for status OK (18 retries left).
+2026-11-30T17:36:29.7870695Z FAILED - RETRYING: Check Deployment details looking for status OK (17 retries left).
+2026-11-30T17:36:35.1600064Z FAILED - RETRYING: Check Deployment details looking for status OK (16 retries left).
+2026-11-30T17:36:40.5333551Z FAILED - RETRYING: Check Deployment details looking for status OK (15 retries left).
+2026-11-30T17:36:45.8855834Z FAILED - RETRYING: Check Deployment details looking for status OK (14 retries left).
+2026-11-30T17:36:51.3105865Z FAILED - RETRYING: Check Deployment details looking for status OK (13 retries left).
+2026-11-30T17:36:56.6676423Z FAILED - RETRYING: Check Deployment details looking for status OK (12 retries left).
+2026-11-30T17:37:02.0633788Z FAILED - RETRYING: Check Deployment details looking for status OK (11 retries left).
+2026-11-30T17:37:07.4336884Z FAILED - RETRYING: Check Deployment details looking for status OK (10 retries left).
+2026-11-30T17:37:12.7898692Z FAILED - RETRYING: Check Deployment details looking for status OK (9 retries left).
+2026-11-30T17:37:18.1442234Z FAILED - RETRYING: Check Deployment details looking for status OK (8 retries left).
+2026-11-30T17:37:23.5109729Z FAILED - RETRYING: Check Deployment details looking for status OK (7 retries left).
+2026-11-30T17:37:28.8643307Z FAILED - RETRYING: Check Deployment details looking for status OK (6 retries left).
+2026-11-30T17:37:34.2215434Z FAILED - RETRYING: Check Deployment details looking for status OK (5 retries left).
+2026-11-30T17:37:37.2564784Z ##[error]The operation was canceled.
+2026-11-30T17:37:37.2567637Z ##[section]Finishing: Check Deployments [JBOSS]
