@@ -1,28 +1,16 @@
-Solicitando um Cloud Shell.Succeeded. 
-Connecting terminal...
+1. Ver os 4 recursos de fato:
 
-Welcome to Azure Cloud Shell
+bash
+az graph query -q "Resources | where properties contains '10.245.112.6' | project name, type, resourceGroup, subscriptionId" --query "data" -o table
 
-Type "az" to use Azure CLI
-Type "help" to learn about Cloud Shell
+2. Listar AKS em todas as assinaturas de uma vez (também pelo Resource Graph, então não precisa trocar de assinatura):
 
-Your Cloud Shell session will be ephemeral so no files or system changes will persist beyond your current session.
-jesse [ ~ ]$ az graph query -q "Resources | where properties contains '10.245.112.6' | project name, type, resourceGroup, subscriptionId" -o table
-Preview version of extension is disabled by default for extension installation, enabled for modules without stable versions. 
-Please run 'az config set extension.dynamic_install_allow_preview=true or false' to config it specifically. 
-The command requires the extension resource-graph. Do you want to install it now? The command will continue to run after the extension is installed. (Y/n): y
-Run 'az config set extension.use_dynamic_install=yes_without_prompt' to allow installing extensions without prompt.
-Count    Total_records
--------  ---------------
-4        4
-jesse [ ~ ]$ az aks list --query "[].{nome:name, rg:resourceGroup, privado:apiServerAccessProfile.enablePrivateCluster}" -o table
+bash
+az graph query -q "Resources | where type =~ 'microsoft.containerservice/managedclusters' | project name, resourceGroup, subscriptionId, location" --first 200 --query "data" -o table
 
-jesse [ ~ ]$ az aks command invoke -g RG -n AKS --command "kubectl get ingress,svc,pods -A -o wide | grep -i gestao-canais"
-(ResourceGroupNotFound) Resource group 'RG' could not be found.
-Code: ResourceGroupNotFound
-Message: Resource group 'RG' could not be found.
-jesse [ ~ ]$ az aks command invoke -g RG -n AKS --command "kubectl get virtualservice,gateway -A | grep -i gestao-canais"
-(ResourceGroupNotFound) Resource group 'RG' could not be found.
-Code: ResourceGroupNotFound
-Message: Resource group 'RG' could not be found.
-jesse [ ~ ]$ 
+3. Ver quais assinaturas você enxerga:
+
+bash
+az account list --query "[].{nome:name, id:id, ativa:isDefault}" -o table
+
+O resultado do passo 1 é o mais importante. Pelo nome e tipo dos recursos (Load Balancer interno do AKS, App Gateway, Private Endpoint etc.) dá para ver qual cluster e qual entrada atendem o 10.245.112.6. Daí a gente fecha o command invoke com o RG e o nome certos. Me cola as três saídas.
