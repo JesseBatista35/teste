@@ -1,14 +1,23 @@
-Carine, Ricardo, boa tarde.
+Erro ao tentar conectar no Azure Event Hub:
 
-Analisei a SIFAP Centralizadora (backend) para a REQ000147212537. No DES, o pod está saudável no momento: sem reinícios, sem erros, sem threads travadas e com o banco respondendo. Mesmo assim, encontrei alguns pontos que podem explicar a instabilidade intermitente:
+2026-11-27 17:46:25.794 ERROR [reactor.core.publisher.Operators] (reactor-executor-1) Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: com.azure.core.amqp.exception.AmqpException: org.apache.qpid.proton.engine.Tra\
+nsportException: connection aborted, errorContext[NAMESPACE: eh-credito-des-001.servicebus.windows.net. ERROR CONTEXT: N/A]
+Caused by: com.azure.core.amqp.exception.AmqpException: org.apache.qpid.proton.engine.TransportException: connection aborted, error\
+Context[NAMESPACE: eh-credito-des-001.servicebus.windows.net. ERROR CONTEXT: N/A]
 
-1. Chamadas externas sem timeout (código)
-Na busca de farmácias, o backend consulta a Receita e o Siico para cada registro da página, aguardando com await().indefinitely() (SiicoPessoaService). Se o API Gateway ficar lento, as requisições ficam presas e a aplicação trava, tanto em DES quanto em TQS, já que os dois consomem o mesmo gateway. Recomendo configurar timeout nos rest clients do Siico e da Receita, trocar por await().atMost(...) e avaliar cache. O client do Ministério já tem timeout.
 
-2. Log em DEBUG em DES e TQS
-QUARKUS_LOG_LEVEL=DEBUG gera um volume alto de log e está expondo apikey, Bearer token e URLs SAS do blob. Se não estiverem usando para depuração, sugiro passar para INFO. Posso fazer o ajuste na esteira, só me confirmem.
+esssa demanda é do nosso escopo
 
-3. Diferença entre DES e TQS
-O TQS não tem a variável MINISTERIO_FARMACIA_CONNECT_TIMEOUT_MS, que no DES está com 5000. Posso incluir para alinhar os dois.
+o cara so colcou  a sigrla do sistema no colocou o modulo
 
-Para confirmar a causa, preciso de uma evidência da falha: data e hora, ambiente, tela/funcionalidade e, se possível, um print da aba Network (F12) com a requisição que falhou. Se me chamarem no momento em que acontecer, consigo capturar o estado da aplicação na hora.
+
+SIGPF
+
+<img width="997" height="905" alt="image" src="https://github.com/user-attachments/assets/57dee197-2e0e-41f4-ae5b-a68c51ebe038" />
+
+
+<img width="833" height="700" alt="image" src="https://github.com/user-attachments/assets/a60cbc22-0730-4391-9423-8694cf070db3" />
+
+
+te m tdosos esse moduos na esterias como vamso adivinhar?
