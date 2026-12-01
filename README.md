@@ -1,3 +1,18 @@
-Marcio, apliquei no internet (caddeapllx2854): o JBoss estava subindo sem o file.encoding, rodando no default UTF-8 — era isso que quebrava o login no pos=103. Adicionei -Dfile.encoding=ISO-8859-1 -Dsun.jnu.encoding=ISO-8859-1 e reiniciei; confirmei no processo que agora está file.encoding=ISO-8859-1. Pode testar o login com o usuário do convênio "8ª REGIÃO - PARÁ E AMAPÁ" que o pos=103 não deve mais aparecer. Já vou commitar na esteira pra persistir.
+2) NOVO PONTO DE MONTAGEM: o volume atual é mantido e o novo compartilhamento é montado adicionalmente em /sitch. Nesse caso, a aplicação precisa estar preparada para ler os arquivos desse novo caminho.
+Por favor, pode criar novo ponto de montagem.
+ 
+ 
+SIM, são duas interfaces distintas e o SITCH precisa dos dois fluxos:
 
-Me avisa o resultado do teste de login que a gente fecha essa frente.
+
+- receber os cheques devolvidos do SICCP: novo compartilhamento /fs_sitch, montado em /sitch, como pedido na WO;
+
+- gravar o arquivo para o SINAF: pasta do SIB2B, em /sistemas/SITCH.
+ 
+certo
+ 
+muito obrigado
+
+
+
+ 
