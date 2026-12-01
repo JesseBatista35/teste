@@ -1,33 +1,35 @@
+Duas coisas:
 
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]# tail -15 /opt/jboss-eap/bin/standalone.conf
+O bloco de encoding não entrou no arquivo — olha o tail: ele termina na linha da lib nativa, sem o bloco do file.encoding. O cat >> não foi aplicado.
+Por isso o ps voltou vazio (ainda sem file.encoding). (Também pode ter sido cedo demais após o restart, mas o motivo principal é o arquivo.)
 
-# Uncomment this in order to be able to run WildFly on FreeBSD
-# when you get "epoll_create function not implemented" message in dmesg output
-#JAVA_OPTS="$JAVA_OPTS -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.PollSelectorProvider"
+Roda o append de novo, exatamente assim (copia o bloco inteiro de uma vez, incluindo o EOF final):
 
-# enable garbage collection logging if not set in environment differently
-if [ "x$GC_LOG" = "x" ]; then
-   GC_LOG="true"
-else
-   echo "GC_LOG set in environment to $GC_LOG"
-fi
+bash
+sudo su -
+cat >> /opt/jboss-eap/bin/standalone.conf <<'EOF'
 
-# SIGSJ - lib nativa SenhasSIIBC (criptografia SIPER/SIROT)
-# Necessario para o login do SIGSJ-internet carregar a libSenhasSIIBC.so em /apl/sigsj/lib
-JAVA_OPTS="$JAVA_OPTS -Djava.library.path=/apl/sigsj/lib"[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]# systemctl list-units --type=service | grep -i jboss
-  jboss-eap-standalone.service       loaded active running JBoss EAP Systemctl - STANDALONE
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]# systemctl restart jboss-eap-standalone
-[root@caddeapllx2854 ~]# ps -ef | grep java | grep -i jboss | grep -o "file.encoding=[^ ]*"
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
-[root@caddeapllx2854 ~]#
+# SIGSJ - encoding ISO-8859-1 (SIROT/mainframe)
+case "$JAVA_OPTS" in
+    *"-Dfile.encoding=ISO-8859-1"*)
+        ;;
+    *)
+        JAVA_OPTS="$JAVA_OPTS -Dfile.encoding=ISO-8859-1 -Dsun.jnu.encoding=ISO-8859-1"
+        ;;
+esac
+export JAVA_OPTS
+EOF
+
+Confere se entrou (agora tem que terminar no export JAVA_OPTS):
+
+bash
+tail -12 /opt/jboss-eap/bin/standalone.conf
+
+Reinicia e espera o JBoss subir (uns 30–40s):
+
+bash
+systemctl restart jboss-eap-standalone
+sleep 40
+ps -ef | grep java | grep -i jboss | grep -o "file.encoding=[^ ]*"
+
+Agora tem que aparecer file.encoding=ISO-8859-1. Me manda a saída do tail e do ps.
