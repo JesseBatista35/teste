@@ -1,10 +1,15 @@
-Fala Jorge, tudo bem?
+Bom dia,
+Gostaria de solicitar novamente analise e correção referente ao ambiente de TQS do Simov 2.0, havia solicitado anteriormente na REQ000147205086 mas não tive retorno. 
 
-Você consegue rodar para mim aquela release do DevOps que renova o client secret do BeyondTrust?
+Atualmente chegamos no estagio em que ambas as releases de front-end e back-end estão sendo realizadas mas quando realizamos o login dá um erro de CORS na geração do token. 
 
-É para o SIDIS-internet-backend em DES:
-• Client ID: e566e421-eba4-4ab5-a075-7b9658b051ed
+Do que conseguimos verificar, fizemos as correções possíveis. 
 
-Os deploys estão quebrando no init do cofre. Testei direto no sicsn.caixa e ele retorna "Users client secret is expired". Já deixei os grupos de variáveis no padrão novo (SIDIS-BT-VAULT-SECRET-DES), então é só renovar e me avisar que eu atualizo a esteira e subo de novo.
+Não sei se tem relação mas atualmente o SSO do ambiente de DES que foi autorizado e está sendo utilizado para dar acesso no ambiente de TQS.
 
-Valeu!
+Segue abaixo o nome dos dois projetos:
+SIMOV-imoveiscaixa-backend
+SIMOV-imoveiscaixa-frontend-intranet
+
+Atenciosamente,
+Matheus da Silva Rodrigues.
