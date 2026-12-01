@@ -1,42 +1,33 @@
-Atenção: rodar o bloco direto no shell não alterou o arquivo — só mexeu na variável da sessão. Precisa colocar o bloco dentro do standalone.conf primeiro, depois reiniciar.
 
-1. Adiciona o bloco no arquivo
-bash
-sudo su -
-cat >> /opt/jboss-eap/bin/standalone.conf <<'EOF'
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]# tail -15 /opt/jboss-eap/bin/standalone.conf
 
-# SIGSJ - encoding ISO-8859-1 (SIROT/mainframe)
-case "$JAVA_OPTS" in
-    *"-Dfile.encoding=ISO-8859-1"*)
-        ;;
-    *)
-        JAVA_OPTS="$JAVA_OPTS -Dfile.encoding=ISO-8859-1 -Dsun.jnu.encoding=ISO-8859-1"
-        ;;
-esac
-export JAVA_OPTS
-EOF
+# Uncomment this in order to be able to run WildFly on FreeBSD
+# when you get "epoll_create function not implemented" message in dmesg output
+#JAVA_OPTS="$JAVA_OPTS -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.PollSelectorProvider"
 
-Confere se entrou:
+# enable garbage collection logging if not set in environment differently
+if [ "x$GC_LOG" = "x" ]; then
+   GC_LOG="true"
+else
+   echo "GC_LOG set in environment to $GC_LOG"
+fi
 
-bash
-tail -15 /opt/jboss-eap/bin/standalone.conf
-2. Descobre o nome do serviço e reinicia
-bash
-systemctl list-units --type=service | grep -i jboss
-
-Normalmente é jboss-eap-standalone. Reinicia:
-
-bash
-systemctl restart jboss-eap-standalone
-
-(se o nome for outro, troca pelo que apareceu no list-units.)
-
-3. Confirma que pegou
-bash
-ps -ef | grep java | grep -i jboss | grep -o "file.encoding=[^ ]*"
-
-Tem que aparecer file.encoding=ISO-8859-1.
-
-⚠️ Depois, commita esse standalone.conf no repo da esteira do internet, senão a próxima release apaga.
-
-Me manda a saída do tail e do ps depois do restart que eu confirmo contigo.
+# SIGSJ - lib nativa SenhasSIIBC (criptografia SIPER/SIROT)
+# Necessario para o login do SIGSJ-internet carregar a libSenhasSIIBC.so em /apl/sigsj/lib
+JAVA_OPTS="$JAVA_OPTS -Djava.library.path=/apl/sigsj/lib"[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]# systemctl list-units --type=service | grep -i jboss
+  jboss-eap-standalone.service       loaded active running JBoss EAP Systemctl - STANDALONE
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]# systemctl restart jboss-eap-standalone
+[root@caddeapllx2854 ~]# ps -ef | grep java | grep -i jboss | grep -o "file.encoding=[^ ]*"
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
+[root@caddeapllx2854 ~]#
