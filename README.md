@@ -1,53 +1,25 @@
+Ver o motivo exato
 
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get dc sitch-jsf-backend-des -n sitch-des -o jsonpath='{.spec.paused}{"\n"}{.spec.triggers}{"\n"}'
+bash
+oc get pod sitch-jsf-backend-des-132-tqtj6 -n sitch-des -o wide
+oc get events -n sitch-des --sort-by=.lastTimestamp | grep -i -E "pull|image" | tail -10
+oc get dc sitch-jsf-backend-des -n sitch-des -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
 
-[]
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc set volume dc/sitch-jsf-backend-des -n sitch-des
-deploymentconfigs/sitch-jsf-backend-des
-  secret/accaixa-v4 as accaixa-v4
-    mounted at /opt/jboss/standalone/configuration/caixa-truststore-acteste-nprd.jks
-  pvc/sitch-jsf-backend-data-des (allocated 5GiB) as sitch-jsf-backend-data-des
-    mounted at /sistemas/SITCH
-  configMap/jboss-config-sitch-jsf-backend as jboss-config-sitch-jsf-backend
-    mounted at /tmp/standalone-okd.xml
-  configMap/java-config-sitch-jsf-backend as java-config-sitch-jsf-backend
-    mounted at /opt/jboss/bin/standalone.conf
-  pvc/sitch-jsf-backend-siccp-des (allocated 50GiB) as sitch-jsf-backend-siccp-des
-    mounted at /sitch
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc rollout latest dc/sitch-jsf-backend-des -n sitch-des
-deploymentconfig.apps.openshift.io/sitch-jsf-backend-des rolled out
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pods -n sitch-des -w
-NAME                               READY     STATUS             RESTARTS   AGE
-sitch-jsf-backend-des-130-deploy   0/1       Completed          0          39d
-sitch-jsf-backend-des-131-989nk    1/1       Running            1          39d
-sitch-jsf-backend-des-131-deploy   0/1       Completed          0          39d
-sitch-jsf-backend-des-132-deploy   1/1       Running            0          15s
-sitch-jsf-backend-des-132-tqtj6    0/1       ImagePullBackOff   0          12s
+Use get events em vez de describe, porque o describe dá aquele erro com o seu oc 3.11.
 
+Como ler a mensagem do evento:
 
+manifest unknown / not found: a tag 1.0.0.0 não existe mais no build-images-ads, foi limpa. Só resolve com deploy novo pela release, que publica a imagem atual.
+unauthorized / authentication required: o pull secret do namespace para o registry do produtos4 expirou ou está errado.
+timeout / no route / x509: problema de acesso desse nó ao registry.
 
-^[[A^[[A^[[A^C-sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pods -n sitch-des -w
-NAME                               READY     STATUS             RESTARTS   AGE
-sitch-jsf-backend-des-130-deploy   0/1       Completed          0          39d
-sitch-jsf-backend-des-131-989nk    1/1       Running            1          39d
-sitch-jsf-backend-des-131-deploy   0/1       Completed          0          39d
-sitch-jsf-backend-des-132-deploy   1/1       Running            0          32s
-sitch-jsf-backend-des-132-tqtj6    0/1       ImagePullBackOff   0          29s
-sitch-jsf-backend-des-132-tqtj6   0/1       ErrImagePull   0         32s
+Para não ficar com um deploy pendurado agora
 
+bash
+oc rollout cancel dc/sitch-jsf-backend-des -n sitch-des
 
+Isso mantém o 131 rodando. O volume /sitch continua gravado no DC e entra no próximo rollout que funcionar.
 
-deu merda
+Se o motivo for a tag sumida, o caminho natural é rodar a release do SITCH em DES. Antes, confira se a release reaplica o DC: se reaplicar, o volume /sitch precisa estar na release, senão ela apaga o volume na mesma hora.
+
+Cole aqui a linha do evento que eu te digo qual dos três casos é.
