@@ -21,3 +21,29 @@ Se a regra for aplicada e o pod continuar com timeout, peça à CETEL para olhar
 
 
 Liberação de acesso do backend SIMOV 2.0 no OKD4 NPRD TQS (egress 10.116.209.2, namespace simov-tqs) ao SQL Server exclusivo de TQS (10.116.29.201:31153/TCP), que hoje dá timeout e impede o login na aplicação, conforme REQ000147205086.
+
+
+
+
+na req anterio o thiago jorge colocu essa analise
+
+
+O erro de CORS durante a geração do token está na configuração da aplicação ou na integração com o serviço de autenticação.
+
+Solicitamos verificar com o desenvolvedor sobre os parâmetros de autenticação.
+
+Caso precisem de referência, segue 2 módulos já existentes com as configurações de CORS.
+
+exemplo1:
+ https://devops.caixa/projetos/Caixa/_releaseDefinition?definitionId=4621&_a=definition-variables
+
+exemplo2:
+ https://devops.caixa/projetos/Caixa/_git/SIMTR-web-config?path=/simtr-nginx.conf
+
+
+Permanecemos à disposição para maiores esclarecimentos. 
+
+At.te,
+Thiago Jorge Araújo
+Analista
+CTIS/CESTI/ESTEIRA - DEVOPS
