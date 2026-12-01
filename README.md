@@ -1,30 +1,13 @@
-
--sh-4.2$
--sh-4.2$ oc get pod sitch-jsf-backend-des-131-989nk -n sitch-des -o wide   # pega o NODE
-NAME                              READY     STATUS    RESTARTS      AGE       IP          NODE                       NOMINATED NODE   READINESS GATES
-sitch-jsf-backend-des-131-989nk   1/1       Running   1 (39d ago)   39d       25.3.9.87   ceadecldlx021.nprd.caixa   <none>           <none>
--sh-4.2$
--sh-4.2$ oc debug node/<NODE>
--sh: erro de sintaxe próximo do `token' não esperado `newline'
--sh-4.2$ chroot /host
-chroot: não foi possível mudar o diretório raiz para /host: Arquivo ou diretório não encontrado
--sh-4.2$ getent hosts nprdnfs01.ad.caixa                 # IP do servidor
-10.188.5.88     nprdnfs01.ad.caixa
--sh-4.2$ ip route get <IP_do_nprdnfs01>                  # mostra o "src": é o IP que o storage vai ver
--sh: erro de sintaxe próximo do `token' não esperado `newline'
--sh-4.2$ ip -4 a | grep -E "10\.188|192\.168"
--sh-4.2$
--sh-4.2$ mkdir -p /tmp/teste_sitch
--sh-4.2$ mount -t nfs -o nfsvers=3 nprdnfs01.ad.caixa:/fs_sitch /tmp/teste_sitch && \
->   ls -la /tmp/teste_sitch && \
->   touch /tmp/teste_sitch/teste_esteira && ls -ln /tmp/teste_sitch && rm -f /tmp/teste_sitch/teste_esteira
-mount: only root can use "--options" option
--sh-4.2$ umount /tmp/teste_sitch; rmdir /tmp/teste_sitch
-umount: /tmp/teste_sitch: umount failed: Operação não permitida
--sh-4.2$ exit; exit
-logout
-Connection to 10.122.155.62 closed.
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
-[p585600@cadsvitrlx100 ~]$
+oc debug node/ceadecldlx021.nprd.caixa -- chroot /host bash -c '
+echo "== rota até o nprdnfs01 =="; ip route get 10.188.5.88
+echo "== IPs do nó =="; ip -4 -o a | awk "{print \$2, \$4}"
+echo "== showmount =="; showmount -e nprdnfs01.ad.caixa 2>&1 | grep -i -E "sitch|Export|denied|error"
+echo "== teste de mount =="
+mkdir -p /tmp/teste_sitch
+if mount -t nfs -o nfsvers=3 nprdnfs01.ad.caixa:/fs_sitch /tmp/teste_sitch; then
+  ls -lan /tmp/teste_sitch
+  touch /tmp/teste_sitch/teste_esteira && echo "ESCRITA OK" && rm -f /tmp/teste_sitch/teste_esteira
+  umount /tmp/teste_sitch
+fi
+rmdir /tmp/teste_sitch
+'
