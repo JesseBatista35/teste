@@ -1,37 +1,21 @@
+Para a release do SITCH concluir agora
+Apague o pod preso. O ReplicationController do 134 cria outro, e o scheduler tende a colocá-lo em outro nó:
 
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pods --all-namespaces -o wide --field-selector spec.nodeName=ceadecldlx082.nprd.caixa | grep -i -E "ContainerCreating|Init|Pending"
-sicow-des                                sicow-seg-job-des-13-bspgt                                   0/1       ContainerCreating   0               5d5h      <none>           ceadecldlx082.nprd.caixa   <none>           <none>
-siptn-tqs                                siptn-batch-tqs-10-qwbj2                                     0/1       ContainerCreating   0               419d      <none>           ceadecldlx082.nprd.caixa   <none>           <none>
-sirft-tqs                                sirft-internet-tqs-4-qnx2z                                   0/1       ContainerCreating   0               251d      <none>           ceadecldlx082.nprd.caixa   <none>           <none>
-sitch-des                                sitch-jsf-backend-des-134-6xl6q                              0/1       ContainerCreating   0               6m52s     <none>           ceadecldlx082.nprd.caixa   <none>           <none>
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pods -n sitch-des -o wide
-NAME                               READY     STATUS              RESTARTS   AGE       IP            NODE                       NOMINATED NODE   READINESS GATES
-sitch-jsf-backend-des-133-9mhcr    1/1       Running             0          10m       25.1.26.254   ceadecldlx055.nprd.caixa   <none>           <none>
-sitch-jsf-backend-des-133-deploy   0/1       Completed           0          11m       25.3.18.96    ceadecldlx043.nprd.caixa   <none>           <none>
-sitch-jsf-backend-des-134-6xl6q    0/1       ContainerCreating   0          6m59s     <none>        ceadecldlx082.nprd.caixa   <none>           <none>
-sitch-jsf-backend-des-134-deploy   1/1       Running             0          7m3s      25.3.31.20    ceadecldlx064.nprd.caixa   <none>           <none>
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
+bash
+oc delete pod sitch-jsf-backend-des-134-6xl6q -n sitch-des
+oc get pods -n sitch-des -o wide -w
+
+Se cair no 082 de novo, apague de novo. Quando o 134 ficar 1/1 num nó bom, o 133 sai e a release fecha como sucesso. Valide de novo no pod novo:
+
+bash
+POD=$(oc get pods -n sitch-des --no-headers | grep sitch-jsf-backend-des-134 | grep -v deploy | grep Running | awk '{print $1}')
+oc rsh -n sitch-des $POD df -h /sitch /sistemas/SITCH
+
+Para o nó 082 (fora da WO)
+Vale abrir um chamado para a equipe que administra o cluster OKD NPRD:
+
+Nó ceadecldlx082.nprd.caixa (10.116.208.102) com falha de mount NFS: "No route to host" para nfsctcnprd.ctc.caixa.
+Pods presos em ContainerCreating há meses (siptn-tqs com 419 dias, sirft-tqs com 251 dias, sicow-des).
+Sugestão: corrigir a rota/interface de storage do nó, ou dar cordon nele até a correção, para parar de receber pods.
+
+Com o 134 rodando e o /sitch validado de novo, a WO pode ser encerrada com o texto que já está pronto, sem a observação 2, porque a release preservou o volume.
