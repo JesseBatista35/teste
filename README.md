@@ -87,3 +87,71 @@ Done.
 
 
 <img width="1289" height="729" alt="image" src="https://github.com/user-attachments/assets/4f0b32b7-2daa-48ca-a005-31232b582bab" />
+
+
+<img width="1032" height="555" alt="image" src="https://github.com/user-attachments/assets/7a771d6e-3a8e-4d2c-be75-fe7bb2884c24" />
+
+
+
+Jesse Mouta Pereira Batista
+12:30
+tá você consegue mandar porque eu não tô nessa sala aí
+Antonio Coelho Guimaraes Filho
+12:30
+Consigo. Deixa eu te mandar aqui nessa salinha que a gente tá aqui. Esse aqui é o log do nosso servidor, tá lado 105.
+Jesse Mouta Pereira Batista
+12:30
+So.
+Back.
+Believe.
+Antonio Coelho Guimaraes Filho
+12:31
+Mas essas máquinas novas que eu me migrou, né? Só que eu te falo assim, não tem a ver com a gente, tá? Tem a ver com a máquina dos caras lá, que tá o CIPES plugado.
+Jesse Mouta Pereira Batista
+12:31
+Mm-hmm.
+I thank you all.
+Antonio Coelho Guimaraes Filho
+12:31
+Por que eu te falo isso? Porque o PNC, o PNC não foi migrado, eu acho, não é?
+Jesse Mouta Pereira Batista
+12:31
+Penis ser, penis ser, não tenho certeza.
+Antonio Coelho Guimaraes Filho
+12:31
+Ó, o penic tá tomando mesmo toco ó, tá? Mostrei pra Patrícia e pro aqui ó, se você pegar aqui, o penic tá tomando mesmo toco
+E é e eu e Eu Acredito que não esteja no mesmo servidor nosso não, porque aqui é devops e tal, acho que não está nem no.
+Jesse Mouta Pereira Batista
+12:31
+Uh-huh.
+Antonio Coelho Guimaraes Filho
+12:31
+Vocês estão devops nessa chamada aqui, que eles tem legado e novo.
+Jesse Mouta Pereira Batista
+12:31
+Uh-huh.
+Antonio Coelho Guimaraes Filho
+12:31
+Mas tá bem?
+Jesse Mouta Pereira Batista
+12:31
+Certo, sim, transação temporariamente indisponível.
+Antonio Coelho Guimaraes Filho
+12:32
+É CI 99, isso aqui é a mesma chamada que eu estou fazendo, está?
+Jesse Mouta Pereira Batista
+12:32
+And.
+Pode.
+Star.
+Pode ser?
+Pode ser que tenha caído alguma regra aí, viu pessoal? A gente tem que tem que dar uma avaliada.
+Antonio Coelho Guimaraes Filho
+12:32
+E o que eu falei para o Vicente que está intermitente, está na sexta-feira eu estava tomando esse toco.
+Patricia Vourakis Barbosa Braga
+12:32
+Okay.
+Jesse Mouta Pereira Batista
+12:32
+Mhm
