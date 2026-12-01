@@ -1,19 +1,41 @@
-O Grafana ainda funciona porque montou antes do registro sumir. Com isso o diagnóstico está completo.
 
-1. Validar que o IP serve o export do registry
 
-Como é NFS 4.1, o showmount pode não responder. O teste mais confiável é montar o export num nó:
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]#
 
-bash
-nslookup 10.122.39.140     # reverso: pode revelar se o servidor foi renomeado
+[root@cadnpcldlx157 p585600]#
 
-oc debug node/cadnpcldlx171 -- chroot /host sh -c 'mkdir -p /tmp/t && mount -t nfs -o vers=4.1 10.122.39.140:/FS_REGISTRYCENTRALIZADO /tmp/t && ls /tmp/t | head && umount /tmp/t'
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]# oc debug node/cadnpcldlx1161 -- chroot /host grep h6005 /proc/mounts
+Starting pod/cadnpcldlx1161-debug ...
+To use host binaries, run `chroot /host`
 
-Se listar o conteúdo (normalmente a pasta docker), o storage está ok e o problema é só o DNS.
+Removing debug pod ...
+[root@cadnpcldlx157 p585600]# oc debug node/cadnpcldlx171 -- chroot /host grep h6005 /proc/mounts
+Starting pod/cadnpcldlx171-debug ...
+To use host binaries, run `chroot /host`
+h6005v020.ad.caixa:/FS_MONITORACAO_CEPTI/grafanaprdonline /var/lib/kubelet/pods/aa56e4a5-3cb2-452e-8cc9-e084df86fc68/volumes/kubernetes.io~nfs/pv-monitoracao-ceptibr nfs4 rw,relatime,vers=4.1,rsize=262144,wsize=262144,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.122.36.212,local_lock=none,addr=10.122.39.140 0 0
 
-2. Correção definitiva: DNS
+Removing debug pod ...
+[root@cadnpcldlx157 p585600]# nslookup 10.122.39.140
+** server can't find 140.39.122.10.in-addr.arpa.: NXDOMAIN
 
-Peça ao time de DNS/AD para recriar o registro A h6005v020.ad.caixa → 10.122.39.140. Passe também a lista dos 4 PVs afetados, incluindo os de produção (ansible-producao, automacoes-producao, grafanaprdonline). Assim que o nome resolver, apague o pod do registry para ele montar de novo:
+[root@cadnpcldlx157 p585600]# oc debug node/cadnpcldlx171 -- chroot /host sh -c 'mkdir -p /tmp/t && mount -t nfs -o vers=4.1 10.122.39.140:/FS_REGISTRYCENTRALIZADO /tmp/t && ls /tmp/t | head && umount /tmp/t'
+Starting pod/cadnpcldlx171-debug ...
+To use host binaries, run `chroot /host`
+a
+b
+c
+d
+docker
+nohup.out
+z
 
-bash
-oc delete pod -n openshift-image-registry -l docker-registry=default
+Removing debug pod ...
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]#
+[root@cadnpcldlx157 p585600]#
