@@ -1,86 +1,41 @@
+1. Ver o que atende na 443 e se o serviço está de pé
 
-***********************************************************************
-p585600@10.121.105.31's password:
-Last login: Fri Nov 27 11:29:08 2026 from 10.122.150.31
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ sudo su
+bash
+ss -lntp | grep -E ':(80|443|1936|9000)\b'
+systemctl status haproxy --no-pager    # ou nginx, conforme o passo acima
+journalctl -u haproxy --since "2 hours ago" --no-pager | tail -50
 
-Presumimos que você recebeu as instruções de sempre do administrador
-de sistema local. Basicamente, resume-se a estas três coisas:
+2. Descobrir quem gera o 503 pelo corpo da resposta
 
-    #1) Respeite a privacidade dos outros.
-    #2) Pense antes de digitar.
-    #3) Com grandes poderes vêm grandes responsabilidades.
+bash
+curl -k -s https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/ | head -20
+Se vier No server is available to handle this request, o 503 é do HAProxy desta VM: nenhum router de backend está saudável. Siga para o passo 3.
+Se vier a página Application is not available do OpenShift, o LB está ok e o router não encontrou endpoint para a rota do registry. Siga para o passo 4.
 
-[sudo] senha para p585600:
-[root@cadnpcldlx157 p585600]#
-[root@cadnpcldlx157 p585600]#
-[root@cadnpcldlx157 p585600]#
-[root@cadnpcldlx157 p585600]# hostname -i
-10.121.105.31
-[root@cadnpcldlx157 p585600]#
-[root@cadnpcldlx157 p585600]#
-[root@cadnpcldlx157 p585600]#
+3. Se o 503 for do LB: ver o estado dos backends
 
+bash
+grep -nE 'frontend|backend|server|bind|check' /etc/haproxy/haproxy.cfg
+# status dos backends (se o socket de stats estiver configurado)
+echo "show stat" | socat stdio /var/lib/haproxy/stats | cut -d, -f1,2,18,19 | column -s, -t
+# testar cada nó de router/infra direto, pulando o LB
+curl -k -s -o /dev/null -w "%{http_code}\n" --resolve default-route-openshift-image-registry.apps.produtos4.caixa:443:<IP_NO_INFRA> https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
+nc -zv <IP_NO_INFRA> 443
 
+Se todos os servers estiverem DOWN e o nc falhar, o problema está nos nós infra ou nos pods do router, não no registry.
 
+4. Se o 503 for do router: verificar o registry no cluster
 
+bash
+oc get co image-registry ingress
+oc get pods -n openshift-image-registry -o wide
+oc get pods -n openshift-ingress -o wide
+oc get route default-route -n openshift-image-registry
+oc get endpoints image-registry -n openshift-image-registry
+oc logs -n openshift-image-registry deploy/image-registry --tail=50
 
-mages-ads/sitch-jsf-backend:1.0.0.0"
-70s         Warning   Failed                        pod/sitch-jsf-backend-des-132-tqtj6               Error: ImagePullBackOff
-2m50s       Normal    SuccessfulCreate              replicationcontroller/sitch-jsf-backend-des-132   Created pod: sitch-jsf-backend-des-132-tqtj6
-64s         Normal    SuccessfulDelete              replicationcontroller/sitch-jsf-backend-des-132   Deleted pod: sitch-jsf-backend-des-132-tqtj6
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$
--sh-4.2$
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$
--sh-4.2$
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$ curl -k -s -o /dev/null -w "%{http_code}\n" https://default-route-openshift-image-registry.apps.produtos4.caixa/v2/
-503
--sh-4.2$
+Um endpoint vazio ou um pod do registry fora de Running explica o 503. Nesse caso, olhe também o storage do registry (oc get pvc -n openshift-image-registry), porque se o PV/NFS estiver com problema o pod não sobe.
 
+Por que isso derruba o sitch-jsf-backend: o ImagePullBackOff vem do cluster de DES puxando a imagem build-images-ads/sitch-jsf-backend:1.0.0.0 do produtos4 pela rota externa. Com a rota em 503, qualquer aplicação que dependa de imagem do build-images-ads deve falhar igual, então provavelmente é um incidente geral, não algo do SITCH. Vale comparar com outro namespace que tenha feito deploy recente para confirmar.
 
-Microsoft Windows [versão 10.0.26200.9911]
-(c) Microsoft Corporation. Todos os direitos reservados.
-
-C:\Users\p585600>nslookup default-route-openshift-image-registry.apps.produtos4.caixa
-Servidor:  dfaddssd001.corp.caixa.gov.br
-Address:  10.222.149.10
-
-Não é resposta autoritativa:
-Nome:    default-route-openshift-image-registry.apps.produtos4.caixa
-Address:  10.121.105.31
-
-
-C:\Users\p585600>
-
-
-
-entrei no servidor do produtos q4 conseguimos ver poque esta danos 503?
+Me cola a saída dos passos 1 e 2 que eu te digo para qual lado seguir.
