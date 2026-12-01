@@ -1,35 +1,18 @@
-O erro no --sort-by também é do oc antigo. Pegue os eventos sem ordenar. O pod já foi apagado, mas os eventos ficam por cerca de 1h:
 
-bash
-oc get events -n sitch-des | grep -i -E "pull|image|tqtj6"
-
-Se não aparecer nada, reproduza o erro com um pod de teste preso no mesmo nó 019, sem volume nenhum:
-
-bash
-cat <<EOF | oc apply -f -
-apiVersion: v1
-kind: Pod
-metadata: {name: teste-pull-sitch, namespace: sitch-des}
-spec:
-  nodeName: ceadecldlx019.nprd.caixa
-  restartPolicy: Never
-  containers:
-  - name: t
-    image: default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sitch-jsf-backend:1.0.0.0
-    imagePullPolicy: Always
-    command: [sh, -c, 'echo OK']
-EOF
-sleep 20
-oc get pod teste-pull-sitch -n sitch-des -o jsonpath='{.status.containerStatuses[0].state.waiting.message}{"\n"}'
-oc delete pod teste-pull-sitch -n sitch-des
-
-Aproveite e veja se o pull secret do namespace aponta para o produtos4:
-
-bash
-oc get sa default -n sitch-des -o jsonpath='{.imagePullSecrets}{"\n"}'
-oc get secret -n sitch-des | grep -i -E "dockercfg|pull|produtos4"
-
-A mensagem do pull é o que decide o caminho:
-
-manifest unknown / not found: a tag 1.0.0.0 foi limpa do build-images-ads. Aí é preciso rodar a release, com o volume /sitch incluído nela.
-unauthorized: o namespace não tem pull secret válido para o produtos4. Basta criar ou renovar o secret e repetir o oc rollout latest.
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get events -n sitch-des | grep -i -E "pull|image|tqtj6"
+2m51s       Normal    Pulled                        pod/sitch-jsf-backend-des-132-deploy              Container image "quay.io/openshift/okd-content@sha256:0c49a1e144b537b9c69339d504287fe5c6974ffe69a3212345a5608c06db8a18" already present on machine
+2m49s       Normal    Scheduled                     pod/sitch-jsf-backend-des-132-tqtj6               Successfully assigned sitch-des/sitch-jsf-backend-des-132-tqtj6 to ceadecldlx019.nprd.caixa
+2m47s       Normal    AddedInterface                pod/sitch-jsf-backend-des-132-tqtj6               Add eth0 [25.3.7.195/23] from openshift-sdn
+84s         Normal    Pulling                       pod/sitch-jsf-backend-des-132-tqtj6               Pulling image "default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sitch-jsf-backend:1.0.0.0"
+84s         Warning   Failed                        pod/sitch-jsf-backend-des-132-tqtj6               Failed to pull image "default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sitch-jsf-backend:1.0.0.0": rpc error: code = Unknown desc = pinging container registry default-route-openshift-image-registry.apps.produtos4.caixa: invalid status code from registry 503 (Service Unavailable)
+84s         Warning   Failed                        pod/sitch-jsf-backend-des-132-tqtj6               Error: ErrImagePull
+70s         Normal    BackOff                       pod/sitch-jsf-backend-des-132-tqtj6               Back-off pulling image "default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sitch-jsf-backend:1.0.0.0"
+70s         Warning   Failed                        pod/sitch-jsf-backend-des-132-tqtj6               Error: ImagePullBackOff
+2m50s       Normal    SuccessfulCreate              replicationcontroller/sitch-jsf-backend-des-132   Created pod: sitch-jsf-backend-des-132-tqtj6
+64s         Normal    SuccessfulDelete              replicationcontroller/sitch-jsf-backend-des-132   Deleted pod: sitch-jsf-backend-des-132-tqtj6
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
