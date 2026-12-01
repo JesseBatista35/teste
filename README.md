@@ -1,65 +1,23 @@
--sh-4.2$ oc project sitch-des
-Now using project "sitch-des" on server "https://api.nprd.caixa:6443".
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ cat <<EOF | oc apply -f -
-> apiVersion: v1
-> kind: PersistentVolume
-> metadata:
->   name: sitch-jsf-backend-siccp-des
-> spec:
->   capacity: {storage: 50Gi}
->   accessModes: [ReadWriteMany]
->   persistentVolumeReclaimPolicy: Retain
->   mountOptions: [nfsvers=3, hard]
->   nfs: {server: nprdnfs01.ad.caixa, path: /fs_sitch}
->   claimRef: {namespace: sitch-des, name: sitch-jsf-backend-siccp-des}
-> ---
-> apiVersion: v1
-> kind: PersistentVolumeClaim
-> metadata: {name: sitch-jsf-backend-siccp-des, namespace: sitch-des}
-> spec:
->   accessModes: [ReadWriteMany]
->   resources: {requests: {storage: 50Gi}}
->   volumeName: sitch-jsf-backend-siccp-des
->   storageClassName: ""
-> EOF
-persistentvolume/sitch-jsf-backend-siccp-des created
-persistentvolumeclaim/sitch-jsf-backend-siccp-des created
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pvc sitch-jsf-backend-siccp-des -n sitch-des
-NAME                          STATUS    VOLUME                        CAPACITY   ACCESS MODES   STORAGECLASS   AGE
-sitch-jsf-backend-siccp-des   Bound     sitch-jsf-backend-siccp-des   50Gi       RWX                           9s
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get dc sitch-jsf-backend-des -n sitch-des -o yaml > dc-sitch-jsf-backend-des-bkp.yaml
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc set volume dc/sitch-jsf-backend-des -n sitch-des --add \
->   --name=sitch-jsf-backend-siccp-des \
->   --type=persistentVolumeClaim \
->   --claim-name=sitch-jsf-backend-siccp-des \
->   --mount-path=/sitch
-deploymentconfig.apps.openshift.io/sitch-jsf-backend-des volume updated
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pods -n sitch-des -w
-NAME                               READY     STATUS      RESTARTS   AGE
-sitch-jsf-backend-des-130-deploy   0/1       Completed   0          39d
-sitch-jsf-backend-des-131-989nk    1/1       Running     1          39d
-sitch-jsf-backend-des-131-deploy   0/1       Completed   0          39d
+Checking deployment config triggers and rolling out manually.
 
+Não subiu pod novo porque o DC provavelmente não tem o trigger de ConfigChange, ou está pausado. Isso é comum quando quem faz o deploy é a release. O volume foi gravado no DC, só falta disparar o rollout.
 
+bash
+# 1. Confirmar que o volume entrou e ver triggers/pausa
+oc get dc sitch-jsf-backend-des -n sitch-des -o jsonpath='{.spec.paused}{"\n"}{.spec.triggers}{"\n"}'
+oc set volume dc/sitch-jsf-backend-des -n sitch-des
 
-^C-sh-4.2$ oc get pods -n sitch-des -w
-NAME                               READY     STATUS      RESTARTS   AGE
-sitch-jsf-backend-des-130-deploy   0/1       Completed   0          39d
-sitch-jsf-backend-des-131-989nk    1/1       Running     1          39d
-sitch-jsf-backend-des-131-deploy   0/1       Completed   0          39d
+# 2. Disparar o rollout
+oc rollout latest dc/sitch-jsf-backend-des -n sitch-des
+Se o primeiro comando mostrar true (DC pausado), rode oc rollout resume dc/sitch-jsf-backend-des -n sitch-des antes do rollout latest.
+O oc set volume sem --add lista os volumes. O sitch-jsf-backend-siccp-des → /sitch tem que aparecer ali.
 
+Depois acompanhe e valide:
+
+bash
+oc get pods -n sitch-des -w
+# quando o -132-xxxx estiver 1/1:
+POD=$(oc get pods -n sitch-des --no-headers | awk '/sitch-jsf-backend-des-132-/ && !/deploy/ {print $1}')
+oc rsh -n sitch-des $POD sh -c 'df -h /sitch /sistemas/SITCH; touch /sitch/teste_esteira && echo ESCRITA OK && rm -f /sitch/teste_esteira'
+
+Se o DC não tiver trigger de ConfigChange, quase certamente é a release que aplica o DC. Isso reforça o ponto de incluir o volume /sitch na release, senão o próximo deploy remove o volume.
