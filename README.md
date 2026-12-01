@@ -1,25 +1,23 @@
-Ver o motivo exato
 
-bash
-oc get pod sitch-jsf-backend-des-132-tqtj6 -n sitch-des -o wide
-oc get events -n sitch-des --sort-by=.lastTimestamp | grep -i -E "pull|image" | tail -10
-oc get dc sitch-jsf-backend-des -n sitch-des -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get pod sitch-jsf-backend-des-132-tqtj6 -n sitch-des -o wide
+NAME                              READY     STATUS             RESTARTS   AGE       IP           NODE                       NOMINATED NODE   READINESS GATES
+sitch-jsf-backend-des-132-tqtj6   0/1       ImagePullBackOff   0          93s       25.3.7.195   ceadecldlx019.nprd.caixa   <none>           <none>
+-sh-4.2$ oc get events -n sitch-des --sort-by=.lastTimestamp | grep -i -E "pull|image" | tail -10
+F1201 15:26:58.010497   88621 sorter.go:306] Field {.lastTimestamp} in *unstructured.Unstructured is an unsortable type: interface, err: unsortable type: <nil>
+-sh-4.2$ oc get dc sitch-jsf-backend-des -n sitch-des -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sitch-jsf-backend:1.0.0.0
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc rollout cancel dc/sitch-jsf-backend-des -n sitch-des
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get pods -n sitch-des -w
+NAME                               READY     STATUS      RESTARTS   AGE
+sitch-jsf-backend-des-130-deploy   0/1       Completed   0          39d
+sitch-jsf-backend-des-131-989nk    1/1       Running     1          39d
+sitch-jsf-backend-des-131-deploy   0/1       Completed   0          39d
 
-Use get events em vez de describe, porque o describe dá aquele erro com o seu oc 3.11.
-
-Como ler a mensagem do evento:
-
-manifest unknown / not found: a tag 1.0.0.0 não existe mais no build-images-ads, foi limpa. Só resolve com deploy novo pela release, que publica a imagem atual.
-unauthorized / authentication required: o pull secret do namespace para o registry do produtos4 expirou ou está errado.
-timeout / no route / x509: problema de acesso desse nó ao registry.
-
-Para não ficar com um deploy pendurado agora
-
-bash
-oc rollout cancel dc/sitch-jsf-backend-des -n sitch-des
-
-Isso mantém o 131 rodando. O volume /sitch continua gravado no DC e entra no próximo rollout que funcionar.
-
-Se o motivo for a tag sumida, o caminho natural é rodar a release do SITCH em DES. Antes, confira se a release reaplica o DC: se reaplicar, o volume /sitch precisa estar na release, senão ela apaga o volume na mesma hora.
-
-Cole aqui a linha do evento que eu te digo qual dos três casos é.
