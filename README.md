@@ -1,58 +1,14 @@
-https://10.192.224.102:7083/sibbr/situacao-cadastral
+cd /logs/jboss-eap/hc/servers
 
+# 1. Quantas falhas CI099 por instância/arquivo (pega os rotacionados também)
+grep -c "CI099" */server.log* 2>/dev/null | grep -v ":0$"
 
- Antonio Coelho Guimaraes Filho
-12:34
-Aí, na verdade, só pessoal do CIPES poderia ajudar nessa questão aí, tá, Patrícia? Que eu não conheço a infra dos CIPES, né?
-Patricia Vourakis Barbosa Braga
-12:34
-Mhm.
-Antonio Coelho Guimaraes Filho
-12:34
-Eu só sou um consumidor dessa API.
-Roger Costa Machado
-12:34
-Entendi, você está fazendo chamada via API manager ou pesquisa cadastral e quando faz essa chamada, ele está retornando 500.
-Antonio Coelho Guimaraes Filho
-12:34
-É, na verdade eu chamo via aplicação, né? Eu chamo via Sifec CCR, mas aí para mim isolar minha aplicação que não tem a ver com minha aplicação, eu montei a chamada via postman aqui e estou mostrando que não tem nada a ver com a nossa aplicação, entendeu? Tem a ver com a aplicação dos caras lá.
-Patricia Vourakis Barbosa Braga
-12:34
-Isso.
-Roger Costa Machado
-12:34
-Sim.
-Set.
-Sim.
-Jesse Mouta Pereira Batista
-12:35
-Mm-hmm.
-Roger Costa Machado
-12:35
-Sim.
-Antonio Coelho Guimaraes Filho
-12:35
-Eu tô chamando os cara direto aqui via API, né?
-Eu tenho um problema na infraestrutura desse cara aqui entendeu do CIPES
-Você precisa cadastrar?
-Roger Costa Machado
-12:35
-Entendi.
-Antonio Coelho Guimaraes Filho
-12:35
-Eu consigo pegar o servidor deles, eu acho.
-Roger Costa Machado
-12:35
-ele pode ou ele faz uma chamada via direto né ou via barramento ou via Six web né
-Antonio Coelho Guimaraes Filho
-12:35
-Não sei se resolveria.
-Eu não sei te falar porque eu não sou de lá, aí eu não sei te falar como é que eles fazem essa mágica aí.
-Roger Costa Machado
-12:35
-Central.
-Hope.
-Ajudaria se.
-Antonio Coelho Guimaraes Filho
-12:35
-Eu consigo pegar o servidor, que onde está publicado essa API aqui, deixa eu pegar aqui, quer ver?
+# 2. Status de todas as respostas da pesquisa cadastral (200 x 500), com o arquivo
+grep -A10 "pesquisa-cadastral/v1/pesquisar" */server.log* | grep -E "1 < [0-9]{3}$" | sort | uniq -c
+
+# 3. Primeira e última ocorrência do erro (para saber desde quando)
+grep -h "CI099" */server.log* | head -1
+grep -h "CI099" */server.log* | tail -1
+
+# 4. CPFs que falharam x que funcionaram (dado x região)
+grep -B12 "CI099" */server.log* | grep -o "cpf=[0-9]*" | sort | uniq -c
