@@ -1,4 +1,4 @@
-<img width="1041" height="852" alt="image" src="https://github.com/user-attachments/assets/94fe873b-bc33-44d4-8a60-c4d31fc30439" />
-
-
-estou rodando uma nova release pra gente ver o comprotamento 
+oc set volume dc/sitch-jsf-backend-des -n sitch-des
+oc get pvc,pv -n sitch-des | grep -i sitch
+POD=$(oc get pods -n sitch-des --no-headers | grep sitch-jsf-backend-des | grep -v deploy | grep Running | awk '{print $1}' | tail -1)
+oc rsh -n sitch-des $POD df -h /sitch /sistemas/SITCH
