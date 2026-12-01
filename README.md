@@ -1,4 +1,8 @@
-<img width="1816" height="968" alt="image" src="https://github.com/user-attachments/assets/6eb41741-f90d-4f30-b4aa-737557ac0fcc" />
+Prezados, obrigado pelo retorno.
 
+De fato, o .NET 10 consta como stack autorizado pelo Capítulo de Codificação. Porém, na verificação técnica do ambiente atual de esteiras (Azure DevOps/OKD4), constatamos que ele ainda não está implantado:
 
-Prezados, o Capítulo de Codificação orienta a só criar novas aplicações .NET na versão 10, e no link abaixo essa versão está como stack autorizado, favor verificar.https://caixa.sharepoint.com/sites/Desenvolvedores/SitePages/Stacks-Autorizados.aspx?isSPOFile=1&xsdata=MDV8MDJ8fDYyNWE5OGE3NjhlZDRmMzZkYzkzMDhkZjRmYjhiZDBjfGFiOWJiYTk4Njg0YTQzZmJhZGQ4OWMyYmViZWRlMjI5fDB8MHw2MzkzMTczMjY5NzQyMTMyNjd8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T2pZeVlqVXdPRGMwTFRBME1ESXRORGRsTkMxaU1HRTFMVE0wT0dJMVkySmxaVE0wTVY5aE16WTNOekE0TlMwd1pqVXdMVFF4TW1FdFlUUXpNQzFrWWpBME9HRmhNV1U0TWpSQWRXNXhMbWRpYkM1emNHRmpaWE12YldWemMyRm5aWE12TVRjNU5qRXpOVGc1TkRJMk5RPT18ZDcxZjhjYjA5N2JjNDc4Zjc4ZmIwOGRmNGZiOGJkMGN8NGVlM2E1MDJkMDBkNDI3N2IxZjM3ZWUwYTVlMWJiZjc%3D&sdata=RUE1OUJuZFNzRjdsVTRmcDR0QVJvMTBidGVVUEhUM2dBcVJ3MkQ2MXhqMD0%3D&ovuser=ab9bba98-684a-43fb-add8-9c2bebede229%2Cc135289%40corp.caixa.gov.br&TeamsCID=19a34f49-43f1-4f15-85f1-1e17c0fe8850&OR=Teams-HL&CT=1796135898262&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjExMDEwMDcxNiIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D
+os agentes de build (pool Build-Linux-OKD4) têm SDK até a versão 8.0.303;
+a imagem de runtime dotnet-runtime no InfraFácil está disponível até a versão 8.0.
+
+A disponibilização dessa versão depende do time responsável pelos agentes e pelas imagens base. Vamos manter a demanda pendente e escalar o ponto para verificar a previsão de disponibilização do .NET 10 nessa esteira ou a orientação de uso da esteira FusionX/GitHub Actions para aplicações .NET 10. Retornamos assim que tivermos a definição.
