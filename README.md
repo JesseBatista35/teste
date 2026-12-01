@@ -1,11 +1,24 @@
-Entendi, obrigado! Então a pasta SITCH_TQS_FGW é a da interface com o SIB2B/SINAF, e hoje ela está montada no TQS em /sistemas/SITCH.
+Antes de encaminhar, confirme em 2 minutos:
 
-No DES, esse mesmo /sistemas/SITCH aponta para a pasta do SIACB, onde estão chegando os arquivos do SICCP.
+Veja se o secret do cluster bate com a Library (BT_CLIENT_ID = e566e421-...):
+bash
+oc get secret bt-client-secret-sidis-internet-backend-des -n sidis-des -o jsonpath='{.data.BT_CLIENT_ID}' | base64 -d; echo
+oc get secret bt-client-secret-sidis-internet-backend-des -n sidis-des -o jsonpath='{.metadata.creationTimestamp}{"\n"}'
+Teste o token direto para ver a mensagem de erro do cofre:
+bash
+ID=$(oc get secret bt-client-secret-sidis-internet-backend-des -n sidis-des -o jsonpath='{.data.BT_CLIENT_ID}' | base64 -d)
+SEC=$(oc get secret bt-client-secret-sidis-internet-backend-des -n sidis-des -o jsonpath='{.data.BT_CLIENT_SECRET}' | base64 -d)
+curl -sk -X POST https://sicsn.caixa/BeyondTrust/api/public/v3/Auth/connect/token \
+  -d "grant_type=client_credentials" --data-urlencode "client_id=$ID" --data-urlencode "client_secret=$SEC"; echo
 
-Pelo que entendi, o SITCH precisa dos dois fluxos:
-- receber os cheques devolvidos do SICCP: novo compartilhamento /fs_sitch, montado em /sitch, como pedido na WO;
-- gravar o arquivo para o SINAF: pasta do SIB2B, em /sistemas/SITCH.
+Se a máquina onde você está não alcançar o sicsn.caixa, rode o teste de dentro do pod 333 com oc rsh.
 
-Pode confirmar com o desenvolvedor:
-1. Se a aplicação vai ler os arquivos do SICCP em /sitch (o novo ponto de montagem) e gravar o arquivo do SINAF em /sistemas/SITCH.
-2. Se, no DES, o /sistemas/SITCH deve continuar na pasta do SIACB ou passar para a pasta do SIB2B de DES (se existir uma, qual é o caminho).
+Como ler o resultado:
+
+ID ou secret diferentes da Library: a release gravou valor errado no secret. Corrija a Library ou a task que cria o secret e refaça o deploy.
+Valores iguais e o curl retornando invalid_client: a credencial não vale mais no cofre. Encaminhe à Segurança ou ao time do cofre para validar ou regenerar o client e566e421-eba4-4ab5-a075-7b9658b051ed. Depois atualize BT_CLIENT_SECRET no grupo SIDIS-internet-backend-BT-VAULT-DES.
+Retornou token: o problema está nas permissões dos segredos da lista (SIDIS_DES/...), e o 400 viria em outra chamada. Me mande a saída nesse caso.
+
+A aplicação continua no ar pelo pod 333, então DES não está indisponível. Só as versões novas não sobem.
+
+Um aviso à parte: no grupo DES ficaram em texto aberto SIDIS-SECRET, KEYCLOAK_CREDENTIAL e SIDIS-INT_API_KEY, e no grupo TQS também SIDIS-SERVICE_CERTIFICATE_PASSWORD. Valeria marcar essas variáveis como secretas ou levá-las para o cofre.
