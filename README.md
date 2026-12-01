@@ -1,4 +1,8 @@
-oc debug node/ceadecldlx021.nprd.caixa -- chroot /host bash -c '
+
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$ oc debug node/ceadecldlx021.nprd.caixa -- chroot /host bash -c '
 echo "== rota até o nprdnfs01 =="; ip route get 10.188.5.88
 echo "== IPs do nó =="; ip -4 -o a | awk "{print \$2, \$4}"
 echo "== showmount =="; showmount -e nprdnfs01.ad.caixa 2>&1 | grep -i -E "sitch|Export|denied|error"
@@ -11,3 +15,8 @@ if mount -t nfs -o nfsvers=3 nprdnfs01.ad.caixa:/fs_sitch /tmp/teste_sitch; then
 fi
 rmdir /tmp/teste_sitch
 '
+-bash: oc: command not found
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
+[p585600@cadsvitrlx100 ~]$
