@@ -1,5 +1,1 @@
-No arquivo jboss/standalone.conf (ou standalone.conf do repo de config), adiciona no fim do arquivo estas duas linhas:
-
-bash
-# SIGSJ - encoding ISO-8859-1 (SIROT/mainframe)
-JAVA_OPTS="$JAVA_OPTS -Dfile.encoding=ISO-8859-1 -Dsun.jnu.encoding=ISO-8859-1"
+oc rsh -n simov-tqs <pod-backend> bash -c 'timeout 5 bash -c "</dev/tcp/10.116.29.201/31153" && echo OK || echo BLOQUEADO'
