@@ -1,9 +1,16 @@
-Pessoal, para conhecimento:
+Encerramento – Atualização da esteira para .NET 10 – SISEI-csharp-batch (build 7011)
 
-As releases da esteira-jboss-vm-v2 estavam falhando no step "Configurando Stack de Monitoração" (timeout ao baixar o node_exporter de http://10.122.154.12/deploy/node_exporter). Isso afetava SIGSJ, SIRTA, SIOPI e os demais sistemas legados.
+Foi solicitada a atualização da esteira de build e release do SISEI-csharp-batch do .NET SDK 8 para o .NET 10.
 
-Causa: a placa de rede da VM CBRSVAPRLX017 (10.122.154.12), que distribui o node_exporter, estava desconectada no vCenter.
+Após análise e alinhamento interno, informamos que o .NET 10 não está disponível no ambiente de esteiras da Caixa. Hoje, a versão mais recente suportada é a 8.0:
 
-Correção: a placa de rede foi reconectada. Testamos de novo e o acesso voltou (porta 80 aberta, HTTP 200). A release SIRTA-legado-esteira-51 rodou com sucesso, inclusive o step de monitoração.
+Agentes de build: o pool Build-Linux-OKD4, usado pela build 7011, tem SDKs até a versão 8.0.303;
+Imagem de runtime (release): no InfraFácil, a imagem dotnet-runtime está disponível até a versão 8.0.
 
-👉 Se chegar demanda com erro no step "Configurando Stack de Monitoração", basta rodar a release novamente. O problema já está resolvido.
+Por esse motivo, a solicitação não pode ser atendida neste momento, e a esteira continua configurada com o .NET 8 (DOTNET_VERSION 8.0.303 e tag_imagem 8.0).
+
+Ação necessária do time do projeto: o repositório tem um global.json exigindo o SDK 10.0.401, o que impede a execução da build nos agentes atuais. Para voltar a gerar versões pela esteira, é preciso retornar o global.json e o TargetFramework do projeto para a versão 8.
+
+Quando o .NET 10 for disponibilizado no ambiente de esteiras, uma nova demanda pode ser aberta para a atualização.
+
+Demanda encerrada.
