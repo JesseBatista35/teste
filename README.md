@@ -1,6 +1,6 @@
 embed-server --server-config=standalone-full-ha.xml
-if (outcome != success) of /core-service=module-loading/:list-resource-loader-paths(module=com.ibm.mq)
-    module add --name=com.ibm.mq --resources=/tmp/src/wmq.jmsra-9.4.1.0.rar
-else 
-    echo module com.ibm.mq already installed
+if (outcome != success) of /core-service=module-loading/:list-resource-loader-paths(module=com.oracle.ojdbc8)
+    module add --name=com.oracle.ojdbc8 --resources=/tmp/src/ojdbc8-12.2.0.1.jar --dependencies=javax.api,javax.transaction.api
+else
+    echo module com.oracle.ojdbc8 already installed
 end-if
