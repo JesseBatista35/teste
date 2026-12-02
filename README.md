@@ -1,17 +1,14 @@
+Rode isto:
 
-[jboss@sbrdeapllx0001 ~]$
-[jboss@sbrdeapllx0001 ~]$
-[jboss@sbrdeapllx0001 ~]$
-[jboss@sbrdeapllx0001 ~]$
-[jboss@sbrdeapllx0001 ~]$ find / -name domain.xml -path '*configuration*' 2>/dev/null | grep -v backup
+bash
+cd /opt/jboss/jboss-eap/dc/configuration
+ls host*.xml
+grep -A2 '<domain-controller>' host*.xml
+awk '/<server-group name=/{sg=$0} /SICCR_PJ_(TESTE_MOCK_RETORNO_SICLI|IS_SICLI_REST_MOCK)/{print NR": "sg; print "    "$0}' domain.xml
 
-/opt/jboss/jboss-eap/dc/configuration/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.3.CP/configuration/domain/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.6.CP/configuration/domain/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.5.CP/configuration/domain/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.4.CP/configuration/domain/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.7.CP/configuration/domain/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.2.CP/configuration/domain/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.8.CP/configuration/domain/domain.xml
-/opt/jboss/jboss-eap/.installation.bkp.2025-09-11/patches/jboss-eap-6.4.1.CP/configuration/domain/domain.xml
+Para ver todos os server-groups, e localizar quais são o DES1 e o DES2:
 
+bash
+grep -n '<server-group name=' domain.xml
+
+Me manda a saída. Com ela eu monto os comandos do CLI já com os nomes certos.
