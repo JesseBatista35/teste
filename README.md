@@ -1,12 +1,15 @@
 
-p585600@cadtqapllx046:~$ ps -ef | grep jboss
-jboss     31559      1  0 Nov04 ?        00:00:00 /bin/sh /opt/jboss/jboss//bin/standalone.sh -Djboss.bind.address.management=0.0.0.0
-jboss     31688  31559  0 Nov04 ?        02:43:54 /usr/lib/jvm/jdk-1.8.0_451-oracle-x64/bin/java -D[Standalone] -server -XX:+UseCompressedOops -verbose:gc -Xloggc:/opt/jboss/jboss/standalone/log/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=3M -XX:-TraceClassUnloading -Xms1303m -Xmx1303m -XX:MaxPermSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -Djboss.modules.policy-permissions=true -Djdk.tls.client.protocols=TLSv1.3,TLSv1.2 -Dhttps.protocols=TLSv1.3,TLSv1.2 -Dorg.jboss.boot.log.file=/opt/jboss/jboss/standalone/log/server.log -Dlogging.configuration=file:/opt/jboss/jboss/standalone/configuration/logging.properties -jar /opt/jboss/jboss/jboss-modules.jar -mp /opt/jboss/jboss/modules -jaxpmodule javax.xml.jaxp-provider org.jboss.as.standalone -Djboss.home.dir=/opt/jboss/jboss -Djboss.server.base.dir=/opt/jboss/jboss/standalone -Djboss.bind.address.management=0.0.0.0
-p585600  110087 110062  0 13:54 pts/1    00:00:00 grep jboss
-jboss    122519      1  0 Oct30 ?        00:00:00 /bin/sh /opt/jboss/jboss//bin/standalone.sh -Djboss.bind.address.management=0.0.0.0
-jboss    122648 122519  0 Oct30 ?        03:53:56 /usr/lib/jvm/jdk-1.8.0_451-oracle-x64/bin/java -D[Standalone] -server -XX:+UseCompressedOops -verbose:gc -Xloggc:/opt/jboss/jboss/standalone/log/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=3M -XX:-TraceClassUnloading -Xms1303m -Xmx1303m -XX:MaxPermSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -Djboss.modules.policy-permissions=true -Djdk.tls.client.protocols=TLSv1.3,TLSv1.2 -Dhttps.protocols=TLSv1.3,TLSv1.2 -Dorg.jboss.boot.log.file=/opt/jboss/jboss/standalone/log/server.log -Dlogging.configuration=file:/opt/jboss/jboss/standalone/configuration/logging.properties -jar /opt/jboss/jboss/jboss-modules.jar -mp /opt/jboss/jboss/modules -jaxpmodule javax.xml.jaxp-provider org.jboss.as.standalone -Djboss.home.dir=/opt/jboss/jboss -Djboss.server.base.dir=/opt/jboss/jboss/standalone -Djboss.bind.address.management=0.0.0.0
-p585600@cadtqapllx046:~$
-p585600@cadtqapllx046:~$
-p585600@cadtqapllx046:~$ hostname -i
-10.116.26.110
-p585600@cadtqapllx046:~$
+Rode estes comandos, só de leitura:
+
+bash
+# 1. Qual processo está de fato escutando as portas
+sudo ss -ltnp | grep -E 'java|:443|:8443|:8080|:9990'
+
+# 2. Estado dos deployments (procure .deployed, .failed, .undeployed, .isdeploying)
+ls -la /opt/jboss/jboss/standalone/deployments/
+
+# 3. Últimas mensagens do server.log sobre o sigoc e erros
+sudo grep -iE 'sigoc|WFLYSRV|JBAS|ERROR' /opt/jboss/jboss/standalone/log/server.log | tail -40
+ls -la /opt/jboss/jboss/standalone/log/
+
+Como ler:
