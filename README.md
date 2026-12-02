@@ -1,122 +1,26 @@
-Boa tarde. Peguei esse erro NO AMBIENTE  e não ocorre no LOCAL...A geração de PDF estão todas quebrando. vc consegue verificar?
+Comandos — na VM do intranet (caddeapllx955):
 
+bash
+sudo su -
+# a fonte existe na VM?
+fc-list | grep -i lucida
+# lista o que tem instalado (pra ver alternativas)
+fc-list | sort | head -40
 
-  at javax.faces.component.MethodBindingMethodExpressionAdapter.invoke(MethodBindingMethodExpressionAdapter.java:88)
-  ... 69 more
-[ERROR] 2026/12/01 15:53:46 jsf.lifecycle[default task-35] - JSF1054: (Phase ID: INVOKE_APPLICATION 5, View ID: /contas-depositos-levantamentos/consulta-alteracao/filtro.xhtml) Exception thrown during phase execution: javax.faces.event.PhaseEvent[source=com.sun.faces.lifecycle.LifecycleImpl@3242e7a]
-[ERROR] 2026/12/01 15:53:46 webapp.BaseXMLFilter[default task-35] - Exception in the filter chain
-javax.servlet.ServletException: #{consultaAlteracaoMB.gerarPdf}: net.sf.jasperreports.engine.util.JRFontNotFoundException: Font 'Lucida Sans' is not available to the JVM. See the Javadoc for more details.
-  at javax.faces.webapp.FacesServlet.service(FacesServlet.java:277)
-  at io.undertow.servlet.handlers.ServletHandler.handleRequest(ServletHandler.java:74)
-  at io.undertow.servlet.handlers.FilterHandler$FilterChainImpl.doFilter(FilterHandler.java:129)
-  at org.ajax4jsf.webapp.BaseXMLFilter.doXmlFilter(BaseXMLFilter.java:206)
-  at org.ajax4jsf.webapp.BaseFilter.handleRequest(BaseFilter.java:290)
-  at org.ajax4jsf.webapp.BaseFilter.processUploadsAndHandleRequest(BaseFilter.java:388)
-  at org.ajax4jsf.webapp.BaseFilter.doFilter(BaseFilter.java:515)
-  at io.undertow.servlet.core.ManagedFilter.doFilter(ManagedFilter.java:67)
-  at io.undertow.servlet.handlers.FilterHandler$FilterChainImpl.doFilter(FilterHandler.java:131)
-  at br.gov.caixa.sigsj.intranet.filter.ExceptionFilter.doFilter(ExceptionFilter.java:30)
-  at io.undertow.servlet.core.ManagedFilter.doFilter(ManagedFilter.java:67)
-  at io.undertow.servlet.handlers.FilterHandler$FilterChainImpl.doFilter(FilterHandler.java:131)
-  at io.undertow.servlet.handlers.FilterHandler.handleRequest(FilterHandler.java:84)
-  at io.undertow.servlet.handlers.security.ServletSecurityRoleHandler.handleRequest(ServletSecurityRoleHandler.java:62)
-  at io.undertow.servlet.handlers.ServletChain$1.handleRequest(ServletChain.java:68)
-  at io.undertow.servlet.handlers.ServletDispatchingHandler.handleRequest(ServletDispatchingHandler.java:36)
-  at org.wildfly.extension.undertow.security.SecurityContextAssociationHandler.handleRequest(SecurityContextAssociationHandler.java:78)
-  at io.undertow.server.handlers.PredicateHandler.handleRequest(PredicateHandler.java:43)
-  at io.undertow.servlet.handlers.RedirectDirHandler.handleRequest(RedirectDirHandler.java:68)
-  at io.undertow.servlet.handlers.security.SSLInformationAssociationHandler.handleRequest(SSLInformationAssociationHandler.java:117)
-  at io.undertow.servlet.handlers.security.ServletAuthenticationCallHandler.handleRequest(ServletAuthenticationCallHandler.java:57)
-  at io.undertow.server.handlers.DisableCacheHandler.handleRequest(DisableCacheHandler.java:33)
-  at io.undertow.server.handlers.PredicateHandler.handleRequest(PredicateHandler.java:43)
-  at io.undertow.security.handlers.AuthenticationConstraintHandler.handleRequest(AuthenticationConstraintHandler.java:53)
-  at io.undertow.security.handlers.AbstractConfidentialityHandler.handleRequest(AbstractConfidentialityHandler.java:46)
-  at io.undertow.servlet.handlers.security.ServletConfidentialityConstraintHandler.handleRequest(ServletConfidentialityConstraintHandler.java:64)
-  at io.undertow.servlet.handlers.security.ServletSecurityConstraintHandler.handleRequest(ServletSecurityConstraintHandler.java:60)
-  at io.undertow.security.handlers.AuthenticationMechanismsHandler.handleRequest(AuthenticationMechanismsHandler.java:60)
-  at io.undertow.servlet.handlers.security.CachedAuthenticatedSessionHandler.handleRequest(CachedAuthenticatedSessionHandler.java:77)
-  at io.undertow.security.handlers.NotificationReceiverHandler.handleRequest(NotificationReceiverHandler.java:50)
-  at io.undertow.security.handlers.AbstractSecurityContextAssociationHandler.handleRequest(AbstractSecurityContextAssociationHandler.java:43)
-  at io.undertow.server.handlers.PredicateHandler.handleRequest(PredicateHandler.java:43)
-  at org.wildfly.extension.undertow.security.jacc.JACCContextIdHandler.handleRequest(JACCContextIdHandler.java:61)
-  at io.undertow.server.handlers.PredicateHandler.handleRequest(PredicateHandler.java:43)
-  at org.wildfly.extension.undertow.deployment.GlobalRequestControllerHandler.handleRequest(GlobalRequestControllerHandler.java:68)
-  at io.undertow.servlet.handlers.SendErrorPageHandler.handleRequest(SendErrorPageHandler.java:52)
-  at io.undertow.server.handlers.PredicateHandler.handleRequest(PredicateHandler.java:43)
-  at io.undertow.servlet.handlers.ServletInitialHandler.handleFirstRequest(ServletInitialHandler.java:275)
-  at io.undertow.servlet.handlers.ServletInitialHandler.access$100(ServletInitialHandler.java:79)
-  at io.undertow.servlet.handlers.ServletInitialHandler$2.call(ServletInitialHandler.java:134)
-  at io.undertow.servlet.handlers.ServletInitialHandler$2.call(ServletInitialHandler.java:131)
-  at io.undertow.servlet.core.ServletRequestContextThreadSetupAction$1.call(ServletRequestContextThreadSetupAction.java:48)
-  at io.undertow.servlet.core.ContextClassLoaderSetupAction$1.call(ContextClassLoaderSetupAction.java:43)
-  at org.wildfly.extension.undertow.security.SecurityContextThreadSetupAction.lambda$create$0(SecurityContextThreadSetupAction.java:105)
-  at org.wildfly.extension.undertow.deployment.UndertowDeploymentInfoService$UndertowThreadSetupAction.lambda$create$0(UndertowDeploymentInfoService.java:1555)
-  at org.wildfly.extension.undertow.deployment.UndertowDeploymentInfoService$UndertowThreadSetupAction.lambda$create$0(UndertowDeploymentInfoService.java:1555)
-  at org.wildfly.extension.undertow.deployment.UndertowDeploymentInfoService$UndertowThreadSetupAction.lambda$create$0(UndertowDeploymentInfoService.java:1555)
-  at org.wildfly.extension.undertow.deployment.UndertowDeploymentInfoService$UndertowThreadSetupAction.lambda$create$0(UndertowDeploymentInfoService.java:1555)
-  at io.undertow.servlet.handlers.ServletInitialHandler.dispatchRequest(ServletInitialHandler.java:255)
-  at io.undertow.servlet.handlers.ServletInitialHandler.access$000(ServletInitialHandler.java:79)
-  at io.undertow.servlet.handlers.ServletInitialHandler$1.handleRequest(ServletInitialHandler.java:100)
-  at io.undertow.server.Connectors.executeRootHandler(Connectors.java:393)
-  at io.undertow.server.HttpServerExchange$1.run(HttpServerExchange.java:852)
-  at org.jboss.threads.ContextClassLoaderSavingRunnable.run(ContextClassLoaderSavingRunnable.java:35)
-  at org.jboss.threads.EnhancedQueueExecutor.safeRun(EnhancedQueueExecutor.java:1990)
-  at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.doRunTask(EnhancedQueueExecutor.java:1486)
-  at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1377)
-  at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
-  at java.lang.Thread.run(Thread.java:750)
-Caused by: javax.faces.FacesException: #{consultaAlteracaoMB.gerarPdf}: net.sf.jasperreports.engine.util.JRFontNotFoundException: Font 'Lucida Sans' is not available to the JVM. See the Javadoc for more details.
-  at com.sun.faces.application.ActionListenerImpl.processAction(ActionListenerImpl.java:118)
-  at javax.faces.component.UICommand.broadcast(UICommand.java:387)
-  at org.ajax4jsf.component.UIInclude.broadcast(UIInclude.java:170)
-  at org.ajax4jsf.component.AjaxViewRoot.processEvents(AjaxViewRoot.java:329)
-  at org.ajax4jsf.component.AjaxViewRoot.broadcastEventsForPhase(AjaxViewRoot.java:304)
-  at org.ajax4jsf.component.AjaxViewRoot.processPhase(AjaxViewRoot.java:261)
-  at org.ajax4jsf.component.AjaxViewRoot.processApplication(AjaxViewRoot.java:474)
-  at com.sun.faces.lifecycle.InvokeApplicationPhase.execute(InvokeApplicationPhase.java:82)
-  at com.sun.faces.lifecycle.Phase.doPhase(Phase.java:100)
-  at com.sun.faces.lifecycle.LifecycleImpl.execute(LifecycleImpl.java:118)
-  at javax.faces.webapp.FacesServlet.service(FacesServlet.java:265)
-  ... 58 more
-Caused by: javax.faces.el.EvaluationException: net.sf.jasperreports.engine.util.JRFontNotFoundException: Font 'Lucida Sans' is not available to the JVM. See the Javadoc for more details.
-  at javax.faces.component.MethodBindingMethodExpressionAdapter.invoke(MethodBindingMethodExpressionAdapter.java:102)
-  at com.sun.faces.application.ActionListenerImpl.processAction(ActionListenerImpl.java:102)
-  ... 68 more
-Caused by: net.sf.jasperreports.engine.util.JRFontNotFoundException: Font 'Lucida Sans' is not available to the JVM. See the Javadoc for more details.
-  at net.sf.jasperreports.engine.fonts.FontUtil.checkAwtFont(FontUtil.java:357)
-  at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.loadFont(SimpleTextLineWrapper.java:369)
-  at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.getGeneralFontInfo(SimpleTextLineWrapper.java:339)
-  at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.createFontInfo(SimpleTextLineWrapper.java:279)
-  at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.start(SimpleTextLineWrapper.java:241)
-  at net.sf.jasperreports.engine.fill.TextMeasurer.measure(TextMeasurer.java:537)
-  at net.sf.jasperreports.engine.fill.JRFillTextElement.chopTextElement(JRFillTextElement.java:623)
-  at net.sf.jasperreports.engine.fill.JRFillTextField.prepare(JRFillTextField.java:699)
-  at net.sf.jasperreports.engine.fill.JRFillElementContainer.prepareElements(JRFillElementContainer.java:331)
-  at net.sf.jasperreports.engine.fill.JRFillBand.fill(JRFillBand.java:384)
-  at net.sf.jasperreports.engine.fill.JRFillBand.fill(JRFillBand.java:358)
-  at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillBandNoOverflow(JRVerticalFiller.java:468)
-  at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillPageHeader(JRVerticalFiller.java:431)
-  at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillReportStart(JRVerticalFiller.java:292)
-  at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillReport(JRVerticalFiller.java:152)
-  at net.sf.jasperreports.engine.fill.JRBaseFiller.fill(JRBaseFiller.java:963)
-  at net.sf.jasperreports.engine.fill.JRBaseFiller.fill(JRBaseFiller.java:892)
-  at net.sf.jasperreports.engine.fill.JRFiller.fill(JRFiller.java:114)
-  at net.sf.jasperreports.engine.JasperFillManager.fill(JasperFillManager.java:668)
-  at net.sf.jasperreports.engine.JasperFillManager.fill(JasperFillManager.java:649)
-  at net.sf.jasperreports.engine.JasperFillManager.fillReport(JasperFillManager.java:971)
-  at br.gov.caixa.sigsj.common.relatorio.RelatorioAbstract.printJasper(RelatorioAbstract.java:57)
-  at br.gov.caixa.sigsj.intranet.mb.ConsultaAlteracaoContaMB.inicializarRelatorio(ConsultaAlteracaoContaMB.java:1332)
-  at br.gov.caixa.sigsj.intranet.mb.ConsultaAlteracaoContaMB.gerarPdf(ConsultaAlteracaoContaMB.java:1340)
-  at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-  at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-  at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-  at java.lang.reflect.Method.invoke(Method.java:498)
-  at com.sun.el.util.ReflectionUtil.invokeMethod(ReflectionUtil.java:153)
-  at com.sun.el.parser.AstValue.invoke(AstValue.java:261)
-  at com.sun.el.MethodExpressionImpl.invoke(MethodExpressionImpl.java:237)
-  at com.sun.facelets.el.TagMethodExpression.invoke(TagMethodExpression.java:68)
-  at javax.faces.component.MethodBindingMethodExpressionAdapter.invoke(MethodBindingMethodExpressionAdapter.java:88)
-  ... 69 more
-[DEBUG] 2026/12/01 15:53:50 ldap.AcessoLdap[default task-35] - Consulta utilizando usuario anônimo
-[ INFO] 2026/12/01 15:53:50 support.AbstractContextSource[default task-35] - Property 'userDn' not set - anonymous context will be used for read-write operations
- 
+Comandos — no legado (10.116.88.96 / sspdeapllx0039):
+
+bash
+sudo su -
+# o legado tinha a Lucida Sans?
+fc-list | grep -i lucida
+# procura o arquivo da fonte em qualquer lugar
+find / -iname "*lucida*" 2>/dev/null
+# se o legado setava o parametro de ignorar fonte no jasper:
+grep -rli "ignore.missing.font\|lucida" /opt/jboss 2>/dev/null
+
+O que eu vou olhar na saída:
+
+fc-list | grep -i lucida na VM → se vier vazio, confirma a fonte faltando.
+No legado: se o find achar um .ttf da Lucida → copiamos pra VM (opção A). Se não achar e o grep mostrar ignore.missing.font → o legado usava a opção B (só setar o parâmetro).
+
+Me cola as saídas dos dois que eu te digo o caminho certo.
