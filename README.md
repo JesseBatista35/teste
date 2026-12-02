@@ -1,3 +1,139 @@
+Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 01/12/2026 22:56:23
+Criado por	 P558217
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezado(a),
+ 
+Informamos que sua solicitação foi recebida.
+ 
+Conforme definição da Coordenação NPRD (CESTI36) e em conformidade com o fluxo de atendimento estabelecido para a Esteira DevOps NPRD, os atendimentos realizados por esta equipe seguem SLAs específicos, distintos dos praticados pelas demais macrocélulas.  
+ 
+Dessa forma, o SLA desta solicitação foi ajustado para até 24 horas úteis, prazo aplicável à sua classificação.
+ 
+Nesse período, a demanda será analisada para validação do escopo de atuação da equipe e definição do tratamento adequado.
+ 
+Caso seja identificado que a solicitação não pertence ao escopo de atendimento da Esteira DevOps NPRD, a demanda será direcionada à equipe responsável, observando os fluxos e processos vigentes.
+ 
+Novas informações e atualizações serão registradas diretamente nesta WO.
+ 
+Atenciosamente,
+ 
+Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 01/12/2026 11:28:14
+Criado por	 P668948
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados, informamos que a montagem dos NFS /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME e /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME_TQS_FGW, somente é possível através das seguintes redes :nfsctcnprd.ctc.caixa - 192.168.224.0/19 e nfsnprdcorp.ctc.caixa - 10.123.40.0/23
+
+Abaixo segue os ips com permissão em ambos:
+
+CADSVISISD4-1% isi nfs exports list --zone=SERVIDORES --path=/ifs/CADSVISISD4/SERVIDORES/CETAD/SISME    -v | head;date
+                    ID: 560
+                  Zone: SERVIDORES
+                 Paths: /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME
+           Description:  CETAD - SISME - WO74636460 - WO74792265 - WO81700039
+               Clients: 192.168.224.101, 192.168.224.107, 192.168.224.148, 192.168.229.250, 192.168.230.116, 192.168.230.137, 192.168.230.187, 192.168.231.31, 192.168.231.255, 192.168.234.186, 192.168.235.248, 192.168.236.12, 192.168.236.13, 192.168.236.14, 192.168.236.15, 192.168.236.16, 192.168.236.17, 192.168.236.18, 192.168.236.20, 192.168.236.23, 192.168.236.28, 192.168.236.30, 192.168.236.34, 192.168.236.35, 192.168.236.39, 192.168.236.47, 192.168.236.143, 192.168.236.144, 192.168.236.145, 192.168.236.146, 192.168.236.147, 192.168.236.148, 192.168.236.149, 192.168.236.150, 192.168.236.151, 192.168.236.152, 192.168.236.153, 192.168.236.154, 192.168.236.155, 192.168.236.156, 192.168.236.157, 192.168.236.158, 192.168.236.159, 192.168.236.160, 192.168.236.161, 192.168.236.162, 192.168.236.163, 192.168.236.164, 192.168.236.165, 192.168.236.166, 192.168.236.167, 192.168.236.168, 192.168.236.170, 192.168.236.171, 192.168.236.172, 192.168.236.200, 192.168.240.77, 192.168.240.97, 192.168.242.117, 192.168.242.163, 192.168.242.164, 192.168.243.3, 192.168.243.7
+
+CADSVISISD4-1% isi nfs exports list --zone=SERVIDORES --path=/ifs/CADSVISISD4/SERVIDORES/CETAD/SISME_TQS_FGW    -v | head;date
+                    ID: 665
+                  Zone: SERVIDORES
+                 Paths: /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME_TQS_FGW
+           Description: CETAD - SISME_TQS_FGW - WO78242006 - WO80487020 - WO81700133
+               Clients: 192.168.221.15, 192.168.224.148, 192.168.231.255, 192.168.237.16, 192.168.237.17, 192.168.240.77, 192.168.240.97, 192.168.242.121, 192.168.242.129, 192.168.242.163, 192.168.242.164, 192.168.243.3, 192.168.243.6, 192.168.243.7
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 01/12/2026 09:25:12
+Criado por	 P981778
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 À EQUIPE DE ARMAZENAMENTO,
+
+
+Prezados,
+Analisando as interfaces e rotas atuais do servidor caddeapllx1790, identificamos a causa do problema:
+
+1. O servidor atualmente possui apenas os seguintes IPs ativos:
+• Rede Produção/Rota atual para o Storage (ens192): 10.116.200.211
+• Rede Backup (ens256): 10.188.15.58
+
+2. O tráfego do servidor para o storage (nfsctcnprd.ctc.caixa / 192.168.224.x) está saindo atualmente pelo IP 10.116.200.211 (via gateway 10.116.192.1).
+
+3. Entretanto, as sessões NFS antigas ainda constavam com o clientaddr=192.168.243.3 (IP que não existe mais neste servidor).
+
+Por favor, validem na lista de export dos volumes /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME e /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME_TQS_FGW se o IP 10.116.200.211 (ou o 10.188.15.58, caso o tráfego deva ser roteado pela rede de backup) está liberado para montagem e escrita.
+
+Att
+CTIS / CESTI Esteira DEVOPS DES TQS NPRD
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 01/12/2026 03:26:18
+Criado por	 P770748
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial com viés de falha, erro, degradação ou  esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que esteja na iminência de tornar-se incidente. Previsto atendimento no prazo indicado pelo demandante. [CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 01/12/2026 00:36:27
+Criado por	 P583502
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezados, por favor informar o IP da rede de backup do servidor que esta apresentando erro para que possamos validar se o IP está incluso na lista do export.
+
+Segue em anexo o nfs informado em nota anterior e a lista dos IPs atualmente no export com permissão de montagem e escrita do nfs.
+
+
+Informo também que não houve alteração ou manutenção do lado do storage.
+
+Att.,
+Diego Honorato
+Armazenamento Open
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 30/11/2026 14:37:50
+Criado por	 P585600
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 À ARMAZENAMENTO
+
+Prezados
+
+Falha na release do SISME (step Configura Control-M) causada por indisponibilidade do NFS nfsctcnprd.ctc.caixa (export /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME). A VM caddeapllx1790 (10.116.200.211) não conecta na porta TCP/2049 em nenhum IP do pool (192.168.224.100–107) desde ~12:57 de 30/11. É o mesmo incidente do chamado [nº do chamado do SIGCB], que afeta também vários namespaces do OKD4 NPRD. A esteira está correta; a release pode ser reexecutada após a normalização do storage.
+
+
+Atenciosamente,
+
+Jessé Mouta Pereira Batista
+Analista
+CTIS / CESTI Esteira DEVOPS DES TQS NPRD
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 30/11/2026 14:01:42
+Criado por	 P768728
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezado(a),
+
+Informamos que sua solicitação foi recebida.
+
+Conforme definição da Coordenação NPRD (CESTI36) e em conformidade com o fluxo de atendimento estabelecido para a Esteira DevOps NPRD, os atendimentos realizados por esta equipe seguem SLAs específicos, distintos dos praticados pelas demais macrocélulas.
+
+Dessa forma, o SLA desta solicitação foi ajustado para até 24 horas úteis, prazo aplicável à sua classificação.
+
+Nesse período, a demanda será analisada para validação do escopo de atuação da equipe e definição do tratamento adequado.
+
+Caso seja identificado que a solicitação não pertence ao escopo de atendimento da Esteira DevOps NPRD, a demanda será direcionada à equipe responsável, observando os fluxos e processos vigentes.
+
+Novas informações e atualizações serão registradas diretamente nesta WO.
+
+Atenciosamente,
+
+Esteira DevOps NPRD
+ID da Ordem de Trabalho	 WO0000082496981
+Criado em	 30/11/2026 13:05:35
+Criado por	 Remedy Application Service
+Origem de Comunicação	 E-mail
+Exibir Acesso	 Interno
+Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
+Impresso por P585600 em Quarta-feira, 02/12/2026 09:47:57
+
 Last login: Mon Nov 30 14:29:55 2026 from 10.122.150.31
 [p585600@caddeapllx1790 ~]$
 [p585600@caddeapllx1790 ~]$
