@@ -1,31 +1,21 @@
-Prezados,
+Na REQ anterior, o Thiago Jorge apontou que o erro de CORS na geração do token vinha da configuração de autenticação da aplicação e mandou exemplos de configuração de CORS. A análise faz sentido para um CORS de verdade, mas o problema era anterior a isso. O dev aplicou o que dava e o erro continuou.
 
-Analisamos o ambiente de TQS do SIMOV 2.0 (SIMOV-imoveiscaixa-backend e SIMOV-imoveiscaixa-frontend-intranet).
+O que encontrei investigando hoje:
 
-O erro de CORS no login decorre de falha do backend ao conectar no banco de dados. Quando a geração do token falha, a resposta de erro volta sem os cabeçalhos de CORS, e o navegador exibe a falha como CORS.
+O backend de TQS não conectava no banco. No log do pod aparece SqlException error: 40 - Could not open a connection to SQL Server. Quando a geração do token falha nesse ponto, a resposta de erro volta sem os headers de CORS, e o navegador mostra como "erro de CORS". O CORS era só o sintoma.
+O grupo de variáveis de TQS era uma cópia do de DES. O banco apontava para o servidor de DES (10.116.93.230,21153) e a senha estava vazia. O Matheus confirmou que existe banco exclusivo de TQS (10.116.29.201,31153).
+Testes de conectividade:
+Pod de DES → banco de DES: conecta.
+Pod de TQS → banco de DES e → banco de TQS: timeout.
+VM interna → banco de TQS: conecta (o banco está no ar).
+Pod de TQS → binario.caixa: conecta (o egress do namespace funciona).
 
-Identificamos e tratamos os seguintes pontos:
+Ou seja, o banco está no ar e o egress do OKD funciona, mas não existe regra liberando o egress do simov-tqs (10.116.209.2) para o banco de TQS.
 
-O grupo de variáveis SIMOV-IMOVEISCAIXA-BACKEND-TQS apontava para o banco de DES. Ajustamos a variável DB_SERVER para o banco exclusivo de TQS (10.116.29.201,31153).
-Não havia liberação de firewall do OKD4 NPRD (namespace simov-tqs) para o banco de TQS. Registramos a regra ID 99320, que está em aprovação.
+O que foi feito:
 
-Pendência da equipe de desenvolvimento: preencher a senha do usuário SMOVDB01 de TQS na variável DB_PASSWORD (marcada como secret) do grupo SIMOV-IMOVEISCAIXA-BACKEND-TQS. Depois que a regra for aplicada, basta executar a release de TQS do backend e validar o login.
+Ajustei o DB_SERVER no grupo de TQS para o banco correto.
+Abri a regra de firewall ID 99320 (10.116.209.2 → 10.116.29.201:31153/TCP), que está em aprovação com o Flávio.
+Pedi ao time do Matheus que preencha a senha de TQS no grupo, como secret.
 
-Observação: o ambiente de TQS continua usando o SSO de DES, porque não há client do SIMOV cadastrado no SSO de TQS. Se após a correção do banco persistir algum erro de CORS na chamada ao SSO, será necessário solicitar à equipe de SSO a inclusão da URL do frontend de TQS como origem autorizada no client, ou a criação do client no SSO de TQS.
-
-Permanecemos à disposição.
-
-At.te,
-Jessé Batista
-Analista
-CTIS/CESTI/ESTEIRA - DEVOPS
-
-Mensagem para o Flávio (Teams)
-
-Boa noite, Flávio! Tudo bem?
-
-Registrei a regra de firewall ID 99320 e preciso da sua aprovação, por favor.
-
-É para liberar o acesso do backend do SIMOV 2.0 no OKD4 NPRD TQS (egress 10.116.209.2, namespace simov-tqs) ao SQL Server de TQS (10.116.29.201:31153/TCP). Hoje a conexão dá timeout e impede o login na aplicação (REQ000147205086).
-
-Obrigado!
+Depois que a regra for aplicada, a release de TQS deve subir conectando no banco e o login deve funcionar. Se ainda aparecer CORS depois disso, aí sim entra a parte de autenticação: o TQS ainda usa o SSO de DES, e o client de DES pode precisar ter a URL do front de TQS liberada. Nesse caso, os exemplos do Thiago passam a ser úteis.
