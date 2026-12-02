@@ -1,49 +1,124 @@
-Encaminhamento – Equipe de Redes
+Bom dia,
+Gostaria de solicitar correção referente a instabilidade da pipeline, atualmente de forma frequente a pipeline tem dado o seguinte erro:
 
-Assunto: Falha no handshake Oracle Net entre o OKD4 NPRD (namespace sidcx-des) e o RAC cnpexdadvm01 (ORAD01BC)
+"##[error]We stopped hearing from agent azp-ads-agent-build-747bf9f777-5qdpb. Verify the agent machine is running and has a healthy network connection. 
+Anything that terminates an agent process, starves it for CPU, or blocks its network access can cause this error.
+ For more information, see: https://go.microsoft.com/fwlink/?linkid=846610"
 
-Contexto
-Desde aproximadamente 17/11/2026, as aplicações do SIDCX em DES (namespace sidcx-des, cluster OKD4 NPRD api.nprd.caixa) não conseguem abrir conexões novas no banco Oracle ORAD01BC.
+Isso tem gerado um atraso razoável pois faz com que tenhamos executar repetida vezes a pipeline. Segue o link para verificação.
 
-A equipe DBA analisou o caso nesta WO e confirmou que:
-
-o banco e os listeners estão disponíveis;
-o uso de recursos é normal (47% de processes);
-não há restrição no sqlnet.ora.
-
-Os logs do banco registram ORA-12170, TNS-12535 e ORA-3136: as conexões chegam ao Oracle, mas não completam o handshake Oracle Net dentro do tempo esperado. A DBA indicou como causa provável a comunicação entre o OKD e o RAC.
-
-Origem
-
-Cluster OKD4 NPRD, namespace sidcx-des
-Egress IP: 10.116.220.220
-
-Destino
-
-SCAN: cnpexdadvm01-scan8.extra.caixa.gov.br, porta 1521 (10.116.101.25, 10.116.101.26, 10.116.101.27)
-Node VIPs do RAC cnpexdadvm01, porta 1521
-Service: ORAD01BC
-
-Evidências do lado da aplicação
-
-O TCP na porta 1521 abre normalmente nos três IPs do SCAN (teste feito de dentro do pod).
-O cliente envia o pacote de CONNECT do SQL*Net e não recebe resposta (ORA-17002 Socket read interrupted). Ao mesmo tempo, o banco registra que o cliente não concluiu o handshake (ORA-3136). Os dois lados ficam aguardando um ao outro.
-Algumas tentativas falham já na abertura do socket. Isso é compatível com falha na conexão que o SCAN redireciona para o listener local (node VIP).
-O problema afeta três aplicações distintas: sidcx-backend-quarkus-des, sidcx-transferegov-backend-des e sidcx-transferegov-api-des. Não houve alteração de configuração de conexão, e até 16/11/2026 a conexão funcionava normalmente.
-
-Solicitação
-Por favor, verificar no caminho entre o egress 10.116.220.220 e o RAC cnpexdadvm01:
-
-Logs de firewall/IPS para as sessões na porta 1521 (SCAN e node VIPs), principalmente descarte ou reset depois que a sessão TCP é estabelecida.
-Se há inspeção de SQL*Net (ALG/IPS) ativa nesse fluxo.
-Se os node VIPs do RAC estão liberados para o egress 10.116.220.220, e não apenas os IPs do SCAN.
-Possível problema de MTU/fragmentação no caminho.
-Qualquer mudança (CRQ) em firewall, roteamento ou balanceamento nesse fluxo entre 16/11 e 17/11/2026.
-
-Fico à disposição para repetir os testes a partir dos pods durante a análise.
+https://devops.caixa/projetos/Caixa/_build/results?buildId=894221&view=results
 
 Atenciosamente,
+Matheus da Silva Rodrigues.
 
-Jessé Mouta Pereira Batista
-Analista
-CTIS / CESTI Esteira DEVOPS DES TQS NPRD
+
+2026-12-02T13:24:25.1196254Z ##[section]Starting: Prepare job Job_1
+2026-12-02T13:24:25.2603465Z Variables:
+2026-12-02T13:24:25.2603465Z   ANSIBLE_INVENTORY: $[ variablegroups.BUILD_VARIABLES.ANSIBLE_INVENTORY ]
+2026-12-02T13:24:25.2603465Z   AZUSER: $[ variablegroups.BUILD_VARIABLES.AZUSER ]
+2026-12-02T13:24:25.2603465Z   DIR_ANSIBLE: $[ variablegroups.BUILD_VARIABLES.DIR_ANSIBLE ]
+2026-12-02T13:24:25.2603465Z   DOTNET_TESTARGS: $[ variablegroups.BUILD_VARIABLES.DOTNET_TESTARGS ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_API: $[ variablegroups.BUILD_VARIABLES.FORTIFY_API ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_BUILD_FILE: $[ variablegroups.BUILD_VARIABLES.FORTIFY_BUILD_FILE ]
+2026-12-02T13:24:25.2603465Z   fortify_disable: $[ variablegroups.BUILD_VARIABLES.fortify_disable ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_POOL_COMPLEX_NOVO: $[ variablegroups.BUILD_VARIABLES.FORTIFY_POOL_COMPLEX_NOVO ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_POOL_DIAMOND_NOVO: $[ variablegroups.BUILD_VARIABLES.FORTIFY_POOL_DIAMOND_NOVO ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_POOL_GOLD_NOVO: $[ variablegroups.BUILD_VARIABLES.FORTIFY_POOL_GOLD_NOVO ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_POOL_MONOLITO_NOVO: $[ variablegroups.BUILD_VARIABLES.FORTIFY_POOL_MONOLITO_NOVO ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_POOL_SILVER_NOVO: $[ variablegroups.BUILD_VARIABLES.FORTIFY_POOL_SILVER_NOVO ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_REGEX: $[ variablegroups.BUILD_VARIABLES.FORTIFY_REGEX ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_REGISTRY_USERNAME: $[ variablegroups.BUILD_VARIABLES.FORTIFY_REGISTRY_USERNAME ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_SENSOR_VERSION: $[ variablegroups.BUILD_VARIABLES.FORTIFY_SENSOR_VERSION ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_URL: $[ variablegroups.BUILD_VARIABLES.FORTIFY_URL ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_URL_CONTROLLER: $[ variablegroups.BUILD_VARIABLES.FORTIFY_URL_CONTROLLER ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_USER: $[ variablegroups.BUILD_VARIABLES.FORTIFY_USER ]
+2026-12-02T13:24:25.2603465Z   HOME_ADS_AGENT: $[ variablegroups.BUILD_VARIABLES.HOME_ADS_AGENT ]
+2026-12-02T13:24:25.2603465Z   KEYSTORE_SECUREFILEPATH: $[ variablegroups.BUILD_VARIABLES.KEYSTORE_SECUREFILEPATH ]
+2026-12-02T13:24:25.2603465Z   nexus_interno_user: $[ variablegroups.BUILD_VARIABLES.nexus_interno_user ]
+2026-12-02T13:24:25.2603465Z   NEXUS_REPOSITORY_ID: $[ variablegroups.BUILD_VARIABLES.NEXUS_REPOSITORY_ID ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_ANGULAR_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_ANGULAR_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_ANGULAR_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_ANGULAR_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_ASP_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_ASP_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_ASP_SNAPHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_ASP_SNAPHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_CAIXA_GROUP: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_CAIXA_GROUP ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_DOTNET_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_DOTNET_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_DOTNET_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_DOTNET_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_MAVEN_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_MAVEN_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_MAVEN_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_MAVEN_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_NODE_INTERNAL_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_NODE_INTERNAL_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_NODE_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_NODE_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_NODE_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_NODE_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_NPM_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_NPM_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_NPM_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_NPM_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_PHP_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_PHP_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_PHP_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_PHP_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_RAW_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_RAW_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_RAW_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_RAW_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_ZCONBT_RELEASE: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_ZCONBT_RELEASE ]
+2026-12-02T13:24:25.2603465Z   NEXUS_URL_ZCONBT_SNAPSHOT: $[ variablegroups.BUILD_VARIABLES.NEXUS_URL_ZCONBT_SNAPSHOT ]
+2026-12-02T13:24:25.2603465Z   NODE_EXTRA_CA_CERTS: $[ variablegroups.BUILD_VARIABLES.NODE_EXTRA_CA_CERTS ]
+2026-12-02T13:24:25.2603465Z   SCANCENTRAL_URL: $[ variablegroups.BUILD_VARIABLES.SCANCENTRAL_URL ]
+2026-12-02T13:24:25.2603465Z   sonar_disable: $[ variablegroups.BUILD_VARIABLES.sonar_disable ]
+2026-12-02T13:24:25.2603465Z   SSC_URL: $[ variablegroups.BUILD_VARIABLES.SSC_URL ]
+2026-12-02T13:24:25.2603465Z   KIND_DEPLOY: $[ variablegroups.OKD-REGISTRY-CENTRALIZADO.KIND_DEPLOY ]
+2026-12-02T13:24:25.2603465Z   OKD_API_REGISTRY: $[ variablegroups.OKD-REGISTRY-CENTRALIZADO.OKD_API_REGISTRY ]
+2026-12-02T13:24:25.2603465Z   OKD_REGISTRY: $[ variablegroups.OKD-REGISTRY-CENTRALIZADO.OKD_REGISTRY ]
+2026-12-02T13:24:25.2603465Z   OKD_USER_SERVICE_REGISTRY: $[ variablegroups.OKD-REGISTRY-CENTRALIZADO.OKD_USER_SERVICE_REGISTRY ]
+2026-12-02T13:24:25.2603465Z   ProjetoBuild: $[ variablegroups.OKD-REGISTRY-CENTRALIZADO.ProjetoBuild ]
+2026-12-02T13:24:25.2603465Z   TIMEOUT_DEPLOY: $[ variablegroups.OKD-REGISTRY-CENTRALIZADO.TIMEOUT_DEPLOY ]
+2026-12-02T13:24:25.2603465Z   _SECRET.SONAR_PASSWORD: $[ variablegroups.SONAR_VARIABLES - ESTEIRA._SECRET.SONAR_PASSWORD ]
+2026-12-02T13:24:25.2603465Z   SONAR_JAVA_BINARIES: $[ variablegroups.SONAR_VARIABLES - ESTEIRA.SONAR_JAVA_BINARIES ]
+2026-12-02T13:24:25.2603465Z   SONAR_JAVA_COVERAGEPLUGIN: $[ variablegroups.SONAR_VARIABLES - ESTEIRA.SONAR_JAVA_COVERAGEPLUGIN ]
+2026-12-02T13:24:25.2603465Z   SONAR_JAVA_LIBRARIES: $[ variablegroups.SONAR_VARIABLES - ESTEIRA.SONAR_JAVA_LIBRARIES ]
+2026-12-02T13:24:25.2603465Z   SONAR_LOGIN: $[ variablegroups.SONAR_VARIABLES - ESTEIRA.SONAR_LOGIN ]
+2026-12-02T13:24:25.2603465Z   SONAR_URL: $[ variablegroups.SONAR_VARIABLES - ESTEIRA.SONAR_URL ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_COMUNIDADE: $[ variablegroups.SAST_FORTIFY_COMUNIDADE_MORADIA_PF.FORTIFY_COMUNIDADE ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_FILTERSET_GUARDRAIL: $[ variablegroups.SAST_FORTIFY_COMUNIDADE_MORADIA_PF.FORTIFY_FILTERSET_GUARDRAIL ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_LDAP_GROUP: $[ variablegroups.SAST_FORTIFY_COMUNIDADE_MORADIA_PF.FORTIFY_LDAP_GROUP ]
+2026-12-02T13:24:25.2603465Z   FORTIFY_SENSOR_POOL: $[ variablegroups.SAST_FORTIFY_COMUNIDADE_MORADIA_PF.FORTIFY_SENSOR_POOL ]
+2026-12-02T13:24:25.2603465Z ContinueOnError: False
+2026-12-02T13:24:25.2603465Z TimeoutInMinutes: 60
+2026-12-02T13:24:25.2603465Z CancelTimeoutInMinutes: 5
+2026-12-02T13:24:25.2603465Z Expand:
+2026-12-02T13:24:25.2603465Z   MaxConcurrency: 0
+2026-12-02T13:24:25.2760520Z   ########## System Pipeline Decorator(s) ##########
+
+2026-12-02T13:24:25.2760520Z   Begin evaluating template 'system-pre-steps.yml'
+Evaluating: eq('true', variables['system.debugContext'])
+Expanded: eq('true', Null)
+Result: False
+Evaluating: resources['repositories']['self']
+Expanded: Null
+Result: False
+Finished evaluating template 'system-pre-steps.yml'
+********************************************************************************
+Template and static variable resolution complete. Final runtime YAML document:
+steps: []
+
+
+2026-12-02T13:24:25.2916738Z   MaxConcurrency: 0
+2026-12-02T13:24:25.3073040Z ##[section]Finishing: Prepare job Job_1
+
+
+
+
+
+
+
+
+
+
+Set build status for commit d8e453.
+
+
+<img width="1651" height="886" alt="image" src="https://github.com/user-attachments/assets/6feb2ec5-7509-49ef-817d-eaea337524d3" />
+
+
+
+nao tem nada aqui
+
+<img width="1560" height="363" alt="image" src="https://github.com/user-attachments/assets/ce763665-efc8-45fb-8645-30c2b20a8cff" />
+
+
+e os build apos o erro passou. ele ta é de sacanagem só isso nao tem o que fazer e vem pertubar
