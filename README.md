@@ -1,3 +1,6 @@
+<img width="806" height="686" alt="image" src="https://github.com/user-attachments/assets/ec185b9e-659b-4bb0-8dbb-621ec8f53733" />
+
+
 2026-12-01T23:05:44.2149908Z ##[section]Starting: Alocando o IP (AlocaIP e Infradevops)
 2026-12-01T23:05:44.2153561Z ==============================================================================
 2026-12-01T23:05:44.2153646Z Task         : Bash
