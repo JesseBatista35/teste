@@ -22,3 +22,38 @@ O never-default garante que o default continua pela ens192, então o SSH não ca
 5. Rode a release. O .3 já está nos clients dos dois exports (SISME e SISME_TQS_FGW), então não precisa acionar o Storage.
 
 As conexões VMware customization ens224 e Conexão cabeada 1 aparecem sem device: são restos do adapter 2 removido e não atrapalham. Limpe depois, se quiser.
+
+
+
+85600@caddeapllx2781 ~]$
+[p585600@caddeapllx2781 ~]$
+[p585600@caddeapllx2781 ~]$
+[p585600@caddeapllx2781 ~]$ ping -c2 -W1 192.168.243.3
+PING 192.168.243.3 (192.168.243.3) 56(84) bytes de dados.
+
+--- 192.168.243.3 estatísticas de ping ---
+2 pacotes transmitidos, 0 recebidos, 100% packet loss, time 1012ms
+
+[p585600@caddeapllx2781 ~]$
+
+
+
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$ sudo arping -D -I ens256 -c 3 192.168.243.3
+
+Presumimos que você recebeu as instruções de sempre do administrador
+de sistema local. Basicamente, resume-se a estas três coisas:
+
+    #1) Respeite a privacidade dos outros.
+    #2) Pense antes de digitar.
+    #3) Com grandes poderes vêm grandes responsabilidades.
+
+[sudo] senha para p585600:
+ARPING 192.168.243.3 de 0.0.0.0 ens256
+Enviadas 3 sondas (3 broadcast(s))
+Recebida(s) 0 resposta(s)
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+[p585600@caddeapllx1790 ~]$
+
