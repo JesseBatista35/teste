@@ -1,83 +1,54 @@
-Alterar o valor das variáveis abaixo, no ambiente de DES1, DES2 por favor
+1. Confirmar que o sbrdeapllx0001 é o domain controller
 
-"SICCR_PJ_TESTE_MOCK_RETORNO_SICLI" => {
-                "boot-time" => true,
-                "value" => "false"
-            },
-"SICCR_PJ_IS_SICLI_REST_MOCK" => {
-                "boot-time" => true,
-                "value" => "false"
-            },
+bash
+sudo su - jboss
+cd $JBOSS_HOME/domain/configuration     # ajuste se o caminho for outro
+grep -A2 '<domain-controller>' host*.xml
 
+Se aparecer <local/>, ele é o DC. Se aparecer <remote .../>, o DC é outro host, e é nele que você faz a alteração.
 
+2. Ver onde as propriedades estão e em qual server-group (DES1 e DES2)
 
-no teams
+bash
+grep -n 'SICCR_PJ_TESTE_MOCK_RETORNO_SICLI\|SICCR_PJ_IS_SICLI_REST_MOCK' domain.xml
 
-Thiago Pereira de Mattos
- 
-Boa tarde
- 
+awk '/<server-group name=/{sg=$0} /SICCR_PJ_(TESTE_MOCK_RETORNO_SICLI|IS_SICLI_REST_MOCK)/{print NR": "sg; print "    "$0}' domain.xml
 
+O awk mostra o server-group de cada ocorrência. Na REQ de referência só o "SIFEC 4" foi alterado. O DES1 e o DES2 devem ser outros server-groups. Se pelos nomes não der para saber quais são, confirme com o Thiago antes de alterar.
 
-"SICCR_PJ_TESTE_MOCK_RETORNO_SICLI" => {
+3. Fazer o backup com o número desta W.O.
 
-                "boot-time" => true,
+bash
+cp -p domain.xml backup/domain.xml.<WO_ATUAL>.$(date +%d%m%Y)
 
-                "value" => "false"
+4. Alterar pelo jboss-cli, e não editando o XML
 
-            },
+Não edite o domain.xml direto com o DC no ar. O DC mantém a configuração em memória e regrava o arquivo na próxima operação de gerenciamento, então a sua edição se perde.
 
-"SICCR_PJ_IS_SICLI_REST_MOCK" => {
+bash
+$JBOSS_HOME/bin/jboss-cli.sh --connect --controller=sbrdeapllx0001:9990   # EAP 6 costuma ser 9999
 
-                "boot-time" => true,
+Dentro do CLI, repita para cada server-group (DES1 e DES2):
 
-                "value" => "false"
+/server-group=<SG_DES1>/system-property=SICCR_PJ_TESTE_MOCK_RETORNO_SICLI:write-attribute(name=value,value=false)
+/server-group=<SG_DES1>/system-property=SICCR_PJ_IS_SICLI_REST_MOCK:write-attribute(name=value,value=false)
 
-            },
- 
-sobre essa solicitação
- 
-poderia me passar por gentilzie se aplicação esta na esteira qual o modulo qual a library, ou se for vm pode me informar o hostname? 
- 
-Opa Boa Tarde Jesse
- 
-essa solicitação é para o SICCR dentro do SIFEC - o servidor é jboss
- 
-tem o hostname dele ai? 
- 
-eu ja fiz outras solicitações de exemplo
- 
-REQ000145879260 --> essa foi so para atualizar o SIFEC 4
- 
-Jesse Mouta Pereira Batista
-tem o hostname dele ai?
-não sei ao certo o nome da host
- 
-Thiago Pereira de Mattos
-REQ000145879260 --> essa foi so para atualizar o SIFEC 4
-com essa req de exemplo da para conseguir essas informações ?
- 
-sim. da pra pegar aqui muito obrigado
+/server-group=<SG_DES1>/system-property=SICCR_PJ_TESTE_MOCK_RETORNO_SICLI:read-resource
 
+Se no passo 2 a propriedade aparecer num <server name=...> do host.xml, e não no server-group, o caminho muda para /host=<host>/server-config=<server>/system-property=....
 
+5. Reiniciar os servidores
 
-Prezados,
+As propriedades são boot-time, então só passam a valer depois do restart:
 
-Realizado o ajuste conforme evidência
+/server-group=<SG_DES1>:restart-servers
+/server-group=<SG_DES2>:restart-servers
 
-[jboss@sbrdeapllx0001 configuration]$ diff domain.xml backup/domain.xml.WO0000081625944.09092026
-58945,58946c58945,58946
-<                 <property name="SICCR_PJ_TESTE_MOCK_RETORNO_SICLI" value="false" boot-time="true"/>
-<                 <property name="SICCR_PJ_IS_SICLI_REST_MOCK" value="false" boot-time="true"/>
----
->                 <property name="SICCR_PJ_TESTE_MOCK_RETORNO_SICLI" value="true" boot-time="true"/>
->                 <property name="SICCR_PJ_IS_SICLI_REST_MOCK" value="true" boot-time="true"/>
+Avise o Thiago antes, porque o restart derruba a aplicação por alguns instantes.
 
+6. Gerar a evidência
 
+bash
+diff domain.xml backup/domain.xml.<WO_ATUAL>.<data>
 
-Att
-
-
-
-
- 
+Me manda a saída dos passos 1 e 2. Com ela eu te passo os comandos já com os nomes certos dos server-groups.
