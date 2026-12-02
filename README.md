@@ -1,3 +1,5 @@
+Falha na release do SISME (step Configura Control-M) causada por indisponibilidade do NFS nfsctcnprd.ctc.caixa (export /ifs/CADSVISISD4/SERVIDORES/CETAD/SISME). A 
+
 Histórico de Informações de Trabalho da Ordem de Trabalho
 ID da Ordem de Trabalho	 WO0000082496981
 Criado em	 01/12/2026 22:56:23
