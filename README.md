@@ -1,27 +1,24 @@
+Demanda: Erro ao subir a release 4.37.0.4 do SIOPI-relatorio (OPI-relatório) no ambiente EC-DES1.
 
--rw-r--r-- 1 jboss jboss       13 dez 21 14:40 framework.jar.deployed
--rwxrw-rw- 1 jboss jboss 18236944 dez 21 14:40 opi-relatorio.war
--rw-r--r-- 1 jboss jboss       17 dez 21 14:40 opi-relatorio.war.deployed
--rwxrwxr-x 1 jboss jboss     8888 jun 23  2021 README.txt
--rw-r--r-- 1 jboss jboss 20404161 dez 21 14:40 wmq.jmsra.rar
--rw-r--r-- 1 jboss jboss       13 dez 21 14:40 wmq.jmsra.rar.deployed
-[root@caddeapllx2770 p585600]# grep ' ERROR ' $LOG | cut -c1-250 | sort -k5 | uniq -c -f4 | head -n 20
-curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/opi-relatorio/
-      2 2026-12-21 14:41:08,481 ERROR [stderr] (MSC service thread 1-1)
-      1 2026-12-21 14:41:08,481 ERROR [stderr] (MSC service thread 1-1) --------------------------------------------------------------------
-      1 2026-12-21 14:41:08,481 ERROR [stderr] (MSC service thread 1-1) 21 de dezembro de 2026 14:41:08 BRT[MSC service thread 1-1] ResourceAdapterImpl
-      1 2026-12-21 14:41:08,481 ERROR [stderr] (MSC service thread 1-1) AÇÃO:
-      1 2026-12-21 14:41:08,461 ERROR [stderr] (MSC service thread 1-1) Could not initialize log file, java.nio.file.AccessDeniedException: mqjms.log.0.lck
-      1 2026-12-21 14:41:08,481 ERROR [stderr] (MSC service thread 1-1) EXPLICAÇÃO:
-      2 2026-12-21 14:41:08,481 ERROR [stderr] (MSC service thread 1-1) null
-      1 2026-12-21 14:41:08,481 ERROR [stderr] (MSC service thread 1-1) Sistema de mensagens do WMQ: '9.3.3.0-p933-L230531'.
-      2 2026-12-21 14:40:50,154 ERROR [stderr] (MSC service thread 1-4)
-      1 2026-12-21 14:40:50,155 ERROR [stderr] (MSC service thread 1-4) --------------------------------------------------------------------
-      1 2026-12-21 14:40:50,154 ERROR [stderr] (MSC service thread 1-4) 21 de dezembro de 2026 14:40:50 BRT[MSC service thread 1-4] ResourceAdapterImpl
-      1 2026-12-21 14:40:50,155 ERROR [stderr] (MSC service thread 1-4) AÇÃO:
-      1 2026-12-21 14:40:50,149 ERROR [stderr] (MSC service thread 1-4) Could not initialize log file, java.nio.file.AccessDeniedException: mqjms.log.0.lck
-      1 2026-12-21 14:40:50,155 ERROR [stderr] (MSC service thread 1-4) EXPLICAÇÃO:
-      2 2026-12-21 14:40:50,155 ERROR [stderr] (MSC service thread 1-4) null
-      1 2026-12-21 14:40:50,154 ERROR [stderr] (MSC service thread 1-4) Sistema de mensagens do WMQ: '9.3.3.0-p933-L230531'.
-200
-[root@caddeapllx2770 p585600]#
+Causa: Em 18/12/2026, a task "Deploy Config no JBOSS" falhou na validação de conectividade com o servidor NFS (nfsctcnprd.ctc.caixa, porta TCP/2049), por timeout a partir do servidor caddeapllx2770. Como o NFS é montado antes da instalação, o JBoss não chegou a ser configurado.
+
+Análise e ação:
+
+A rede de backup do caddeapllx2770 está correta (ens224 com IP 192.168.236.242/19).
+A conectividade TCP/2049 e a montagem manual do export /ifs/CADSVISISD4/SERVIDORES/CETAD/SIOPI funcionaram normalmente. A falha do dia 18/12 foi uma indisponibilidade passageira do NFS.
+O stage EC-DES1 foi reexecutado em 21/12/2026.
+
+Resultado:
+
+A task "Deploy Config no JBOSS" foi concluída com sucesso. O NFS está montado em /opt/sistemas.
+O JBoss EAP 7.4.18 subiu sem falhas (WFLYSRV0025).
+Os pacotes opi-relatorio.war, framework.jar e wmq.jmsra.rar foram implantados.
+A aplicação responde HTTP 200 em /opi-relatorio/.
+
+Observações:
+
+A task "Configurando Stack de Monitoração" falhou por token inválido no login do OKD (api.produtos4.caixa). É um problema geral da esteira, ligado ao incidente de segurança em andamento. Não impede o funcionamento da aplicação e segue tratado à parte.
+No server.log aparecem mensagens de erro do resource adapter do IBM MQ (AccessDeniedException: mqjms.log.0.lck). Elas não afetam a aplicação. O ajuste é do time de desenvolvimento, no standalone.conf do repositório SIOPI-relatorio-config: incluir -Dcom.ibm.msg.client.commonservices.log.outputName=/logs/jboss/jboss-eap/standalone/siopi-relatorio-des1/mqjms.log.
+Recomenda-se ao time de desenvolvimento definir as variáveis quantidade_vm e USE_WMQ no escopo EC-DES1 da release, que hoje não estão definidas.
+
+Demanda encerrada.
