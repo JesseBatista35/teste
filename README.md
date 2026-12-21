@@ -1,11 +1,17 @@
 
--sh-4.2$ oc get pod -n siifx-des -o wide | grep siifx-api-aplicacao
-siifx-api-aplicacao-des-3121-deploy               0/1       Completed               0               152m      25.2.32.61    ceadecldlx068.nprd.caixa   <none>           <none>
-siifx-api-aplicacao-des-3123-deploy               0/1       Error                   0               131m      25.0.32.220   ceadecldlx066.nprd.caixa   <none>           <none>
-siifx-api-aplicacao-des-3126-deploy               1/1       Running                 0               5m33s     25.3.18.156   ceadecldlx043.nprd.caixa   <none>           <none>
-siifx-api-aplicacao-des-3126-ggv29                0/1       Init:CrashLoopBackOff   5 (2m31s ago)   5m29s     25.2.17.122   ceadecldlx038.nprd.caixa   <none>           <none>
+-sh-4.2$ oc get node ceadecldlx038.nprd.caixa -o wide
+NAME                       STATUS    ROLES     AGE       VERSION           INTERNAL-IP     EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION           CONTAINER-RUNTIME
+ceadecldlx038.nprd.caixa   Ready     worker    3y35d     v1.25.8+27e744f   10.116.208.58   <none>        Fedora CoreOS 37.20230322.3.0   6.1.18-200.fc37.x86_64   cri-o://1.25.1
 -sh-4.2$
 -sh-4.2$
 -sh-4.2$
+-sh-4.2$ oc get hostsubnet | grep -E "NAME|10.116.220.69"
+NAME                       HOST                       HOST IP          SUBNET         EGRESS CIDRS          EGRESS IPS
+ceadecldlx037.nprd.caixa   ceadecldlx037.nprd.caixa   10.116.208.57    25.1.16.0/23   ["10.116.192.0/19"]   ["10.116.220.91","10.116.220.161","10.116.209.131","10.116.221.246","10.116.220.94","10.116.220.69","10.116.220.54","10.116.220.217","10.116.221.93","10.116.220.93"]
 -sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get hostsubnet ceadecldlx038.nprd.caixa
+NAME                       HOST                       HOST IP         SUBNET         EGRESS CIDRS          EGRESS IPS
+ceadecldlx038.nprd.caixa   ceadecldlx038.nprd.caixa   10.116.208.58   25.2.16.0/23   ["10.116.192.0/19"]   ["10.116.209.107","10.116.222.188","10.116.222.214","10.116.209.57","10.116.220.192","10.116.220.114","10.116.221.233","10.116.221.35","10.116.221.13","10.116.221.82"]
 -sh-4.2$
