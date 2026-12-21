@@ -1,98 +1,200 @@
-Agent job 1
-
-View raw log
-Agent: cadsvitrlx103.agil.caixa.gov.br
-Started: Just now
-Duration: 16s
-
-Job preparation parameters
-1 queue time variable used
-Job live console data:
-Starting: Agent job 1
-Async Command Start: DetectDockerContainer
-Async Command End: DetectDockerContainer
-Async Command Start: DetectDockerContainer
-Async Command End: DetectDockerContainer
-Finishing: Agent job 1
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+Search
 
 
-Bash Script
+Caixa
 
-View raw log
-Starting: Bash Script
-==============================================================================
-Task         : Bash
-Description  : Run a Bash script on macOS, Linux, or Windows
-Version      : 3.227.0
-Author       : Microsoft Corporation
-Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-==============================================================================
-Generating script.
-========================== Starting Command Output ===========================
-/bin/bash /opt/ads-agent/_work/_temp/55c3b78d-3896-48b9-aa70-94256ebde684.sh
-Agente: cadsvitrlx103.agil.caixa.gov.br
-Cache: /opt/ads-agent/_work/_tool
-10.24.1
-12.22.12
-14.18.2
-16.14.0
-18.19.0
-20.18.2
-22.13.1
-8.11.1
-Node do sistema: /bin/node v10.24.1
-Finishing: Bash Script
+Overview
 
+Boards
 
+Repos
 
-mudei o agente para node
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
 
-e mudei a versao para 18.x
+Test Plans
 
+Artifacts
+Project settings
+
+SIDCX
+
+SIDCX-mf-credito-rotativo
 
-Starting: Use Node 18.x
-==============================================================================
-Task         : Node.js tool installer
-Description  : Finds or downloads and caches the specified version spec of Node.js and adds it to the PATH
-Version      : 0.225.0
-Author       : Microsoft Corporation
-Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/tool/node-js
-==============================================================================
-Found tool in cache: node 18.19.0 x64
-Prepending PATH environment variable with directory: /opt/ads-agent/_work/_tool/node/18.19.0/x64/bin
-Finishing: Use Node 18.x
+Tasks
 
+Variables
 
-      128 |     const detalhes = detalhesDoErro(erro);
-    > 129 |     expect(detalhes).toContain(jasmine.objectContaining({ rotulo: 'Status HTTP', valor: '502' }));
-          |                                ^
-      130 |     expect(detalhes).toContain(jasmine.objectContaining({ rotulo: 'Programa', valor: 'LCRP001' }));
-      131 |     expect(detalhes).toContain(jasmine.objectContaining({ rotulo: 'Stack trace', valor: 'trace', preformatado: true }));
-      132 |   });
+Triggers
 
-      at src/app/features/parametros-produtos/produto.service.spec.ts:129:32
-      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:410:32)
-      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (node_modules/zone.js/bundles/zone-testing.umd.js:2219:43)
-      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:409:38)
-      at ZoneImpl.run (node_modules/zone.js/bundles/zone.umd.js:145:47)
-      at Object.wrappedFunc (node_modules/zone.js/bundles/zone-testing.umd.js:449:38)
+Options
 
-PASS src/app/core/auth/token.interceptor.spec.ts
-PASS src/app/core/auth/keycloak.service.spec.ts
-PASS src/app/features/parametros-produtos/produto.filtro.spec.ts
-PASS src/single-spa/module-context.spec.ts
+History
+Angular-Build
+Task version
+6.*
+Display name
+Angular-Build 
+AZPAT
+$(AZPAT)
+FORTIFY_API
+$(FORTIFY_API)
+FORTIFY_APITOKEN
+$(FORTIFY_APITOKEN)
+FORTIFY_BUILD
+$(FORTIFY_BUILD)
+FORTIFY_CI_TOKEN
+$(FORTIFY_CI_TOKEN)
+FORTIFY_CLIENT_AUTH_TOKEN
+$(FORTIFY_CLIENT_AUTH_TOKEN)
+fortify_disable
+$(fortify_disable)
+FORTIFY_FPR_NAME
+$(FORTIFY_FPR_NAME)
+FORTIFY_NEW_VERSION
+$(FORTIFY_NEW_VERSION)
+FORTIFY_PASS
+$(FORTIFY_PASS)
+FORTIFY_POOL_GOLD_NOVO
+$(FORTIFY_POOL_GOLD_NOVO)
+FORTIFY_POOL_SILVER_NOVO
+$(FORTIFY_POOL_SILVER_NOVO)
+FORTIFY_REGEX
+$(FORTIFY_REGEX)
+FORTIFY_SENSOR_POOL
+$(FORTIFY_SENSOR_POOL)
+FORTIFY_UPTOKEN
+$(FORTIFY_UPTOKEN)
+FORTIFY_URL
+$(FORTIFY_URL)
+FORTIFY_URL_CONTROLLER
+$(FORTIFY_URL_CONTROLLER)
+FORTIFY_USER
+$(FORTIFY_USER)
+FORTIFY_VERSION_BUILD
+$(FORTIFY_VERSION_BUILD)
+FTFY_MVN_GOAL
+$(FTFY_MVN_GOAL)
+GradleVersion
+$(GradleVersion)
+KEYSTORE_SECUREFILEPATH
+$(KEYSTORE_SECUREFILEPATH)
+library
+$(library)
+lista_versao
+$(lista_versao)
+nexus_interno_pass
+$(nexus_interno_pass)
+nexus_interno_user
+$(nexus_interno_user)
+NEXUS_REPOSITORY_ID
+$(NEXUS_REPOSITORY_ID)
+NEXUS_URL_RELEASE
+$(NEXUS_URL_ANGULAR_RELEASE)
+NEXUS_URL_SNAPSHOT
+$(NEXUS_URL_ANGULAR_SNAPSHOT)
+NEXUS_URL_SNAPSHOT_ALIAS
+snapshot
+NG_GOAL
+ng build --configuration production --aot  && npm test
+NODE_EXTRA_CA_CERTS
+$(NODE_EXTRA_CA_CERTS)
+NODE_VERSION
+$(NODE_VERSION)
+p_language
+$(p_language)
+PACKAGE_JSON_PATH
+$(Build.Repository.LocalPath)
+POM_PATH
+$(POM_PATH)
+project.extension
+$(project.extension)
+project.file
+$(project.file)
+project.group
+$(project.group)
+project.name
+$(project.name)
+project.release
+$(project.release)
+project.version
+$(project.version)
+REPO_FINAL_NAME
+$(REPO_FINAL_NAME)
+REPOSITORIO
+$(REPOSITORIO)
+SCANCENTRAL_URL
+$(SCANCENTRAL_URL)
+SONAR_LOGIN
+$(SONAR_LOGIN)
+SONAR_PASSWORD
+$(SONAR_PASSWORD)
+SONAR_PROPERTIES
+$(SONAR_PROPERTIES)
+SONAR_URL
+$(SONAR_URL)
+token
+$(token)
+token_id
+$(token_id)
+valida.vec
+$(valida.vec)
+version.app
+$(version.app)
+versionApp
+$(versionApp)
+Control Options
+Output Variables
+Row 2. Clickable
 
-=============================== Coverage summary ===============================
-Statements   : 95.62% ( 131/137 )
-Branches     : 92.15% ( 47/51 )
-Functions    : 93.18% ( 41/44 )
-Lines        : 96.42% ( 108/112 )
-================================================================================
+Get started and run this pipeline for the first time!
 
-Test Suites: 1 failed, 4 passed, 5 total
-Tests:       1 failed, 26 passed, 27 total
-Snapshots:   0 total
-Time:        8.732 s
-Ran all test suites.
-##[error]Bash exited with code '1'.
-Finishing: Build Application
+Showing 23 filtered items.
+
+Showing 23 filtered items.
+
+Get started and run this pipeline for the first time!
+
+Expanded
+
+Row 4. Clickable
+
+Showing 23 filtered items.
+
+Showing 23 filtered items.
+
+Collapsed
+
+Showing 22 filtered items.
+
+Expanded
+
+Row 3. Clickable
+
+Collapsed
+
+Showing 21 filtered items.
+
+Row 2. Clickable
+
+Row 2. Clickable
+
+Showing 21 filtered items.
+
+Get started and run this pipeline for the first time!
+
+Task removed
+
