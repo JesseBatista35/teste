@@ -1,8 +1,5 @@
-Em src/app/features/parametros-produtos/produto.service.spec.ts, linhas 129 a 131:
+
+<img width="1887" height="894" alt="image" src="https://github.com/user-attachments/assets/13448d9e-ab55-44d2-a5f4-13fe9c33a1b6" />
 
 
-expect(detalhes).toContainEqual(expect.objectContaining({ rotulo: 'Status HTTP', valor: '502' }));
-expect(detalhes).toContainEqual(expect.objectContaining({ rotulo: 'Programa', valor: 'LCRP001' }));
-expect(detalhes).toContainEqual(expect.objectContaining({ rotulo: 'Stack trace', valor: 'trace', preformatado: true }));
-
-
+resolvido me ajdua com  a nota que eles devem analisar as mudancoa na branch Cesti-Teste  e aplicar na branch deles ou fazer PR.
