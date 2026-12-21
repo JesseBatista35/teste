@@ -1,12 +1,26 @@
-A release da siifx-caixinhas-api-aplicacao em DES (namespace siifx-des, OKD4 NPRD) foi executada com sucesso e a aplicação está no ar.
+Nota de andamento – REQ000147431836 (SIIFX-BATCH – DES)
+
+A release SIIFX-batch (stage EC DES, VMs caddeapllx1214 e caddeapllx2798) está falhando na task Configura Control-M, na etapa de montagem do NFS da esteira-jboss-vm-v2 (nfs.py montagem).
 
 Causa identificada:
-Os pods do namespace siifx-des não conseguiam obter os segredos no BeyondTrust (sicsn.caixa). A autenticação era recusada por regra de IP de origem (Failed to authenticate due to one or more authentication rules). O tráfego do namespace estava saindo com o IP do nó de egress (10.116.208.57) em vez do egress IP do projeto (10.116.220.69).
+A API do Isilon nfsctcnprd.ctc.caixa (zona CADSVISISD4) retorna 401 Unauthorized – "Username or password is incorrect" para a conta de serviço s736651@corp.caixa.gov.br, usada pela esteira para consultar os exports. Por isso a esteira não chega a montar os NFS.
 
-Ação realizada:
-Junto com a Segurança (Lucas Vinicius), o IP 10.116.208.57 foi liberado temporariamente na regra da API do BeyondTrust. Com isso, os segredos voltaram a ser entregues e o deploy foi concluído.
+Verificações realizadas:
 
-Correção definitiva:
-O ajuste do egress IP é no namespace siifx-des, comum às duas aplicações. Ele já foi encaminhado ao time de Infraestrutura do cluster OKD4 na demanda da siifx-api-aplicacao (REQ000147450022). A correção feita lá vai atender também esta aplicação, sem ação adicional nesta REQ.
+O erro não é das VMs nem da aplicação: a última execução com sucesso foi em 16/12, nas mesmas duas VMs, com montagem dos 4 NFS. Falha desde 18/12.
+A credencial da esteira (grupo de variáveis Compartilhamentos) não sofre alteração desde 2020.
+No AD, a conta s736651 está ativa, sem bloqueio, com senha de 2020 que não expira.
+Conclusão: a credencial chega correta, mas o cluster Isilon não está validando a conta no domínio.
+
+Encaminhamento:
+O time de Storage (Júlio Cezar Peres Teixeira) está verificando a autenticação do Isilon em sala própria, inclusive alternativa de acesso por outro domínio. Os paths, FQDN e versão do NFS já foram repassados a ele:
+
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA
+NFS v4.0
+
+Próximo passo: assim que o Storage normalizar a autenticação, reexecuto a release do SIIFX-batch em DES e confirmo a montagem e a configuração do Control-M.
 
 Vinculado ao INC00303787.
