@@ -1,489 +1,354 @@
-<img width="1624" height="892" alt="image" src="https://github.com/user-attachments/assets/47561dc6-6490-4685-b86a-0277cb25df35" />
-
-
-
-2026-12-21T13:06:51.3244310Z ##[section]Starting: Configura Control-M
-2026-12-21T13:06:51.3248508Z ==============================================================================
-2026-12-21T13:06:51.3248606Z Task         : Bash
-2026-12-21T13:06:51.3248669Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-21T13:06:51.3248741Z Version      : 3.227.0
-2026-12-21T13:06:51.3248808Z Author       : Microsoft Corporation
-2026-12-21T13:06:51.3248867Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-21T13:06:51.3248946Z ==============================================================================
-2026-12-21T13:06:51.4536981Z Generating script.
-2026-12-21T13:06:51.4550340Z ========================== Starting Command Output ===========================
-2026-12-21T13:06:51.4559347Z [command]/bin/bash /opt/ads-agent/_work/_temp/5b315b4f-bc87-4f91-b20a-4b11d28d4bae.sh
-2026-12-21T13:06:53.8815269Z 
-2026-12-21T13:06:53.8816003Z PLAY [local] *******************************************************************
-2026-12-21T13:06:53.9371062Z 
-2026-12-21T13:06:53.9371645Z PLAY [Configurando o DNS] ******************************************************
-2026-12-21T13:06:54.1504517Z 
-2026-12-21T13:06:54.1504998Z PLAY [local] *******************************************************************
-2026-12-21T13:06:54.1542110Z 
-2026-12-21T13:06:54.1542922Z PLAY [Verificando serviços] ****************************************************
-2026-12-21T13:06:54.1645476Z 
-2026-12-21T13:06:54.1646035Z PLAY [Configuração LDAP] *******************************************************
-2026-12-21T13:06:54.1680080Z [WARNING]: Found variable using reserved name: when
-2026-12-21T13:06:54.1697296Z 
-2026-12-21T13:06:54.1697708Z PLAY [jboss] *******************************************************************
-2026-12-21T13:06:54.1779433Z 
-2026-12-21T13:06:54.1779697Z PLAY [Stack Jboss] *************************************************************
-2026-12-21T13:06:54.1808105Z 
-2026-12-21T13:06:54.1808324Z PLAY [jboss] *******************************************************************
-2026-12-21T13:06:54.1862324Z 
-2026-12-21T13:06:54.1862985Z PLAY [jboss] *******************************************************************
-2026-12-21T13:06:54.2160308Z Monday 21 December 2026  10:06:54 -0300 (0:00:00.394)       0:00:00.394 ******* 
-2026-12-21T13:06:54.7783685Z 
-2026-12-21T13:06:54.7784271Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
-2026-12-21T13:06:54.7784470Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:54.7907804Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:54.7961352Z Monday 21 December 2026  10:06:54 -0300 (0:00:00.580)       0:00:00.974 ******* 
-2026-12-21T13:06:55.3625754Z 
-2026-12-21T13:06:55.3626494Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
-2026-12-21T13:06:55.3626771Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:55.3630604Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:55.3665336Z Monday 21 December 2026  10:06:55 -0300 (0:00:00.570)       0:00:01.545 ******* 
-2026-12-21T13:06:55.4234492Z included: /opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
-2026-12-21T13:06:55.4302102Z Monday 21 December 2026  10:06:55 -0300 (0:00:00.063)       0:00:01.608 ******* 
-2026-12-21T13:06:55.4891044Z 
-2026-12-21T13:06:55.4891663Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T13:06:55.4891859Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:55.4964586Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:55.5017666Z Monday 21 December 2026  10:06:55 -0300 (0:00:00.071)       0:00:01.680 ******* 
-2026-12-21T13:06:56.0594764Z 
-2026-12-21T13:06:56.0595762Z TASK [nfs : Coletar variáveis de ambiente] *************************************
-2026-12-21T13:06:56.0596074Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:56.0602221Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:56.0642526Z Monday 21 December 2026  10:06:56 -0300 (0:00:00.562)       0:00:02.242 ******* 
-2026-12-21T13:06:56.1152549Z Monday 21 December 2026  10:06:56 -0300 (0:00:00.050)       0:00:02.293 ******* 
-2026-12-21T13:06:56.1839756Z 
-2026-12-21T13:06:56.1840558Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T13:06:56.1840768Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:56.1854404Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:06:56.1908785Z Monday 21 December 2026  10:06:56 -0300 (0:00:00.075)       0:00:02.369 ******* 
-2026-12-21T13:06:57.1072326Z 
-2026-12-21T13:06:57.1073097Z TASK [nfs : execute montagem script] *******************************************
-2026-12-21T13:06:57.1082002Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.448039", "end": "2026-12-21 10:06:57.087786", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 10:06:56.639747", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:06:56 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:06:56 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T13:06:57.1707986Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.510193", "end": "2026-12-21 10:06:57.149669", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 10:06:56.639476", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:06:57 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:06:57 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T13:06:57.1713463Z 
-2026-12-21T13:06:57.1713661Z PLAY RECAP *********************************************************************
-2026-12-21T13:06:57.1714247Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T13:06:57.1715702Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T13:06:57.1715841Z 
-2026-12-21T13:06:57.1716193Z Monday 21 December 2026  10:06:57 -0300 (0:00:00.980)       0:00:03.350 ******* 
-2026-12-21T13:06:57.1716396Z =============================================================================== 
-2026-12-21T13:06:57.1716701Z nfs : execute montagem script ------------------------------------------- 0.98s
-2026-12-21T13:06:57.1717262Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.58s
-2026-12-21T13:06:57.1717544Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.57s
-2026-12-21T13:06:57.1718352Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.56s
-2026-12-21T13:06:57.1718766Z nfs : Criar variáveis --------------------------------------------------- 0.08s
-2026-12-21T13:06:57.1719461Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T13:06:57.1719828Z nfs : include_tasks ----------------------------------------------------- 0.06s
-2026-12-21T13:06:57.1720313Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
-2026-12-21T13:06:57.1720565Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
-2026-12-21T13:06:57.2445327Z ##[error]Bash exited with code '2'.
-2026-12-21T13:06:57.2462874Z ##[warning]RetryHelper encountered task failure, will retry (attempt #: 1 out of 2) after 1000 ms
-2026-12-21T13:06:58.3531592Z Generating script.
-2026-12-21T13:06:58.3550931Z ========================== Starting Command Output ===========================
-2026-12-21T13:06:58.3562389Z [command]/bin/bash /opt/ads-agent/_work/_temp/ff65d06d-7219-4f06-97d5-a7d9479294f5.sh
-2026-12-21T13:07:00.8162322Z 
-2026-12-21T13:07:00.8162933Z PLAY [local] *******************************************************************
-2026-12-21T13:07:00.8708925Z 
-2026-12-21T13:07:00.8709502Z PLAY [Configurando o DNS] ******************************************************
-2026-12-21T13:07:01.0776019Z 
-2026-12-21T13:07:01.0776581Z PLAY [local] *******************************************************************
-2026-12-21T13:07:01.0814803Z 
-2026-12-21T13:07:01.0815654Z PLAY [Verificando serviços] ****************************************************
-2026-12-21T13:07:01.0928682Z 
-2026-12-21T13:07:01.0929235Z PLAY [Configuração LDAP] *******************************************************
-2026-12-21T13:07:01.0976033Z [WARNING]: Found variable using reserved name: when
-2026-12-21T13:07:01.0992923Z 
-2026-12-21T13:07:01.0993126Z PLAY [jboss] *******************************************************************
-2026-12-21T13:07:01.1077428Z 
-2026-12-21T13:07:01.1078019Z PLAY [Stack Jboss] *************************************************************
-2026-12-21T13:07:01.1106642Z 
-2026-12-21T13:07:01.1106977Z PLAY [jboss] *******************************************************************
-2026-12-21T13:07:01.1162848Z 
-2026-12-21T13:07:01.1163582Z PLAY [jboss] *******************************************************************
-2026-12-21T13:07:01.1465680Z Monday 21 December 2026  10:07:01 -0300 (0:00:00.390)       0:00:00.390 ******* 
-2026-12-21T13:07:01.7312708Z 
-2026-12-21T13:07:01.7313333Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
-2026-12-21T13:07:01.7313547Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:01.7321187Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:01.7376742Z Monday 21 December 2026  10:07:01 -0300 (0:00:00.591)       0:00:00.981 ******* 
-2026-12-21T13:07:02.3177585Z 
-2026-12-21T13:07:02.3178570Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
-2026-12-21T13:07:02.3179575Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:02.3206874Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:02.3241863Z Monday 21 December 2026  10:07:02 -0300 (0:00:00.586)       0:00:01.568 ******* 
-2026-12-21T13:07:02.3805830Z included: /opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
-2026-12-21T13:07:02.3871334Z Monday 21 December 2026  10:07:02 -0300 (0:00:00.063)       0:00:01.631 ******* 
-2026-12-21T13:07:02.4466795Z 
-2026-12-21T13:07:02.4468208Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T13:07:02.4468440Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:02.4539627Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:02.4594256Z Monday 21 December 2026  10:07:02 -0300 (0:00:00.072)       0:00:01.703 ******* 
-2026-12-21T13:07:03.0155018Z 
-2026-12-21T13:07:03.0156295Z TASK [nfs : Coletar variáveis de ambiente] *************************************
-2026-12-21T13:07:03.0156534Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:03.0240740Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:03.0278307Z Monday 21 December 2026  10:07:03 -0300 (0:00:00.568)       0:00:02.272 ******* 
-2026-12-21T13:07:03.0965540Z Monday 21 December 2026  10:07:03 -0300 (0:00:00.068)       0:00:02.340 ******* 
-2026-12-21T13:07:03.1586759Z 
-2026-12-21T13:07:03.1587969Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T13:07:03.1588206Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:03.1927344Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:03.1986479Z Monday 21 December 2026  10:07:03 -0300 (0:00:00.102)       0:00:02.442 ******* 
-2026-12-21T13:07:04.1566120Z 
-2026-12-21T13:07:04.1566720Z TASK [nfs : execute montagem script] *******************************************
-2026-12-21T13:07:04.1574999Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.480296", "end": "2026-12-21 10:07:04.135520", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 10:07:03.655224", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:03 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:03 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T13:07:04.1588964Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.482058", "end": "2026-12-21 10:07:04.138720", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 10:07:03.656662", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:03 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:03 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T13:07:04.1598241Z 
-2026-12-21T13:07:04.1598427Z PLAY RECAP *********************************************************************
-2026-12-21T13:07:04.1599148Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T13:07:04.1599651Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T13:07:04.1599907Z 
-2026-12-21T13:07:04.1600451Z Monday 21 December 2026  10:07:04 -0300 (0:00:00.961)       0:00:03.404 ******* 
-2026-12-21T13:07:04.1600853Z =============================================================================== 
-2026-12-21T13:07:04.1601303Z nfs : execute montagem script ------------------------------------------- 0.96s
-2026-12-21T13:07:04.1601622Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.59s
-2026-12-21T13:07:04.1602053Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.59s
-2026-12-21T13:07:04.1602331Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.57s
-2026-12-21T13:07:04.1602590Z nfs : Criar variáveis --------------------------------------------------- 0.10s
-2026-12-21T13:07:04.1603111Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T13:07:04.1603359Z nfs : Exibir resultado em JSON ------------------------------------------ 0.07s
-2026-12-21T13:07:04.1603609Z nfs : include_tasks ----------------------------------------------------- 0.06s
-2026-12-21T13:07:04.1603797Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
-2026-12-21T13:07:04.2342544Z ##[error]Bash exited with code '2'.
-2026-12-21T13:07:04.2388915Z ##[warning]RetryHelper encountered task failure, will retry (attempt #: 2 out of 2) after 4000 ms
-2026-12-21T13:07:08.3351152Z Generating script.
-2026-12-21T13:07:08.3364263Z ========================== Starting Command Output ===========================
-2026-12-21T13:07:08.3372716Z [command]/bin/bash /opt/ads-agent/_work/_temp/90761629-b268-4ae1-b338-38a9e005470c.sh
-2026-12-21T13:07:10.7938661Z 
-2026-12-21T13:07:10.7939292Z PLAY [local] *******************************************************************
-2026-12-21T13:07:10.8496873Z 
-2026-12-21T13:07:10.8497471Z PLAY [Configurando o DNS] ******************************************************
-2026-12-21T13:07:11.0730002Z 
-2026-12-21T13:07:11.0731025Z PLAY [local] *******************************************************************
-2026-12-21T13:07:11.0779921Z 
-2026-12-21T13:07:11.0780483Z PLAY [Verificando serviços] ****************************************************
-2026-12-21T13:07:11.0885980Z 
-2026-12-21T13:07:11.0886780Z PLAY [Configuração LDAP] *******************************************************
-2026-12-21T13:07:11.0919934Z [WARNING]: Found variable using reserved name: when
-2026-12-21T13:07:11.0937007Z 
-2026-12-21T13:07:11.0937356Z PLAY [jboss] *******************************************************************
-2026-12-21T13:07:11.1019276Z 
-2026-12-21T13:07:11.1019663Z PLAY [Stack Jboss] *************************************************************
-2026-12-21T13:07:11.1047582Z 
-2026-12-21T13:07:11.1047751Z PLAY [jboss] *******************************************************************
-2026-12-21T13:07:11.1103928Z 
-2026-12-21T13:07:11.1104314Z PLAY [jboss] *******************************************************************
-2026-12-21T13:07:11.1407275Z Monday 21 December 2026  10:07:11 -0300 (0:00:00.408)       0:00:00.408 ******* 
-2026-12-21T13:07:11.7244881Z 
-2026-12-21T13:07:11.7245454Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
-2026-12-21T13:07:11.7245647Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:11.7412228Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:11.7486388Z Monday 21 December 2026  10:07:11 -0300 (0:00:00.608)       0:00:01.016 ******* 
-2026-12-21T13:07:12.3273097Z 
-2026-12-21T13:07:12.3273743Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
-2026-12-21T13:07:12.3273957Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:12.3540760Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:12.3576358Z Monday 21 December 2026  10:07:12 -0300 (0:00:00.608)       0:00:01.625 ******* 
-2026-12-21T13:07:12.4169516Z included: /opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
-2026-12-21T13:07:12.4235696Z Monday 21 December 2026  10:07:12 -0300 (0:00:00.065)       0:00:01.691 ******* 
-2026-12-21T13:07:12.4837118Z 
-2026-12-21T13:07:12.4838059Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T13:07:12.4838286Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:12.4896932Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:12.4950931Z Monday 21 December 2026  10:07:12 -0300 (0:00:00.071)       0:00:01.762 ******* 
-2026-12-21T13:07:13.0497903Z 
-2026-12-21T13:07:13.0498692Z TASK [nfs : Coletar variáveis de ambiente] *************************************
-2026-12-21T13:07:13.0501823Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:13.0529120Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:13.0568025Z Monday 21 December 2026  10:07:13 -0300 (0:00:00.561)       0:00:02.324 ******* 
-2026-12-21T13:07:13.1102027Z Monday 21 December 2026  10:07:13 -0300 (0:00:00.053)       0:00:02.377 ******* 
-2026-12-21T13:07:13.1735343Z 
-2026-12-21T13:07:13.1736157Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T13:07:13.1736349Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:13.1799189Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T13:07:13.1857035Z Monday 21 December 2026  10:07:13 -0300 (0:00:00.075)       0:00:02.453 ******* 
-2026-12-21T13:07:14.1282124Z 
-2026-12-21T13:07:14.1282681Z TASK [nfs : execute montagem script] *******************************************
-2026-12-21T13:07:14.1290564Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.473245", "end": "2026-12-21 10:07:14.109420", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 10:07:13.636175", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:13 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:13 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T13:07:14.1352383Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.476476", "end": "2026-12-21 10:07:14.116472", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 10:07:13.639996", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r20103/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:13 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 13:07:13 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T13:07:14.1356603Z 
-2026-12-21T13:07:14.1356904Z PLAY RECAP *********************************************************************
-2026-12-21T13:07:14.1357232Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T13:07:14.1357567Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T13:07:14.1357752Z 
-2026-12-21T13:07:14.1358163Z Monday 21 December 2026  10:07:14 -0300 (0:00:00.950)       0:00:03.403 ******* 
-2026-12-21T13:07:14.1358471Z =============================================================================== 
-2026-12-21T13:07:14.1358826Z nfs : execute montagem script ------------------------------------------- 0.95s
-2026-12-21T13:07:14.1359275Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.61s
-2026-12-21T13:07:14.1359722Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.61s
-2026-12-21T13:07:14.1360216Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.56s
-2026-12-21T13:07:14.1360600Z nfs : Criar variáveis --------------------------------------------------- 0.08s
-2026-12-21T13:07:14.1360956Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T13:07:14.1361523Z nfs : include_tasks ----------------------------------------------------- 0.07s
-2026-12-21T13:07:14.1361822Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
-2026-12-21T13:07:14.1362235Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
-2026-12-21T13:07:14.2060845Z ##[error]Bash exited with code '2'.
-2026-12-21T13:07:14.2101232Z ##[section]Finishing: Configura Control-M
-
-
-Skip to main content
-projetos
-/
-Caixa
-/
-Pipelines
-/
-Releases
-/
-SIIFX-batch
-/
-SIIFX-batch-1247
-Search
-
-
-
-
-
-
-
-
-SIIFX-batch
-
-SIIFX-batch-1247
-
-
-EC DES
-
-Failed
-
-
-Pipeline
-
-Tasks
-
-Variables
-
-Logs
-
-Tests
-Agent job
-Started: 21/12/2026, 09:38:58
-Pool:
-Release-Linux
-·
-Agent: cadsvaprlx068.intra.caixa.gov.br
-
-28m 15s
-
-Initialize job
-·
-succeeded
-<1s
-
-Pre-job: Download secure file
-·
-succeeded
-<1s
-
-Download Artifacts
-·
-succeeded
-1 warning
-2s
-
-Exportando as variáveis do arquivo Trust Store
-·
-succeeded
-<1s
-
-Recupera VEC
-·
-succeeded
-1s
-
-VEC - Aferição
-·
-succeeded
-<1s
-
-Exportar variáveis NFS
-·
-succeeded
-<1s
-
-Exportar variáveis Infrafácil
-·
-succeeded
-<1s
-
-Alocando o IP (AlocaIP e Infradevops)
-·
-succeeded
-15s
-
-Install Terraform 1.3.5
-·
-succeeded
-<1s
-
-Exporta as variáveis para o Terraform
-·
-succeeded
-<1s
-
-Replace tokens in **/*.tfvars.json **/*.tf
-·
-succeeded
-<1s
-
-Remove caracteres
-·
-succeeded
-<1s
-
-Terraform init
-·
-succeeded
-9s
-
-Terraform validate
-·
-succeeded
-1s
-
-Terraform workspace
-·
-succeeded
-1s
-
-Terraform destroy
-·
-succeeded
-<1s
-
-Terraform apply
-·
-succeeded
-
-21m 55s
-
-Definir size como executado
-·
-succeeded
-5m 5s
-
-Cadastrar Servidor no Satellite
-·
-succeeded
-11s
-
-Valida Variáveis Obrigatórias
-·
-succeeded
-<1s
-
-Recuperando URL Pacote Nexus
-·
-succeeded
-1s
-
-Recupera Pacote
-·
-succeeded
-1s
-
-Recuperando nome do repositório
-·
-succeeded
-1s
-
-Convertendo Minúsculo e Definindo nome do Projeto/Repositório
-·
-succeeded
-<1s
-
-Corrigindo Codificação Arquivos dos2unix
-·
-succeeded
-<1s
-
-Alterando Valores placeholders nos arquivos de config
-·
-succeeded
-<1s
-
-Configura Control-M
-·
-3 errors
-2 warnings
-22s
-Bash exited with code '2'.
-Bash exited with code '2'.
-Bash exited with code '2'.
-
-Arquivos de Configuração
-·
-skipped
-
-
-Deploy Pacote
-·
-skipped
-
-
-Secure Files
-·
-skipped
-
-
-Finalize Job
-·
-succeeded
-<1s
-View detailed logs
-Select a release pipeline to view its releases
-
-No pipelines match your search
-
-Select a release pipeline to view its releases
-
-1 pipelines found
-
-Row 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Showing filters 1 through 2
-
-Expanded
-
-Collapsed
-
-Expanded
-
-Collapsed
-
-No pipelines match your search
-
-Select a release pipeline to view its releases
-
-4 pipelines found
-
-Row 2
-
-Row 2
-
-Row 9
-
-Row 2
-
-Row 3
-
-
+<img width="1835" height="909" alt="image" src="https://github.com/user-attachments/assets/f543399e-3282-48b9-b4f3-8a0c04524627" />
+
+
+essa deu problema no terraform apply
+
+porem agora tem alguem rodando outre a epssou desse step
+
+2026-12-21T18:56:48.4887100Z ##[section]Starting: Terraform apply
+2026-12-21T18:56:48.4891220Z ==============================================================================
+2026-12-21T18:56:48.4891323Z Task         : Bash
+2026-12-21T18:56:48.4891376Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-12-21T18:56:48.4891463Z Version      : 3.227.0
+2026-12-21T18:56:48.4891516Z Author       : Microsoft Corporation
+2026-12-21T18:56:48.4891587Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-12-21T18:56:48.4891677Z ==============================================================================
+2026-12-21T18:56:49.4508911Z Generating script.
+2026-12-21T18:56:49.4522714Z ========================== Starting Command Output ===========================
+2026-12-21T18:56:49.4584373Z [command]/bin/bash /opt/ads-agent/_work/_temp/ddad557d-2dd3-4745-8fb5-1d04499f092e.sh
+2026-12-21T18:56:51.8913609Z data.vsphere_datacenter.dc: Reading...
+2026-12-21T18:56:51.8913954Z data.vsphere_folder.folder: Reading...
+2026-12-21T18:56:51.8914210Z data.vsphere_tag_category.addr: Reading...
+2026-12-21T18:56:51.8960160Z data.vsphere_folder.folder: Read complete after 0s [id=group-v22]
+2026-12-21T18:56:52.3256142Z data.vsphere_tag_category.addr: Read complete after 0s [id=urn:vmomi:InventoryServiceCategory:40fbf91f-3227-40d6-9785-a481d122536e:GLOBAL]
+2026-12-21T18:56:52.3271874Z data.external.consulta_tag: Reading...
+2026-12-21T18:56:52.3417906Z data.vsphere_datacenter.dc: Read complete after 0s [id=datacenter-21]
+2026-12-21T18:56:52.5755445Z data.vsphere_virtual_machine.template: Reading...
+2026-12-21T18:56:52.5787273Z data.vsphere_network.network_bck: Reading...
+2026-12-21T18:56:52.5787452Z data.vsphere_compute_cluster.cluster: Reading...
+2026-12-21T18:56:52.5795035Z data.vsphere_network.network_bck_1: Reading...
+2026-12-21T18:56:52.5797079Z data.vsphere_resource_pool.pool: Reading...
+2026-12-21T18:56:52.5801696Z data.vsphere_datastore.datastore: Reading...
+2026-12-21T18:56:52.5808559Z data.vsphere_network.network: Reading...
+2026-12-21T18:56:52.6159323Z data.vsphere_network.network_bck: Read complete after 0s [id=dvportgroup-72342]
+2026-12-21T18:56:52.6211208Z data.vsphere_network.network_bck_1: Read complete after 0s [id=dvportgroup-1065714]
+2026-12-21T18:56:52.6271058Z data.vsphere_network.network: Read complete after 0s [id=dvportgroup-68733]
+2026-12-21T18:56:52.6274121Z data.vsphere_resource_pool.pool: Read complete after 0s [id=resgroup-1062077]
+2026-12-21T18:56:52.6426803Z data.vsphere_compute_cluster.cluster: Read complete after 0s [id=domain-c710514]
+2026-12-21T18:56:52.6445667Z data.vsphere_datastore.datastore: Read complete after 0s [id=datastore-829894]
+2026-12-21T18:56:53.8889269Z data.vsphere_virtual_machine.template: Read complete after 1s [id=4202f270-438c-5d44-fda3-2b645283b5a7]
+2026-12-21T18:56:57.7741164Z data.external.consulta_tag: Read complete after 6s [id=-]
+2026-12-21T18:56:57.7854953Z vsphere_virtual_machine.vm["caddeapllx1214.agil.nprd.caixa.gov.br"]: Refreshing state... [id=42022f0b-f957-57e0-a5b5-6cfbdc0bfea3]
+2026-12-21T18:56:57.7856259Z vsphere_virtual_machine.vm["caddeapllx2798.agil.nprd.caixa.gov.br"]: Refreshing state... [id=4202eaf7-f06f-277a-20bb-630905519ba9]
+2026-12-21T18:56:57.9630227Z 
+2026-12-21T18:56:57.9630890Z Changes to Outputs:
+2026-12-21T18:56:57.9631041Z   ~ log_consulta_tag = <<-EOT
+2026-12-21T18:56:57.9631212Z         Response: <Response [201]>
+2026-12-21T18:56:57.9631634Z         Autenticação realizada com sucesso v-center
+2026-12-21T18:56:57.9631794Z         Response: <Response [200]>
+2026-12-21T18:56:57.9632038Z       -  Headers:  {'vmware-api-session-id': '2b8691658baaec529609cdd34c961cd3'}
+2026-12-21T18:56:57.9632320Z       +  Headers:  {'vmware-api-session-id': '178bbab72cf29561c8ff388fa5814a49'}
+2026-12-21T18:56:57.9632502Z         Url Vcenter: 10.122.144.195
+2026-12-21T18:56:57.9632654Z         Total de Categorias encontradas: 496
+2026-12-21T18:56:57.9632813Z         Total de itens verificados: 496
+2026-12-21T18:56:57.9633012Z         Sistema não encontrada na categoria ADDR
+2026-12-21T18:56:57.9633741Z     EOT
+2026-12-21T18:56:57.9633797Z 
+2026-12-21T18:56:57.9633966Z You can apply this plan to save these new output values to the Terraform
+2026-12-21T18:56:57.9634145Z state, without changing any real infrastructure.
+2026-12-21T18:56:57.9634217Z 
+2026-12-21T18:56:57.9637420Z ─────────────────────────────────────────────────────────────────────────────
+2026-12-21T18:56:57.9637524Z 
+2026-12-21T18:56:57.9637675Z Saved the plan to: tfplan.binary
+2026-12-21T18:56:57.9637740Z 
+2026-12-21T18:56:57.9637890Z To perform exactly these actions, run the following command to apply:
+2026-12-21T18:56:57.9638063Z     terraform apply "tfplan.binary"
+2026-12-21T18:57:00.9298287Z data.vsphere_tag_category.addr: Reading...
+2026-12-21T18:57:00.9298562Z data.vsphere_datacenter.dc: Reading...
+2026-12-21T18:57:00.9298726Z data.vsphere_folder.folder: Reading...
+2026-12-21T18:57:00.9555191Z data.vsphere_folder.folder: Read complete after 0s [id=group-v22]
+2026-12-21T18:57:01.3965192Z data.vsphere_datacenter.dc: Read complete after 0s [id=datacenter-21]
+2026-12-21T18:57:01.4175646Z data.vsphere_tag_category.addr: Read complete after 0s [id=urn:vmomi:InventoryServiceCategory:40fbf91f-3227-40d6-9785-a481d122536e:GLOBAL]
+2026-12-21T18:57:01.4192826Z data.external.consulta_tag: Reading...
+2026-12-21T18:57:01.6283736Z data.vsphere_network.network_bck_1: Reading...
+2026-12-21T18:57:01.6299940Z data.vsphere_resource_pool.pool: Reading...
+2026-12-21T18:57:01.6315569Z data.vsphere_datastore.datastore: Reading...
+2026-12-21T18:57:01.6315985Z data.vsphere_compute_cluster.cluster: Reading...
+2026-12-21T18:57:01.6316472Z data.vsphere_network.network: Reading...
+2026-12-21T18:57:01.6323863Z data.vsphere_network.network_bck: Reading...
+2026-12-21T18:57:01.6345284Z data.vsphere_virtual_machine.template: Reading...
+2026-12-21T18:57:01.6588976Z data.vsphere_network.network_bck_1: Read complete after 0s [id=dvportgroup-1065714]
+2026-12-21T18:57:01.6711411Z data.vsphere_resource_pool.pool: Read complete after 0s [id=resgroup-1062077]
+2026-12-21T18:57:01.6902901Z data.vsphere_network.network_bck: Read complete after 0s [id=dvportgroup-72342]
+2026-12-21T18:57:01.6903899Z data.vsphere_network.network: Read complete after 0s [id=dvportgroup-68733]
+2026-12-21T18:57:01.7073394Z data.vsphere_compute_cluster.cluster: Read complete after 0s [id=domain-c710514]
+2026-12-21T18:57:01.7236881Z data.vsphere_datastore.datastore: Read complete after 0s [id=datastore-829894]
+2026-12-21T18:57:03.3250295Z data.vsphere_virtual_machine.template: Read complete after 1s [id=4202f270-438c-5d44-fda3-2b645283b5a7]
+2026-12-21T18:57:07.1734739Z data.external.consulta_tag: Read complete after 6s [id=-]
+2026-12-21T18:57:07.1844643Z vsphere_virtual_machine.vm["caddeapllx2798.agil.nprd.caixa.gov.br"]: Refreshing state... [id=4202eaf7-f06f-277a-20bb-630905519ba9]
+2026-12-21T18:57:07.1845314Z vsphere_virtual_machine.vm["caddeapllx1214.agil.nprd.caixa.gov.br"]: Refreshing state... [id=42022f0b-f957-57e0-a5b5-6cfbdc0bfea3]
+2026-12-21T18:57:07.3404617Z 
+2026-12-21T18:57:07.3405310Z Changes to Outputs:
+2026-12-21T18:57:07.3405477Z   ~ log_consulta_tag = <<-EOT
+2026-12-21T18:57:07.3405620Z         Response: <Response [201]>
+2026-12-21T18:57:07.3406061Z         Autenticação realizada com sucesso v-center
+2026-12-21T18:57:07.3406219Z         Response: <Response [200]>
+2026-12-21T18:57:07.3406461Z       -  Headers:  {'vmware-api-session-id': '2b8691658baaec529609cdd34c961cd3'}
+2026-12-21T18:57:07.3406747Z       +  Headers:  {'vmware-api-session-id': '09a2803ea2a52dd03dcdc5ed52997325'}
+2026-12-21T18:57:07.3406913Z         Url Vcenter: 10.122.144.195
+2026-12-21T18:57:07.3407063Z         Total de Categorias encontradas: 496
+2026-12-21T18:57:07.3407286Z         Total de itens verificados: 496
+2026-12-21T18:57:07.3407571Z         Sistema não encontrada na categoria ADDR
+2026-12-21T18:57:07.3407751Z     EOT
+2026-12-21T18:57:07.3407814Z 
+2026-12-21T18:57:07.3408002Z You can apply this plan to save these new output values to the Terraform
+2026-12-21T18:57:07.3408194Z state, without changing any real infrastructure.
+2026-12-21T18:57:07.7332407Z 
+2026-12-21T18:57:07.7334924Z Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+2026-12-21T18:57:07.7335203Z 
+2026-12-21T18:57:07.7335399Z Outputs:
+2026-12-21T18:57:07.7335485Z 
+2026-12-21T18:57:07.7335664Z log_consulta_tag = <<EOT
+2026-12-21T18:57:07.7335856Z Response: <Response [201]>
+2026-12-21T18:57:07.7336423Z Autenticação realizada com sucesso v-center
+2026-12-21T18:57:07.7336647Z Response: <Response [200]>
+2026-12-21T18:57:07.7336899Z  Headers:  {'vmware-api-session-id': '09a2803ea2a52dd03dcdc5ed52997325'}
+2026-12-21T18:57:07.7337075Z Url Vcenter: 10.122.144.195
+2026-12-21T18:57:07.7337226Z Total de Categorias encontradas: 496
+2026-12-21T18:57:07.7337376Z Total de itens verificados: 496
+2026-12-21T18:57:07.7337573Z Sistema não encontrada na categoria ADDR
+2026-12-21T18:57:07.7337701Z EOT
+2026-12-21T18:57:07.7447627Z ##[section]Finishing: Terraform apply
+
+
+mais quebrou novamente
+
+
+
+2026-12-21T18:57:57.1977947Z ##[section]Starting: Configura Control-M
+2026-12-21T18:57:57.1982044Z ==============================================================================
+2026-12-21T18:57:57.1982135Z Task         : Bash
+2026-12-21T18:57:57.1982198Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-12-21T18:57:57.1982271Z Version      : 3.227.0
+2026-12-21T18:57:57.1982334Z Author       : Microsoft Corporation
+2026-12-21T18:57:57.1982391Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-12-21T18:57:57.1982486Z ==============================================================================
+2026-12-21T18:57:58.0432997Z Generating script.
+2026-12-21T18:57:58.0448442Z ========================== Starting Command Output ===========================
+2026-12-21T18:57:58.0455080Z [command]/bin/bash /opt/ads-agent/_work/_temp/cb8b19c8-5d7e-486b-96ce-098e22c75b02.sh
+2026-12-21T18:58:00.5850622Z 
+2026-12-21T18:58:00.5851325Z PLAY [local] *******************************************************************
+2026-12-21T18:58:00.6471869Z 
+2026-12-21T18:58:00.6472350Z PLAY [Configurando o DNS] ******************************************************
+2026-12-21T18:58:00.8469884Z 
+2026-12-21T18:58:00.8470608Z PLAY [local] *******************************************************************
+2026-12-21T18:58:00.8506591Z 
+2026-12-21T18:58:00.8507081Z PLAY [Verificando serviços] ****************************************************
+2026-12-21T18:58:00.8607931Z 
+2026-12-21T18:58:00.8608436Z PLAY [Configuração LDAP] *******************************************************
+2026-12-21T18:58:00.8644937Z [WARNING]: Found variable using reserved name: when
+2026-12-21T18:58:00.8662799Z 
+2026-12-21T18:58:00.8663269Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:00.8746666Z 
+2026-12-21T18:58:00.8746911Z PLAY [Stack Jboss] *************************************************************
+2026-12-21T18:58:00.8775031Z 
+2026-12-21T18:58:00.8775263Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:00.8831128Z 
+2026-12-21T18:58:00.8831515Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:00.9134477Z Monday 21 December 2026  15:58:00 -0300 (0:00:00.389)       0:00:00.389 ******* 
+2026-12-21T18:58:01.5268417Z 
+2026-12-21T18:58:01.5269129Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
+2026-12-21T18:58:01.5269325Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:01.5277416Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:01.5338138Z Monday 21 December 2026  15:58:01 -0300 (0:00:00.620)       0:00:01.009 ******* 
+2026-12-21T18:58:02.1536672Z 
+2026-12-21T18:58:02.1537433Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
+2026-12-21T18:58:02.1537649Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:02.1538786Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:02.1576376Z Monday 21 December 2026  15:58:02 -0300 (0:00:00.623)       0:00:01.633 ******* 
+2026-12-21T18:58:02.2176750Z included: /opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
+2026-12-21T18:58:02.2245965Z Monday 21 December 2026  15:58:02 -0300 (0:00:00.066)       0:00:01.700 ******* 
+2026-12-21T18:58:02.2862183Z 
+2026-12-21T18:58:02.2863842Z TASK [nfs : Criar variáveis] ***************************************************
+2026-12-21T18:58:02.2864700Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:02.2908973Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:02.2966461Z Monday 21 December 2026  15:58:02 -0300 (0:00:00.072)       0:00:01.772 ******* 
+2026-12-21T18:58:02.8760892Z 
+2026-12-21T18:58:02.8761873Z TASK [nfs : Coletar variáveis de ambiente] *************************************
+2026-12-21T18:58:02.8763865Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:03.1179608Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:03.1220407Z Monday 21 December 2026  15:58:03 -0300 (0:00:00.825)       0:00:02.597 ******* 
+2026-12-21T18:58:03.1715757Z Monday 21 December 2026  15:58:03 -0300 (0:00:00.049)       0:00:02.647 ******* 
+2026-12-21T18:58:03.2314428Z 
+2026-12-21T18:58:03.2315325Z TASK [nfs : Criar variáveis] ***************************************************
+2026-12-21T18:58:03.2315530Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:03.2375473Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:03.2432476Z Monday 21 December 2026  15:58:03 -0300 (0:00:00.071)       0:00:02.718 ******* 
+2026-12-21T18:58:04.2061385Z 
+2026-12-21T18:58:04.2062111Z TASK [nfs : execute montagem script] *******************************************
+2026-12-21T18:58:04.2072710Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.482730", "end": "2026-12-21 15:58:04.183265", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:03.700535", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
+2026-12-21T18:58:04.2085617Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.472485", "end": "2026-12-21 15:58:04.183791", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:03.711306", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
+2026-12-21T18:58:04.2093667Z 
+2026-12-21T18:58:04.2094217Z PLAY RECAP *********************************************************************
+2026-12-21T18:58:04.2094529Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-12-21T18:58:04.2094779Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-12-21T18:58:04.2094882Z 
+2026-12-21T18:58:04.2095772Z Monday 21 December 2026  15:58:04 -0300 (0:00:00.966)       0:00:03.685 ******* 
+2026-12-21T18:58:04.2096226Z =============================================================================== 
+2026-12-21T18:58:04.2096634Z nfs : execute montagem script ------------------------------------------- 0.97s
+2026-12-21T18:58:04.2096944Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.83s
+2026-12-21T18:58:04.2097209Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.62s
+2026-12-21T18:58:04.2097470Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.62s
+2026-12-21T18:58:04.2097713Z nfs : Criar variáveis --------------------------------------------------- 0.07s
+2026-12-21T18:58:04.2098301Z nfs : Criar variáveis --------------------------------------------------- 0.07s
+2026-12-21T18:58:04.2098562Z nfs : include_tasks ----------------------------------------------------- 0.07s
+2026-12-21T18:58:04.2098808Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
+2026-12-21T18:58:04.2098990Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
+2026-12-21T18:58:04.3001412Z ##[error]Bash exited with code '2'.
+2026-12-21T18:58:04.3050036Z ##[warning]RetryHelper encountered task failure, will retry (attempt #: 1 out of 2) after 1000 ms
+2026-12-21T18:58:05.4040127Z Generating script.
+2026-12-21T18:58:05.4055768Z ========================== Starting Command Output ===========================
+2026-12-21T18:58:05.4061732Z [command]/bin/bash /opt/ads-agent/_work/_temp/8cd3b49c-ef9e-4708-9d8e-85c6c07e8622.sh
+2026-12-21T18:58:07.9406441Z 
+2026-12-21T18:58:07.9407285Z PLAY [local] *******************************************************************
+2026-12-21T18:58:08.0036599Z 
+2026-12-21T18:58:08.0037370Z PLAY [Configurando o DNS] ******************************************************
+2026-12-21T18:58:08.2187270Z 
+2026-12-21T18:58:08.2188428Z PLAY [local] *******************************************************************
+2026-12-21T18:58:08.2226940Z 
+2026-12-21T18:58:08.2227618Z PLAY [Verificando serviços] ****************************************************
+2026-12-21T18:58:08.2330261Z 
+2026-12-21T18:58:08.2330648Z PLAY [Configuração LDAP] *******************************************************
+2026-12-21T18:58:08.2365528Z [WARNING]: Found variable using reserved name: when
+2026-12-21T18:58:08.2384261Z 
+2026-12-21T18:58:08.2384457Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:08.2469656Z 
+2026-12-21T18:58:08.2469948Z PLAY [Stack Jboss] *************************************************************
+2026-12-21T18:58:08.2498792Z 
+2026-12-21T18:58:08.2499326Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:08.2556684Z 
+2026-12-21T18:58:08.2557221Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:08.2865420Z Monday 21 December 2026  15:58:08 -0300 (0:00:00.407)       0:00:00.407 ******* 
+2026-12-21T18:58:08.8777275Z 
+2026-12-21T18:58:08.8777983Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
+2026-12-21T18:58:08.8778185Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:08.8785651Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:08.8847638Z Monday 21 December 2026  15:58:08 -0300 (0:00:00.598)       0:00:01.005 ******* 
+2026-12-21T18:58:09.4944833Z 
+2026-12-21T18:58:09.4945543Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
+2026-12-21T18:58:09.4945924Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:09.4973679Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:09.5012707Z Monday 21 December 2026  15:58:09 -0300 (0:00:00.616)       0:00:01.621 ******* 
+2026-12-21T18:58:09.5592876Z included: /opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
+2026-12-21T18:58:09.5663711Z Monday 21 December 2026  15:58:09 -0300 (0:00:00.065)       0:00:01.687 ******* 
+2026-12-21T18:58:09.6268477Z 
+2026-12-21T18:58:09.6269447Z TASK [nfs : Criar variáveis] ***************************************************
+2026-12-21T18:58:09.6269659Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:09.6328006Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:09.6390165Z Monday 21 December 2026  15:58:09 -0300 (0:00:00.072)       0:00:01.759 ******* 
+2026-12-21T18:58:10.2271866Z 
+2026-12-21T18:58:10.2272859Z TASK [nfs : Coletar variáveis de ambiente] *************************************
+2026-12-21T18:58:10.2273073Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:10.2277436Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:10.2319954Z Monday 21 December 2026  15:58:10 -0300 (0:00:00.593)       0:00:02.352 ******* 
+2026-12-21T18:58:10.2821811Z Monday 21 December 2026  15:58:10 -0300 (0:00:00.049)       0:00:02.402 ******* 
+2026-12-21T18:58:10.3435992Z 
+2026-12-21T18:58:10.3436955Z TASK [nfs : Criar variáveis] ***************************************************
+2026-12-21T18:58:10.3437162Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:10.3494224Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:10.3551453Z Monday 21 December 2026  15:58:10 -0300 (0:00:00.073)       0:00:02.475 ******* 
+2026-12-21T18:58:11.2701553Z 
+2026-12-21T18:58:11.2702254Z TASK [nfs : execute montagem script] *******************************************
+2026-12-21T18:58:11.2711104Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.432012", "end": "2026-12-21 15:58:11.248470", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:10.816458", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
+2026-12-21T18:58:11.2747109Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.436588", "end": "2026-12-21 15:58:11.253031", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:10.816443", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
+2026-12-21T18:58:11.2754236Z 
+2026-12-21T18:58:11.2754463Z PLAY RECAP *********************************************************************
+2026-12-21T18:58:11.2754815Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-12-21T18:58:11.2755120Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-12-21T18:58:11.2755235Z 
+2026-12-21T18:58:11.2756515Z Monday 21 December 2026  15:58:11 -0300 (0:00:00.920)       0:00:03.396 ******* 
+2026-12-21T18:58:11.2756736Z =============================================================================== 
+2026-12-21T18:58:11.2757343Z nfs : execute montagem script ------------------------------------------- 0.92s
+2026-12-21T18:58:11.2758018Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.62s
+2026-12-21T18:58:11.2758337Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.60s
+2026-12-21T18:58:11.2758731Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.59s
+2026-12-21T18:58:11.2759007Z nfs : Criar variáveis --------------------------------------------------- 0.07s
+2026-12-21T18:58:11.2759602Z nfs : Criar variáveis --------------------------------------------------- 0.07s
+2026-12-21T18:58:11.2759860Z nfs : include_tasks ----------------------------------------------------- 0.07s
+2026-12-21T18:58:11.2760104Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
+2026-12-21T18:58:11.2760290Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
+2026-12-21T18:58:11.3731225Z ##[error]Bash exited with code '2'.
+2026-12-21T18:58:11.3777767Z ##[warning]RetryHelper encountered task failure, will retry (attempt #: 2 out of 2) after 4000 ms
+2026-12-21T18:58:15.4805644Z Generating script.
+2026-12-21T18:58:15.4819659Z ========================== Starting Command Output ===========================
+2026-12-21T18:58:15.4828402Z [command]/bin/bash /opt/ads-agent/_work/_temp/1a688d06-bb13-481b-b420-2d72513a62b4.sh
+2026-12-21T18:58:18.0139967Z 
+2026-12-21T18:58:18.0141007Z PLAY [local] *******************************************************************
+2026-12-21T18:58:18.0769361Z 
+2026-12-21T18:58:18.0770019Z PLAY [Configurando o DNS] ******************************************************
+2026-12-21T18:58:18.2832347Z 
+2026-12-21T18:58:18.2833069Z PLAY [local] *******************************************************************
+2026-12-21T18:58:18.2872400Z 
+2026-12-21T18:58:18.2872989Z PLAY [Verificando serviços] ****************************************************
+2026-12-21T18:58:18.2973306Z 
+2026-12-21T18:58:18.2973825Z PLAY [Configuração LDAP] *******************************************************
+2026-12-21T18:58:18.3007379Z [WARNING]: Found variable using reserved name: when
+2026-12-21T18:58:18.3025311Z 
+2026-12-21T18:58:18.3025685Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:18.3111158Z 
+2026-12-21T18:58:18.3111726Z PLAY [Stack Jboss] *************************************************************
+2026-12-21T18:58:18.3139000Z 
+2026-12-21T18:58:18.3139184Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:18.3196852Z 
+2026-12-21T18:58:18.3197158Z PLAY [jboss] *******************************************************************
+2026-12-21T18:58:18.3499832Z Monday 21 December 2026  15:58:18 -0300 (0:00:00.397)       0:00:00.397 ******* 
+2026-12-21T18:58:18.9466005Z 
+2026-12-21T18:58:18.9466718Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
+2026-12-21T18:58:18.9466927Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:18.9487002Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:18.9547569Z Monday 21 December 2026  15:58:18 -0300 (0:00:00.604)       0:00:01.001 ******* 
+2026-12-21T18:58:19.5376457Z 
+2026-12-21T18:58:19.5377185Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
+2026-12-21T18:58:19.5377381Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:19.5381435Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:19.5419119Z Monday 21 December 2026  15:58:19 -0300 (0:00:00.587)       0:00:01.589 ******* 
+2026-12-21T18:58:19.5995689Z included: /opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
+2026-12-21T18:58:19.6064769Z Monday 21 December 2026  15:58:19 -0300 (0:00:00.064)       0:00:01.653 ******* 
+2026-12-21T18:58:19.6660822Z 
+2026-12-21T18:58:19.6661695Z TASK [nfs : Criar variáveis] ***************************************************
+2026-12-21T18:58:19.6661961Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:19.6725149Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:19.6778474Z Monday 21 December 2026  15:58:19 -0300 (0:00:00.071)       0:00:01.725 ******* 
+2026-12-21T18:58:20.2576566Z 
+2026-12-21T18:58:20.2577504Z TASK [nfs : Coletar variáveis de ambiente] *************************************
+2026-12-21T18:58:20.2577724Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:20.2592332Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:20.2634102Z Monday 21 December 2026  15:58:20 -0300 (0:00:00.585)       0:00:02.310 ******* 
+2026-12-21T18:58:20.3148910Z Monday 21 December 2026  15:58:20 -0300 (0:00:00.051)       0:00:02.361 ******* 
+2026-12-21T18:58:20.3754047Z 
+2026-12-21T18:58:20.3754922Z TASK [nfs : Criar variáveis] ***************************************************
+2026-12-21T18:58:20.3755131Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:20.3812474Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
+2026-12-21T18:58:20.3868407Z Monday 21 December 2026  15:58:20 -0300 (0:00:00.072)       0:00:02.434 ******* 
+2026-12-21T18:58:21.2989624Z 
+2026-12-21T18:58:21.2990263Z TASK [nfs : execute montagem script] *******************************************
+2026-12-21T18:58:21.3000289Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.442844", "end": "2026-12-21 15:58:21.276579", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:20.833735", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
+2026-12-21T18:58:21.3014945Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.444464", "end": "2026-12-21 15:58:21.277938", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:20.833474", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
+2026-12-21T18:58:21.3023084Z 
+2026-12-21T18:58:21.3023715Z PLAY RECAP *********************************************************************
+2026-12-21T18:58:21.3023986Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-12-21T18:58:21.3024229Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-12-21T18:58:21.3024346Z 
+2026-12-21T18:58:21.3025416Z Monday 21 December 2026  15:58:21 -0300 (0:00:00.915)       0:00:03.349 ******* 
+2026-12-21T18:58:21.3025633Z =============================================================================== 
+2026-12-21T18:58:21.3026394Z nfs : execute montagem script ------------------------------------------- 0.92s
+2026-12-21T18:58:21.3026655Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.60s
+2026-12-21T18:58:21.3027000Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.59s
+2026-12-21T18:58:21.3027295Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.59s
+2026-12-21T18:58:21.3027558Z nfs : Criar variáveis --------------------------------------------------- 0.07s
+2026-12-21T18:58:21.3027812Z nfs : Criar variáveis --------------------------------------------------- 0.07s
+2026-12-21T18:58:21.3028148Z nfs : include_tasks ----------------------------------------------------- 0.06s
+2026-12-21T18:58:21.3028390Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
+2026-12-21T18:58:21.3028569Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
+2026-12-21T18:58:21.3965966Z ##[error]Bash exited with code '2'.
+2026-12-21T18:58:21.4013322Z ##[section]Finishing: Configura Control-M
