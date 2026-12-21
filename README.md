@@ -1,354 +1,5337 @@
-<img width="1835" height="909" alt="image" src="https://github.com/user-attachments/assets/f543399e-3282-48b9-b4f3-8a0c04524627" />
+{
+  "source": "userInterface",
+  "revision": 100,
+  "description": null,
+  "createdBy": {
+    "displayName": "Valdete Hebia Franca",
+    "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+    "_links": {
+      "avatar": {
+        "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      }
+    },
+    "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+    "uniqueName": "CORPCAIXA\\p550570",
+    "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+    "inactive": true,
+    "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+  },
+  "createdOn": "2024-07-04T13:50:16.847Z",
+  "modifiedBy": {
+    "displayName": "s736639",
+    "url": "https://devops.caixa/projetos/_apis/Identities/a995fe5f-4e9b-4c88-bdc7-b5a360055174",
+    "_links": {
+      "avatar": {
+        "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xMzIwOTgx"
+      }
+    },
+    "id": "a995fe5f-4e9b-4c88-bdc7-b5a360055174",
+    "uniqueName": "CORPCAIXA\\s736639",
+    "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xMzIwOTgx",
+    "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xMzIwOTgx"
+  },
+  "modifiedOn": "2026-12-18T15:20:54.03Z",
+  "isDeleted": false,
+  "variables": {
+    "AGCMNDATA": {
+      "value": "18008"
+    },
+    "ATCMNDATA": {
+      "value": "18007"
+    },
+    "CGC_UNIDADE_DES": {
+      "value": "7390"
+    },
+    "CGC_UNIDADE_OPS": {
+      "value": "7261"
+    },
+    "http_context_additional": {
+      "value": ""
+    },
+    "http_context_default": {
+      "value": "/siifx-batch"
+    },
+    "http_sso": {
+      "value": "no"
+    },
+    "HTTPS_PROXY": {
+      "value": "http://proxynuvem.caixa:80"
+    },
+    "PASSWORD_TRUSTSTORE": {
+      "value": "changeit"
+    },
+    "produto_nome_vm": {
+      "value": "Jboss EAP"
+    },
+    "produto_versao_vm": {
+      "value": "7.1"
+    },
+    "sistema_nome": {
+      "value": "siifx-batch-vm"
+    },
+    "tf_var_template_name": {
+      "value": "controlm9p-openjdk17-rhel93-v006_CLONE"
+    },
+    "vm_destroy_before_create": {
+      "value": "",
+      "allowOverride": true
+    }
+  },
+  "variableGroups": [
+    28,
+    54,
+    55,
+    262,
+    2717,
+    2916,
+    366
+  ],
+  "environments": [
+    {
+      "id": 17363,
+      "name": "EC DES",
+      "rank": 1,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "des"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        },
+        "tf_var_farm": {
+          "value": "1"
+        },
+        "tf_var_quant": {
+          "value": "1"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        1009
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57570
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57579
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57580
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "6f78f1ae-aa21-46be-9023-4a1e6c930fa9",
+              "version": "1.*",
+              "name": "Recupera Donwload Secure File Default NPRD ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {}
+            },
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "ReleaseStarted",
+          "conditionType": "event",
+          "value": ""
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 574056,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/574056",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.String",
+          "$value": "False"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17363"
+    },
+    {
+      "id": 17364,
+      "name": "EC TQS",
+      "rank": 2,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "tqs"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        1232
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57571
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57578
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57581
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "6f78f1ae-aa21-46be-9023-4a1e6c930fa9",
+              "version": "1.*",
+              "name": "Recupera Donwload Secure File Default NPRD ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {}
+            },
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC DES",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 574056,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/574056",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.String",
+          "$value": "False"
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17364"
+    },
+    {
+      "id": 17365,
+      "name": "EC HMP",
+      "rank": 5,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "sistema_ambiente": {
+          "value": "hmp"
+        }
+      },
+      "variableGroups": [
+        2648,
+        12,
+        2015
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57572
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57577
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57582
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC TQS",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 568123,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/568123",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.String",
+          "$value": "False"
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17365"
+    },
+    {
+      "id": 17367,
+      "name": "EC PRD DTC",
+      "rank": 6,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "sistema_ambiente": {
+          "value": "prd"
+        },
+        "site": {
+          "value": "dtc_pcn"
+        },
+        "tf_var_template_name": {
+          "value": "controlm9p-openjdk17-rhel93-v006"
+        }
+      },
+      "variableGroups": [
+        2904
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57574
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57575
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": false,
+            "isNotificationOn": false,
+            "approver": {
+              "displayName": "[Caixa]\\SaoPaulo-Aprovador",
+              "url": "https://devops.caixa/projetos/_apis/Identities/6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "_links": {
+                "avatar": {
+                  "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+                }
+              },
+              "id": "6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "uniqueName": "vstfs:///Classification/TeamProject/98fe0311-ffd2-418a-9d0d-507043380abd\\SaoPaulo-Aprovador",
+              "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1",
+              "isContainer": true,
+              "descriptor": "vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+            },
+            "id": 61761
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": true,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "1baa23cc-13c9-4bde-902f-95f156cc2e4a",
+              "version": "5.*",
+              "name": "Configura_JBOSS_INSTALA_MONITORACAO",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "http_sso": "$(http_sso)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "UNIDADE": "$(UNIDADE)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC HMP",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 493205,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/493205",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.String",
+          "$value": "False"
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17367"
+    },
+    {
+      "id": 18663,
+      "name": "EC PRD CTC",
+      "rank": 7,
+      "owner": {
+        "displayName": "[Caixa]\\.Implantacao",
+        "url": "https://devops.caixa/projetos/_apis/Identities/0833baa7-083a-4ef2-bb96-82b51c3febe0",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0yMjQ3NjI4MzEyLTI2ODcwOTE4OS0yODQyMDA1NTg3LTQ0NTE5NzM0Ng"
+          }
+        },
+        "id": "0833baa7-083a-4ef2-bb96-82b51c3febe0",
+        "uniqueName": "vstfs:///Classification/TeamProject/98fe0311-ffd2-418a-9d0d-507043380abd\\.Implantacao",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0yMjQ3NjI4MzEyLTI2ODcwOTE4OS0yODQyMDA1NTg3LTQ0NTE5NzM0Ng",
+        "isContainer": true,
+        "descriptor": "vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0yMjQ3NjI4MzEyLTI2ODcwOTE4OS0yODQyMDA1NTg3LTQ0NTE5NzM0Ng"
+      },
+      "variables": {
+        "AGCMNDATA": {
+          "value": "8008"
+        },
+        "ATCMNDATA": {
+          "value": "8007"
+        },
+        "CTMPERMHOSTS": {
+          "value": "dt7261lx444"
+        },
+        "CTMSHOST": {
+          "value": "dt7261lx444"
+        },
+        "sistema_ambiente": {
+          "value": "prd"
+        },
+        "site": {
+          "value": "ctc_npcn"
+        },
+        "tf_var_template_name": {
+          "value": "controlm9p-openjdk17-rhel93-v006"
+        }
+      },
+      "variableGroups": [
+        13,
+        2013,
+        2722
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": false,
+            "isNotificationOn": false,
+            "approver": {
+              "displayName": "[Caixa]\\SaoPaulo-Aprovador",
+              "url": "https://devops.caixa/projetos/_apis/Identities/6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "_links": {
+                "avatar": {
+                  "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+                }
+              },
+              "id": "6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "uniqueName": "vstfs:///Classification/TeamProject/98fe0311-ffd2-418a-9d0d-507043380abd\\SaoPaulo-Aprovador",
+              "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1",
+              "isContainer": true,
+              "descriptor": "vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+            },
+            "id": 62287
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": true,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 62288
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 62289
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "2a6ca863-f2ce-4f4d-8bcb-15e64608ec4b",
+              "version": "1.*",
+              "name": "Download secure file",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": false,
+              "continueOnError": false,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "task",
+              "overrideInputs": {},
+              "condition": "succeeded()",
+              "inputs": {
+                "secureFile": "181c2002-42b1-4fed-9e74-be4fab8ff9de",
+                "retryCount": "8",
+                "socketTimeout": ""
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 570052,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/570052",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.String",
+          "$value": "False"
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/18663"
+    },
+    {
+      "id": 24694,
+      "name": "EC TGE",
+      "rank": 3,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "des"
+        },
+        "sistema_nome": {
+          "value": "siifx-batch-vm-tge"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        3372
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 84323
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 84324
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 84325
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "2a6ca863-f2ce-4f4d-8bcb-15e64608ec4b",
+              "version": "1.*",
+              "name": "Download secure file",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": false,
+              "continueOnError": false,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "task",
+              "overrideInputs": {},
+              "condition": "succeeded()",
+              "inputs": {
+                "secureFile": "ea550d4d-d78e-4d3a-8013-6c8fe7e6f383",
+                "retryCount": "8",
+                "socketTimeout": ""
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC DES",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 466197,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/466197",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.String",
+          "$value": "False"
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/24694"
+    },
+    {
+      "id": 29478,
+      "name": "EC TGS",
+      "rank": 4,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "des"
+        },
+        "sistema_nome": {
+          "value": "siifx-batch-vm-tgs"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        17774
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 101577
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 101578
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 101579
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "6f78f1ae-aa21-46be-9023-4a1e6c930fa9",
+              "version": "1.*",
+              "name": "Recupera Donwload Secure File Default NPRD ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {}
+            },
+            {
+              "environment": {},
+              "taskId": "2a6ca863-f2ce-4f4d-8bcb-15e64608ec4b",
+              "version": "1.*",
+              "name": "Download secure file",
+              "refName": "",
+              "enabled": false,
+              "alwaysRun": false,
+              "continueOnError": false,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "task",
+              "overrideInputs": {},
+              "condition": "succeeded()",
+              "inputs": {
+                "secureFile": "ea550d4d-d78e-4d3a-8013-6c8fe7e6f383",
+                "retryCount": "8",
+                "socketTimeout": ""
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC DES",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 571726,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/571726",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.String",
+          "$value": "False"
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/29478"
+    }
+  ],
+  "artifacts": [
+    {
+      "sourceId": "98fe0311-ffd2-418a-9d0d-507043380abd:758",
+      "type": "Build",
+      "alias": "_SIIFX-batch",
+      "definitionReference": {
+        "artifactSourceDefinitionUrl": {
+          "id": "https://devops.caixa/_permalink/_build/index?collectionId=7b4c9d5c-b041-4798-8dcb-fb11786a173b&projectId=98fe0311-ffd2-418a-9d0d-507043380abd&definitionId=758",
+          "name": ""
+        },
+        "defaultVersionBranch": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionTags": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestType",
+          "name": "Latest"
+        },
+        "definition": {
+          "id": "758",
+          "name": "SIIFX-batch"
+        },
+        "definitions": {
+          "id": "",
+          "name": ""
+        },
+        "IsMultiDefinitionType": {
+          "id": "False",
+          "name": "False"
+        },
+        "project": {
+          "id": "98fe0311-ffd2-418a-9d0d-507043380abd",
+          "name": "Caixa"
+        },
+        "repository": {
+          "id": "",
+          "name": ""
+        }
+      },
+      "isPrimary": true,
+      "isRetained": false
+    },
+    {
+      "sourceId": "98fe0311-ffd2-418a-9d0d-507043380abd:0d0dd78a-57f0-4c6e-886e-df4c7999a448",
+      "type": "Git",
+      "alias": "_SIIFX-batch-config",
+      "definitionReference": {
+        "branches": {
+          "id": "master",
+          "name": "master"
+        },
+        "checkoutNestedSubmodules": {
+          "id": "True",
+          "name": "Any nested submodules within"
+        },
+        "checkoutSubmodules": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestFromBranchType",
+          "name": "Latest from the default branch"
+        },
+        "definition": {
+          "id": "0d0dd78a-57f0-4c6e-886e-df4c7999a448",
+          "name": "SIIFX-batch-config"
+        },
+        "fetchDepth": {
+          "id": "",
+          "name": ""
+        },
+        "gitLfsSupport": {
+          "id": "",
+          "name": ""
+        },
+        "project": {
+          "id": "98fe0311-ffd2-418a-9d0d-507043380abd",
+          "name": "Caixa"
+        }
+      },
+      "isRetained": false
+    },
+    {
+      "sourceId": "d90bc0d4-90c2-46f7-8c37-c656389278e8:a7cb53b6-b5a3-49bf-b1e5-1f68233e8704",
+      "type": "Git",
+      "alias": "esteira-jboss-vm-v2",
+      "definitionReference": {
+        "branches": {
+          "id": "master",
+          "name": "master"
+        },
+        "checkoutNestedSubmodules": {
+          "id": "True",
+          "name": "Any nested submodules within"
+        },
+        "checkoutSubmodules": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestFromBranchType",
+          "name": "Latest from the default branch"
+        },
+        "definition": {
+          "id": "a7cb53b6-b5a3-49bf-b1e5-1f68233e8704",
+          "name": "esteira-jboss-vm-v2"
+        },
+        "fetchDepth": {
+          "id": "",
+          "name": ""
+        },
+        "gitLfsSupport": {
+          "id": "",
+          "name": ""
+        },
+        "project": {
+          "id": "d90bc0d4-90c2-46f7-8c37-c656389278e8",
+          "name": "Infraestrutura"
+        }
+      },
+      "isRetained": false
+    },
+    {
+      "sourceId": "d90bc0d4-90c2-46f7-8c37-c656389278e8:480084d9-f83f-41ea-a204-898969c490fd",
+      "type": "Git",
+      "alias": "esteira-vm-release-terraform",
+      "definitionReference": {
+        "branches": {
+          "id": "main",
+          "name": "main"
+        },
+        "checkoutNestedSubmodules": {
+          "id": "True",
+          "name": "Any nested submodules within"
+        },
+        "checkoutSubmodules": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestFromBranchType",
+          "name": "Latest from the default branch"
+        },
+        "definition": {
+          "id": "480084d9-f83f-41ea-a204-898969c490fd",
+          "name": "esteira-vm-release-terraform"
+        },
+        "fetchDepth": {
+          "id": "",
+          "name": ""
+        },
+        "gitLfsSupport": {
+          "id": "",
+          "name": ""
+        },
+        "project": {
+          "id": "d90bc0d4-90c2-46f7-8c37-c656389278e8",
+          "name": "Infraestrutura"
+        }
+      },
+      "isRetained": false
+    }
+  ],
+  "triggers": [],
+  "releaseNameFormat": "$(Build.DefinitionName)-$(rev:r)",
+  "comment": "Atualização automática das Task Groups para suas últimas versões disponíveis.",
+  "tags": [],
+  "properties": {
+    "DefinitionCreationSource": {
+      "$type": "System.String",
+      "$value": "ReleaseClone"
+    },
+    "System.EnvironmentRankLogicVersion": {
+      "$type": "System.String",
+      "$value": "2"
+    },
+    "IntegrateBoardsWorkItems": {
+      "$type": "System.String",
+      "$value": "False"
+    }
+  },
+  "id": 3724,
+  "name": "SIIFX-batch",
+  "path": "\\SIIFX",
+  "projectReference": null,
+  "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/definitions/3724",
+  "_links": {
+    "self": {
+      "href": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/definitions/3724"
+    },
+    "web": {
+      "href": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_release?definitionId=3724"
+    }
+  }
+}
 
 
-essa deu problema no terraform apply
 
-porem agora tem alguem rodando outre a epssou desse step
+{
+  "source": "userInterface",
+  "revision": 101,
+  "description": null,
+  "createdBy": {
+    "displayName": "Valdete Hebia Franca",
+    "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+    "_links": {
+      "avatar": {
+        "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      }
+    },
+    "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+    "uniqueName": "CORPCAIXA\\p550570",
+    "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+    "inactive": true,
+    "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+  },
+  "createdOn": "2024-07-04T13:50:16.847Z",
+  "modifiedBy": {
+    "displayName": "Jorge Milis de Almeida Junior",
+    "url": "https://devops.caixa/projetos/_apis/Identities/e3d4c00b-7ef9-496b-a8e1-ce15d336fa62",
+    "_links": {
+      "avatar": {
+        "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNzg4MjYz"
+      }
+    },
+    "id": "e3d4c00b-7ef9-496b-a8e1-ce15d336fa62",
+    "uniqueName": "CORPCAIXA\\p635388",
+    "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNzg4MjYz",
+    "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNzg4MjYz"
+  },
+  "modifiedOn": "2026-12-18T19:55:01.337Z",
+  "isDeleted": false,
+  "variables": {
+    "AGCMNDATA": {
+      "value": "18008"
+    },
+    "ATCMNDATA": {
+      "value": "18007"
+    },
+    "CGC_UNIDADE_DES": {
+      "value": "7390"
+    },
+    "CGC_UNIDADE_OPS": {
+      "value": "7261"
+    },
+    "http_context_additional": {
+      "value": ""
+    },
+    "http_context_default": {
+      "value": "/siifx-batch"
+    },
+    "http_sso": {
+      "value": "no"
+    },
+    "HTTPS_PROXY": {
+      "value": "http://proxynuvem.caixa:80"
+    },
+    "PASSWORD_TRUSTSTORE": {
+      "value": "changeit"
+    },
+    "produto_nome_vm": {
+      "value": "Jboss EAP"
+    },
+    "produto_versao_vm": {
+      "value": "7.1"
+    },
+    "sistema_nome": {
+      "value": "siifx-batch-vm"
+    },
+    "tf_var_template_name": {
+      "value": "controlm9p-openjdk17-rhel93-v040"
+    },
+    "vm_destroy_before_create": {
+      "value": "",
+      "allowOverride": true
+    }
+  },
+  "variableGroups": [
+    28,
+    54,
+    55,
+    262,
+    2717,
+    2916,
+    366
+  ],
+  "environments": [
+    {
+      "id": 17363,
+      "name": "EC DES",
+      "rank": 1,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "des"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        },
+        "tf_var_farm": {
+          "value": "1"
+        },
+        "tf_var_quant": {
+          "value": "1"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        1009
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57570
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57579
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57580
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "6f78f1ae-aa21-46be-9023-4a1e6c930fa9",
+              "version": "1.*",
+              "name": "Recupera Donwload Secure File Default NPRD ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {}
+            },
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "echo \"$ip\" | xargs": "",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "ReleaseStarted",
+          "conditionType": "event",
+          "value": ""
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 574640,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/574640",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.Boolean",
+          "$value": false
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17363"
+    },
+    {
+      "id": 17364,
+      "name": "EC TQS",
+      "rank": 2,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "tqs"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        1232
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57571
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57578
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57581
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "6f78f1ae-aa21-46be-9023-4a1e6c930fa9",
+              "version": "1.*",
+              "name": "Recupera Donwload Secure File Default NPRD ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {}
+            },
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "echo \"$ip\" | xargs": "",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC DES",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 574640,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/574640",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.Boolean",
+          "$value": false
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17364"
+    },
+    {
+      "id": 17365,
+      "name": "EC HMP",
+      "rank": 5,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "sistema_ambiente": {
+          "value": "hmp"
+        }
+      },
+      "variableGroups": [
+        2648,
+        12,
+        2015
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57572
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57577
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57582
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "echo \"$ip\" | xargs": "",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC TQS",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 568123,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/568123",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.Boolean",
+          "$value": false
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17365"
+    },
+    {
+      "id": 17367,
+      "name": "EC PRD DTC",
+      "rank": 6,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "sistema_ambiente": {
+          "value": "prd"
+        },
+        "site": {
+          "value": "dtc_pcn"
+        },
+        "tf_var_template_name": {
+          "value": "controlm9p-openjdk17-rhel93-v006"
+        }
+      },
+      "variableGroups": [
+        2904
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 57574
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 57575
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": false,
+            "isNotificationOn": false,
+            "approver": {
+              "displayName": "[Caixa]\\SaoPaulo-Aprovador",
+              "url": "https://devops.caixa/projetos/_apis/Identities/6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "_links": {
+                "avatar": {
+                  "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+                }
+              },
+              "id": "6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "uniqueName": "vstfs:///Classification/TeamProject/98fe0311-ffd2-418a-9d0d-507043380abd\\SaoPaulo-Aprovador",
+              "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1",
+              "isContainer": true,
+              "descriptor": "vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+            },
+            "id": 61761
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": true,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "echo \"$ip\" | xargs": "",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "1baa23cc-13c9-4bde-902f-95f156cc2e4a",
+              "version": "5.*",
+              "name": "Configura_JBOSS_INSTALA_MONITORACAO",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "http_sso": "$(http_sso)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "UNIDADE": "$(UNIDADE)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC HMP",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 493205,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/493205",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.Boolean",
+          "$value": false
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/17367"
+    },
+    {
+      "id": 18663,
+      "name": "EC PRD CTC",
+      "rank": 7,
+      "owner": {
+        "displayName": "[Caixa]\\.Implantacao",
+        "url": "https://devops.caixa/projetos/_apis/Identities/0833baa7-083a-4ef2-bb96-82b51c3febe0",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0yMjQ3NjI4MzEyLTI2ODcwOTE4OS0yODQyMDA1NTg3LTQ0NTE5NzM0Ng"
+          }
+        },
+        "id": "0833baa7-083a-4ef2-bb96-82b51c3febe0",
+        "uniqueName": "vstfs:///Classification/TeamProject/98fe0311-ffd2-418a-9d0d-507043380abd\\.Implantacao",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0yMjQ3NjI4MzEyLTI2ODcwOTE4OS0yODQyMDA1NTg3LTQ0NTE5NzM0Ng",
+        "isContainer": true,
+        "descriptor": "vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0yMjQ3NjI4MzEyLTI2ODcwOTE4OS0yODQyMDA1NTg3LTQ0NTE5NzM0Ng"
+      },
+      "variables": {
+        "AGCMNDATA": {
+          "value": "8008"
+        },
+        "ATCMNDATA": {
+          "value": "8007"
+        },
+        "CTMPERMHOSTS": {
+          "value": "dt7261lx444"
+        },
+        "CTMSHOST": {
+          "value": "dt7261lx444"
+        },
+        "sistema_ambiente": {
+          "value": "prd"
+        },
+        "site": {
+          "value": "ctc_npcn"
+        },
+        "tf_var_template_name": {
+          "value": "controlm9p-openjdk17-rhel93-v006"
+        }
+      },
+      "variableGroups": [
+        13,
+        2013,
+        2722
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": false,
+            "isNotificationOn": false,
+            "approver": {
+              "displayName": "[Caixa]\\SaoPaulo-Aprovador",
+              "url": "https://devops.caixa/projetos/_apis/Identities/6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "_links": {
+                "avatar": {
+                  "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+                }
+              },
+              "id": "6fd41a22-03a1-49da-976b-bbcfa597c6aa",
+              "uniqueName": "vstfs:///Classification/TeamProject/98fe0311-ffd2-418a-9d0d-507043380abd\\SaoPaulo-Aprovador",
+              "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1",
+              "isContainer": true,
+              "descriptor": "vssgp.Uy0xLTktMTU1MTM3NDI0NS0xMDQ1OTc0MTgyLTQwMjExMDI0MTMtMjM2MjU0NzEzMy01NDU5MTE3NzktMS0xMDQ0Mzk1NDc5LTQxNTg2ODYwMjktMjYyODQwMzgyNC0zMzc1MDAwNzk1"
+            },
+            "id": 62287
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": true,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 62288
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 62289
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "echo \"$ip\" | xargs": "",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "2a6ca863-f2ce-4f4d-8bcb-15e64608ec4b",
+              "version": "1.*",
+              "name": "Download secure file",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": false,
+              "continueOnError": false,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "task",
+              "overrideInputs": {},
+              "condition": "succeeded()",
+              "inputs": {
+                "secureFile": "181c2002-42b1-4fed-9e74-be4fab8ff9de",
+                "retryCount": "8",
+                "socketTimeout": ""
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 570052,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/570052",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.Boolean",
+          "$value": false
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/18663"
+    },
+    {
+      "id": 24694,
+      "name": "EC TGE",
+      "rank": 3,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "des"
+        },
+        "sistema_nome": {
+          "value": "siifx-batch-vm-tge"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        3372
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 84323
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 84324
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 84325
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "echo \"$ip\" | xargs": "",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "2a6ca863-f2ce-4f4d-8bcb-15e64608ec4b",
+              "version": "1.*",
+              "name": "Download secure file",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": false,
+              "continueOnError": false,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "task",
+              "overrideInputs": {},
+              "condition": "succeeded()",
+              "inputs": {
+                "secureFile": "ea550d4d-d78e-4d3a-8013-6c8fe7e6f383",
+                "retryCount": "8",
+                "socketTimeout": ""
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC DES",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 466197,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/466197",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.Boolean",
+          "$value": false
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/24694"
+    },
+    {
+      "id": 29478,
+      "name": "EC TGS",
+      "rank": 4,
+      "owner": {
+        "displayName": "Valdete Hebia Franca",
+        "url": "https://devops.caixa/projetos/_apis/Identities/f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "_links": {
+          "avatar": {
+            "href": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+          }
+        },
+        "id": "f628bf72-f42c-42f4-b667-84ec249dc3a6",
+        "uniqueName": "CORPCAIXA\\p550570",
+        "imageUrl": "https://devops.caixa/projetos/_apis/GraphProfile/MemberAvatars/win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2",
+        "inactive": true,
+        "descriptor": "win.Uy0xLTUtMjEtMjk5NDYzNzUxMS03OTAwMzE5NzgtMTc5Nzc0NDY2NS0xNDQ3ODQ2"
+      },
+      "variables": {
+        "CTMPERMHOSTS": {
+          "value": "sspdeaprlx0028"
+        },
+        "CTMSHOST": {
+          "value": "sspdeaprlx0028"
+        },
+        "sistema_ambiente": {
+          "value": "des"
+        },
+        "sistema_nome": {
+          "value": "siifx-batch-vm-tgs"
+        },
+        "site": {
+          "value": "ctc_nprd"
+        }
+      },
+      "variableGroups": [
+        2648,
+        2687,
+        17774
+      ],
+      "preDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 101577
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "beforeGates"
+        }
+      },
+      "deployStep": {
+        "id": 101578
+      },
+      "postDeployApprovals": {
+        "approvals": [
+          {
+            "rank": 1,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "id": 101579
+          }
+        ],
+        "approvalOptions": {
+          "requiredApproverCount": null,
+          "releaseCreatorCanBeApprover": false,
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "timeoutInMinutes": 0,
+          "executionOrder": "afterSuccessfulGates"
+        }
+      },
+      "deployPhases": [
+        {
+          "deploymentInput": {
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "agentSpecification": null,
+            "skipArtifactsDownload": false,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "queueId": 10,
+            "demands": [],
+            "enableAccessToken": true,
+            "timeoutInMinutes": 0,
+            "jobCancelTimeoutInMinutes": 1,
+            "condition": "succeeded()",
+            "overrideInputs": {}
+          },
+          "rank": 1,
+          "phaseType": "agentBasedDeployment",
+          "name": "Agent job",
+          "refName": null,
+          "workflowTasks": [
+            {
+              "environment": {},
+              "taskId": "6f78f1ae-aa21-46be-9023-4a1e6c930fa9",
+              "version": "1.*",
+              "name": "Recupera Donwload Secure File Default NPRD ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {}
+            },
+            {
+              "environment": {},
+              "taskId": "2a6ca863-f2ce-4f4d-8bcb-15e64608ec4b",
+              "version": "1.*",
+              "name": "Download secure file",
+              "refName": "",
+              "enabled": false,
+              "alwaysRun": false,
+              "continueOnError": false,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "task",
+              "overrideInputs": {},
+              "condition": "succeeded()",
+              "inputs": {
+                "secureFile": "ea550d4d-d78e-4d3a-8013-6c8fe7e6f383",
+                "retryCount": "8",
+                "socketTimeout": ""
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "eb88aa5b-8d4c-465f-ad16-272e013498c3",
+              "version": "2.*",
+              "name": "Cria_VM_Terraform ",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "echo \"$ip\" | xargs": "",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "tf_var_quant": "$(tf_var_quant)",
+                "TOKEN_INFRAFACIL_MUDANCA": "$(TOKEN_INFRAFACIL_MUDANCA)",
+                "VALIDA_VEC": "$(VALIDA_VEC)",
+                "vm_destroy_before_create": "$(vm_destroy_before_create)",
+                "vm_servers_recreate": "$(vm_servers_recreate)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "7a79e771-fefb-48ad-94de-3041b4fe2b04",
+              "version": "15.*",
+              "name": "Recupera_Pacote_AlteraConfig",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AMBIENTE": "$(AMBIENTE)",
+                "AZPAT": "$(AZPAT)",
+                "AZUSER": "$(AZUSER)",
+                "HASH_BUILD": "$(HASH_BUILD)",
+                "HASH_RELEASE": "$(HASH_RELEASE)",
+                "REPO_FINAL_NAME": "$(REPO_FINAL_NAME)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "SITE": "$(SITE)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bc6607cf-6055-4e83-8593-81ffd8551080",
+              "version": "1.*",
+              "name": "CONTROL-M",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "AGCMNDATA": "$(AGCMNDATA)",
+                "ATCMNDATA": "$(ATCMNDATA)",
+                "CGC_UNIDADE_DES": "$(CGC_UNIDADE_DES)",
+                "CGC_UNIDADE_OPS": "$(CGC_UNIDADE_OPS)",
+                "CTMPERMHOSTS": "$(CTMPERMHOSTS)",
+                "CTMSHOST": "$(CTMSHOST)",
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)"
+              }
+            },
+            {
+              "environment": {},
+              "taskId": "bcea8d8d-783f-4b5d-a36b-3a115abbccb8",
+              "version": "1.*",
+              "name": "Deploy Batch",
+              "refName": "",
+              "enabled": true,
+              "alwaysRun": true,
+              "continueOnError": true,
+              "timeoutInMinutes": 0,
+              "retryCountOnTaskFailure": 0,
+              "definitionType": "metaTask",
+              "overrideInputs": {},
+              "condition": "succeededOrFailed()",
+              "inputs": {
+                "DIR_ANSIBLE": "$(DIR_ANSIBLE)",
+                "HOME_ADS_AGENT": "$(HOME_ADS_AGENT)",
+                "quantidade_vm": "$(quantidade_vm)",
+                "sistema_ambiente": "$(sistema_ambiente)",
+                "sistema_nome": "$(sistema_nome)",
+                "site": "$(site)",
+                "URL_DEPLOY": "$(URL_DEPLOY)"
+              }
+            }
+          ]
+        }
+      ],
+      "environmentOptions": {
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0,
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "badgeEnabled": false,
+        "autoLinkWorkItems": false,
+        "pullRequestDeploymentEnabled": false
+      },
+      "demands": [],
+      "conditions": [
+        {
+          "name": "EC DES",
+          "conditionType": "environmentState",
+          "value": "4"
+        }
+      ],
+      "executionPolicy": {
+        "concurrencyCount": 1,
+        "queueDepthCount": 0
+      },
+      "schedules": [],
+      "currentRelease": {
+        "id": 574640,
+        "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/releases/574640",
+        "_links": {}
+      },
+      "retentionPolicy": {
+        "daysToKeep": 30,
+        "releasesToKeep": 3,
+        "retainBuild": true
+      },
+      "processParameters": {},
+      "properties": {
+        "LinkBoardsWorkItems": {
+          "$type": "System.Boolean",
+          "$value": false
+        },
+        "BoardsEnvironmentType": {
+          "$type": "System.String",
+          "$value": "unmapped"
+        }
+      },
+      "preDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "postDeploymentGates": {
+        "id": 0,
+        "gatesOptions": null,
+        "gates": []
+      },
+      "environmentTriggers": [],
+      "badgeUrl": "https://devops.caixa/projetos/_apis/public/Release/badge/98fe0311-ffd2-418a-9d0d-507043380abd/3724/29478"
+    }
+  ],
+  "artifacts": [
+    {
+      "sourceId": "98fe0311-ffd2-418a-9d0d-507043380abd:758",
+      "type": "Build",
+      "alias": "_SIIFX-batch",
+      "definitionReference": {
+        "artifactSourceDefinitionUrl": {
+          "id": "https://devops.caixa/_permalink/_build/index?collectionId=7b4c9d5c-b041-4798-8dcb-fb11786a173b&projectId=98fe0311-ffd2-418a-9d0d-507043380abd&definitionId=758",
+          "name": ""
+        },
+        "defaultVersionBranch": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionTags": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestType",
+          "name": "Latest"
+        },
+        "definition": {
+          "id": "758",
+          "name": "SIIFX-batch"
+        },
+        "definitions": {
+          "id": "",
+          "name": ""
+        },
+        "IsMultiDefinitionType": {
+          "id": "False",
+          "name": "False"
+        },
+        "project": {
+          "id": "98fe0311-ffd2-418a-9d0d-507043380abd",
+          "name": "Caixa"
+        },
+        "repository": {
+          "id": "",
+          "name": ""
+        }
+      },
+      "isPrimary": true,
+      "isRetained": false
+    },
+    {
+      "sourceId": "98fe0311-ffd2-418a-9d0d-507043380abd:0d0dd78a-57f0-4c6e-886e-df4c7999a448",
+      "type": "Git",
+      "alias": "_SIIFX-batch-config",
+      "definitionReference": {
+        "branches": {
+          "id": "master",
+          "name": "master"
+        },
+        "checkoutNestedSubmodules": {
+          "id": "True",
+          "name": "Any nested submodules within"
+        },
+        "checkoutSubmodules": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestFromBranchType",
+          "name": "Latest from the default branch"
+        },
+        "definition": {
+          "id": "0d0dd78a-57f0-4c6e-886e-df4c7999a448",
+          "name": "SIIFX-batch-config"
+        },
+        "fetchDepth": {
+          "id": "",
+          "name": ""
+        },
+        "gitLfsSupport": {
+          "id": "",
+          "name": ""
+        },
+        "project": {
+          "id": "98fe0311-ffd2-418a-9d0d-507043380abd",
+          "name": "Caixa"
+        }
+      },
+      "isRetained": false
+    },
+    {
+      "sourceId": "d90bc0d4-90c2-46f7-8c37-c656389278e8:a7cb53b6-b5a3-49bf-b1e5-1f68233e8704",
+      "type": "Git",
+      "alias": "esteira-jboss-vm-v2",
+      "definitionReference": {
+        "branches": {
+          "id": "master",
+          "name": "master"
+        },
+        "checkoutNestedSubmodules": {
+          "id": "True",
+          "name": "Any nested submodules within"
+        },
+        "checkoutSubmodules": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestFromBranchType",
+          "name": "Latest from the default branch"
+        },
+        "definition": {
+          "id": "a7cb53b6-b5a3-49bf-b1e5-1f68233e8704",
+          "name": "esteira-jboss-vm-v2"
+        },
+        "fetchDepth": {
+          "id": "",
+          "name": ""
+        },
+        "gitLfsSupport": {
+          "id": "",
+          "name": ""
+        },
+        "project": {
+          "id": "d90bc0d4-90c2-46f7-8c37-c656389278e8",
+          "name": "Infraestrutura"
+        }
+      },
+      "isRetained": false
+    },
+    {
+      "sourceId": "d90bc0d4-90c2-46f7-8c37-c656389278e8:480084d9-f83f-41ea-a204-898969c490fd",
+      "type": "Git",
+      "alias": "esteira-vm-release-terraform",
+      "definitionReference": {
+        "branches": {
+          "id": "main",
+          "name": "main"
+        },
+        "checkoutNestedSubmodules": {
+          "id": "True",
+          "name": "Any nested submodules within"
+        },
+        "checkoutSubmodules": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionSpecific": {
+          "id": "",
+          "name": ""
+        },
+        "defaultVersionType": {
+          "id": "latestFromBranchType",
+          "name": "Latest from the default branch"
+        },
+        "definition": {
+          "id": "480084d9-f83f-41ea-a204-898969c490fd",
+          "name": "esteira-vm-release-terraform"
+        },
+        "fetchDepth": {
+          "id": "",
+          "name": ""
+        },
+        "gitLfsSupport": {
+          "id": "",
+          "name": ""
+        },
+        "project": {
+          "id": "d90bc0d4-90c2-46f7-8c37-c656389278e8",
+          "name": "Infraestrutura"
+        }
+      },
+      "isRetained": false
+    }
+  ],
+  "triggers": [],
+  "releaseNameFormat": "$(Build.DefinitionName)-$(rev:r)",
+  "comment": "WO0000082715768",
+  "tags": [],
+  "properties": {
+    "DefinitionCreationSource": {
+      "$type": "System.String",
+      "$value": "ReleaseClone"
+    },
+    "System.EnvironmentRankLogicVersion": {
+      "$type": "System.String",
+      "$value": "2"
+    },
+    "IntegrateBoardsWorkItems": {
+      "$type": "System.Boolean",
+      "$value": false
+    }
+  },
+  "id": 3724,
+  "name": "SIIFX-batch",
+  "path": "\\SIIFX",
+  "projectReference": null,
+  "url": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/definitions/3724",
+  "_links": {
+    "self": {
+      "href": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_apis/Release/definitions/3724"
+    },
+    "web": {
+      "href": "https://devops.caixa/projetos/98fe0311-ffd2-418a-9d0d-507043380abd/_release?definitionId=3724"
+    }
+  }
+}
 
-2026-12-21T18:56:48.4887100Z ##[section]Starting: Terraform apply
-2026-12-21T18:56:48.4891220Z ==============================================================================
-2026-12-21T18:56:48.4891323Z Task         : Bash
-2026-12-21T18:56:48.4891376Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-21T18:56:48.4891463Z Version      : 3.227.0
-2026-12-21T18:56:48.4891516Z Author       : Microsoft Corporation
-2026-12-21T18:56:48.4891587Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-21T18:56:48.4891677Z ==============================================================================
-2026-12-21T18:56:49.4508911Z Generating script.
-2026-12-21T18:56:49.4522714Z ========================== Starting Command Output ===========================
-2026-12-21T18:56:49.4584373Z [command]/bin/bash /opt/ads-agent/_work/_temp/ddad557d-2dd3-4745-8fb5-1d04499f092e.sh
-2026-12-21T18:56:51.8913609Z data.vsphere_datacenter.dc: Reading...
-2026-12-21T18:56:51.8913954Z data.vsphere_folder.folder: Reading...
-2026-12-21T18:56:51.8914210Z data.vsphere_tag_category.addr: Reading...
-2026-12-21T18:56:51.8960160Z data.vsphere_folder.folder: Read complete after 0s [id=group-v22]
-2026-12-21T18:56:52.3256142Z data.vsphere_tag_category.addr: Read complete after 0s [id=urn:vmomi:InventoryServiceCategory:40fbf91f-3227-40d6-9785-a481d122536e:GLOBAL]
-2026-12-21T18:56:52.3271874Z data.external.consulta_tag: Reading...
-2026-12-21T18:56:52.3417906Z data.vsphere_datacenter.dc: Read complete after 0s [id=datacenter-21]
-2026-12-21T18:56:52.5755445Z data.vsphere_virtual_machine.template: Reading...
-2026-12-21T18:56:52.5787273Z data.vsphere_network.network_bck: Reading...
-2026-12-21T18:56:52.5787452Z data.vsphere_compute_cluster.cluster: Reading...
-2026-12-21T18:56:52.5795035Z data.vsphere_network.network_bck_1: Reading...
-2026-12-21T18:56:52.5797079Z data.vsphere_resource_pool.pool: Reading...
-2026-12-21T18:56:52.5801696Z data.vsphere_datastore.datastore: Reading...
-2026-12-21T18:56:52.5808559Z data.vsphere_network.network: Reading...
-2026-12-21T18:56:52.6159323Z data.vsphere_network.network_bck: Read complete after 0s [id=dvportgroup-72342]
-2026-12-21T18:56:52.6211208Z data.vsphere_network.network_bck_1: Read complete after 0s [id=dvportgroup-1065714]
-2026-12-21T18:56:52.6271058Z data.vsphere_network.network: Read complete after 0s [id=dvportgroup-68733]
-2026-12-21T18:56:52.6274121Z data.vsphere_resource_pool.pool: Read complete after 0s [id=resgroup-1062077]
-2026-12-21T18:56:52.6426803Z data.vsphere_compute_cluster.cluster: Read complete after 0s [id=domain-c710514]
-2026-12-21T18:56:52.6445667Z data.vsphere_datastore.datastore: Read complete after 0s [id=datastore-829894]
-2026-12-21T18:56:53.8889269Z data.vsphere_virtual_machine.template: Read complete after 1s [id=4202f270-438c-5d44-fda3-2b645283b5a7]
-2026-12-21T18:56:57.7741164Z data.external.consulta_tag: Read complete after 6s [id=-]
-2026-12-21T18:56:57.7854953Z vsphere_virtual_machine.vm["caddeapllx1214.agil.nprd.caixa.gov.br"]: Refreshing state... [id=42022f0b-f957-57e0-a5b5-6cfbdc0bfea3]
-2026-12-21T18:56:57.7856259Z vsphere_virtual_machine.vm["caddeapllx2798.agil.nprd.caixa.gov.br"]: Refreshing state... [id=4202eaf7-f06f-277a-20bb-630905519ba9]
-2026-12-21T18:56:57.9630227Z 
-2026-12-21T18:56:57.9630890Z Changes to Outputs:
-2026-12-21T18:56:57.9631041Z   ~ log_consulta_tag = <<-EOT
-2026-12-21T18:56:57.9631212Z         Response: <Response [201]>
-2026-12-21T18:56:57.9631634Z         Autenticação realizada com sucesso v-center
-2026-12-21T18:56:57.9631794Z         Response: <Response [200]>
-2026-12-21T18:56:57.9632038Z       -  Headers:  {'vmware-api-session-id': '2b8691658baaec529609cdd34c961cd3'}
-2026-12-21T18:56:57.9632320Z       +  Headers:  {'vmware-api-session-id': '178bbab72cf29561c8ff388fa5814a49'}
-2026-12-21T18:56:57.9632502Z         Url Vcenter: 10.122.144.195
-2026-12-21T18:56:57.9632654Z         Total de Categorias encontradas: 496
-2026-12-21T18:56:57.9632813Z         Total de itens verificados: 496
-2026-12-21T18:56:57.9633012Z         Sistema não encontrada na categoria ADDR
-2026-12-21T18:56:57.9633741Z     EOT
-2026-12-21T18:56:57.9633797Z 
-2026-12-21T18:56:57.9633966Z You can apply this plan to save these new output values to the Terraform
-2026-12-21T18:56:57.9634145Z state, without changing any real infrastructure.
-2026-12-21T18:56:57.9634217Z 
-2026-12-21T18:56:57.9637420Z ─────────────────────────────────────────────────────────────────────────────
-2026-12-21T18:56:57.9637524Z 
-2026-12-21T18:56:57.9637675Z Saved the plan to: tfplan.binary
-2026-12-21T18:56:57.9637740Z 
-2026-12-21T18:56:57.9637890Z To perform exactly these actions, run the following command to apply:
-2026-12-21T18:56:57.9638063Z     terraform apply "tfplan.binary"
-2026-12-21T18:57:00.9298287Z data.vsphere_tag_category.addr: Reading...
-2026-12-21T18:57:00.9298562Z data.vsphere_datacenter.dc: Reading...
-2026-12-21T18:57:00.9298726Z data.vsphere_folder.folder: Reading...
-2026-12-21T18:57:00.9555191Z data.vsphere_folder.folder: Read complete after 0s [id=group-v22]
-2026-12-21T18:57:01.3965192Z data.vsphere_datacenter.dc: Read complete after 0s [id=datacenter-21]
-2026-12-21T18:57:01.4175646Z data.vsphere_tag_category.addr: Read complete after 0s [id=urn:vmomi:InventoryServiceCategory:40fbf91f-3227-40d6-9785-a481d122536e:GLOBAL]
-2026-12-21T18:57:01.4192826Z data.external.consulta_tag: Reading...
-2026-12-21T18:57:01.6283736Z data.vsphere_network.network_bck_1: Reading...
-2026-12-21T18:57:01.6299940Z data.vsphere_resource_pool.pool: Reading...
-2026-12-21T18:57:01.6315569Z data.vsphere_datastore.datastore: Reading...
-2026-12-21T18:57:01.6315985Z data.vsphere_compute_cluster.cluster: Reading...
-2026-12-21T18:57:01.6316472Z data.vsphere_network.network: Reading...
-2026-12-21T18:57:01.6323863Z data.vsphere_network.network_bck: Reading...
-2026-12-21T18:57:01.6345284Z data.vsphere_virtual_machine.template: Reading...
-2026-12-21T18:57:01.6588976Z data.vsphere_network.network_bck_1: Read complete after 0s [id=dvportgroup-1065714]
-2026-12-21T18:57:01.6711411Z data.vsphere_resource_pool.pool: Read complete after 0s [id=resgroup-1062077]
-2026-12-21T18:57:01.6902901Z data.vsphere_network.network_bck: Read complete after 0s [id=dvportgroup-72342]
-2026-12-21T18:57:01.6903899Z data.vsphere_network.network: Read complete after 0s [id=dvportgroup-68733]
-2026-12-21T18:57:01.7073394Z data.vsphere_compute_cluster.cluster: Read complete after 0s [id=domain-c710514]
-2026-12-21T18:57:01.7236881Z data.vsphere_datastore.datastore: Read complete after 0s [id=datastore-829894]
-2026-12-21T18:57:03.3250295Z data.vsphere_virtual_machine.template: Read complete after 1s [id=4202f270-438c-5d44-fda3-2b645283b5a7]
-2026-12-21T18:57:07.1734739Z data.external.consulta_tag: Read complete after 6s [id=-]
-2026-12-21T18:57:07.1844643Z vsphere_virtual_machine.vm["caddeapllx2798.agil.nprd.caixa.gov.br"]: Refreshing state... [id=4202eaf7-f06f-277a-20bb-630905519ba9]
-2026-12-21T18:57:07.1845314Z vsphere_virtual_machine.vm["caddeapllx1214.agil.nprd.caixa.gov.br"]: Refreshing state... [id=42022f0b-f957-57e0-a5b5-6cfbdc0bfea3]
-2026-12-21T18:57:07.3404617Z 
-2026-12-21T18:57:07.3405310Z Changes to Outputs:
-2026-12-21T18:57:07.3405477Z   ~ log_consulta_tag = <<-EOT
-2026-12-21T18:57:07.3405620Z         Response: <Response [201]>
-2026-12-21T18:57:07.3406061Z         Autenticação realizada com sucesso v-center
-2026-12-21T18:57:07.3406219Z         Response: <Response [200]>
-2026-12-21T18:57:07.3406461Z       -  Headers:  {'vmware-api-session-id': '2b8691658baaec529609cdd34c961cd3'}
-2026-12-21T18:57:07.3406747Z       +  Headers:  {'vmware-api-session-id': '09a2803ea2a52dd03dcdc5ed52997325'}
-2026-12-21T18:57:07.3406913Z         Url Vcenter: 10.122.144.195
-2026-12-21T18:57:07.3407063Z         Total de Categorias encontradas: 496
-2026-12-21T18:57:07.3407286Z         Total de itens verificados: 496
-2026-12-21T18:57:07.3407571Z         Sistema não encontrada na categoria ADDR
-2026-12-21T18:57:07.3407751Z     EOT
-2026-12-21T18:57:07.3407814Z 
-2026-12-21T18:57:07.3408002Z You can apply this plan to save these new output values to the Terraform
-2026-12-21T18:57:07.3408194Z state, without changing any real infrastructure.
-2026-12-21T18:57:07.7332407Z 
-2026-12-21T18:57:07.7334924Z Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
-2026-12-21T18:57:07.7335203Z 
-2026-12-21T18:57:07.7335399Z Outputs:
-2026-12-21T18:57:07.7335485Z 
-2026-12-21T18:57:07.7335664Z log_consulta_tag = <<EOT
-2026-12-21T18:57:07.7335856Z Response: <Response [201]>
-2026-12-21T18:57:07.7336423Z Autenticação realizada com sucesso v-center
-2026-12-21T18:57:07.7336647Z Response: <Response [200]>
-2026-12-21T18:57:07.7336899Z  Headers:  {'vmware-api-session-id': '09a2803ea2a52dd03dcdc5ed52997325'}
-2026-12-21T18:57:07.7337075Z Url Vcenter: 10.122.144.195
-2026-12-21T18:57:07.7337226Z Total de Categorias encontradas: 496
-2026-12-21T18:57:07.7337376Z Total de itens verificados: 496
-2026-12-21T18:57:07.7337573Z Sistema não encontrada na categoria ADDR
-2026-12-21T18:57:07.7337701Z EOT
-2026-12-21T18:57:07.7447627Z ##[section]Finishing: Terraform apply
 
 
-mais quebrou novamente
+<img width="1849" height="892" alt="image" src="https://github.com/user-attachments/assets/332ffc8a-37ec-4bc3-98bc-c217e96d297c" />
+
+
+Skip to main content
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIIFX-batch
+Search
 
 
 
-2026-12-21T18:57:57.1977947Z ##[section]Starting: Configura Control-M
-2026-12-21T18:57:57.1982044Z ==============================================================================
-2026-12-21T18:57:57.1982135Z Task         : Bash
-2026-12-21T18:57:57.1982198Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-21T18:57:57.1982271Z Version      : 3.227.0
-2026-12-21T18:57:57.1982334Z Author       : Microsoft Corporation
-2026-12-21T18:57:57.1982391Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-21T18:57:57.1982486Z ==============================================================================
-2026-12-21T18:57:58.0432997Z Generating script.
-2026-12-21T18:57:58.0448442Z ========================== Starting Command Output ===========================
-2026-12-21T18:57:58.0455080Z [command]/bin/bash /opt/ads-agent/_work/_temp/cb8b19c8-5d7e-486b-96ce-098e22c75b02.sh
-2026-12-21T18:58:00.5850622Z 
-2026-12-21T18:58:00.5851325Z PLAY [local] *******************************************************************
-2026-12-21T18:58:00.6471869Z 
-2026-12-21T18:58:00.6472350Z PLAY [Configurando o DNS] ******************************************************
-2026-12-21T18:58:00.8469884Z 
-2026-12-21T18:58:00.8470608Z PLAY [local] *******************************************************************
-2026-12-21T18:58:00.8506591Z 
-2026-12-21T18:58:00.8507081Z PLAY [Verificando serviços] ****************************************************
-2026-12-21T18:58:00.8607931Z 
-2026-12-21T18:58:00.8608436Z PLAY [Configuração LDAP] *******************************************************
-2026-12-21T18:58:00.8644937Z [WARNING]: Found variable using reserved name: when
-2026-12-21T18:58:00.8662799Z 
-2026-12-21T18:58:00.8663269Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:00.8746666Z 
-2026-12-21T18:58:00.8746911Z PLAY [Stack Jboss] *************************************************************
-2026-12-21T18:58:00.8775031Z 
-2026-12-21T18:58:00.8775263Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:00.8831128Z 
-2026-12-21T18:58:00.8831515Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:00.9134477Z Monday 21 December 2026  15:58:00 -0300 (0:00:00.389)       0:00:00.389 ******* 
-2026-12-21T18:58:01.5268417Z 
-2026-12-21T18:58:01.5269129Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
-2026-12-21T18:58:01.5269325Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:01.5277416Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:01.5338138Z Monday 21 December 2026  15:58:01 -0300 (0:00:00.620)       0:00:01.009 ******* 
-2026-12-21T18:58:02.1536672Z 
-2026-12-21T18:58:02.1537433Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
-2026-12-21T18:58:02.1537649Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:02.1538786Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:02.1576376Z Monday 21 December 2026  15:58:02 -0300 (0:00:00.623)       0:00:01.633 ******* 
-2026-12-21T18:58:02.2176750Z included: /opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
-2026-12-21T18:58:02.2245965Z Monday 21 December 2026  15:58:02 -0300 (0:00:00.066)       0:00:01.700 ******* 
-2026-12-21T18:58:02.2862183Z 
-2026-12-21T18:58:02.2863842Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T18:58:02.2864700Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:02.2908973Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:02.2966461Z Monday 21 December 2026  15:58:02 -0300 (0:00:00.072)       0:00:01.772 ******* 
-2026-12-21T18:58:02.8760892Z 
-2026-12-21T18:58:02.8761873Z TASK [nfs : Coletar variáveis de ambiente] *************************************
-2026-12-21T18:58:02.8763865Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:03.1179608Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:03.1220407Z Monday 21 December 2026  15:58:03 -0300 (0:00:00.825)       0:00:02.597 ******* 
-2026-12-21T18:58:03.1715757Z Monday 21 December 2026  15:58:03 -0300 (0:00:00.049)       0:00:02.647 ******* 
-2026-12-21T18:58:03.2314428Z 
-2026-12-21T18:58:03.2315325Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T18:58:03.2315530Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:03.2375473Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:03.2432476Z Monday 21 December 2026  15:58:03 -0300 (0:00:00.071)       0:00:02.718 ******* 
-2026-12-21T18:58:04.2061385Z 
-2026-12-21T18:58:04.2062111Z TASK [nfs : execute montagem script] *******************************************
-2026-12-21T18:58:04.2072710Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.482730", "end": "2026-12-21 15:58:04.183265", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:03.700535", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T18:58:04.2085617Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.472485", "end": "2026-12-21 15:58:04.183791", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:03.711306", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:04 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T18:58:04.2093667Z 
-2026-12-21T18:58:04.2094217Z PLAY RECAP *********************************************************************
-2026-12-21T18:58:04.2094529Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T18:58:04.2094779Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T18:58:04.2094882Z 
-2026-12-21T18:58:04.2095772Z Monday 21 December 2026  15:58:04 -0300 (0:00:00.966)       0:00:03.685 ******* 
-2026-12-21T18:58:04.2096226Z =============================================================================== 
-2026-12-21T18:58:04.2096634Z nfs : execute montagem script ------------------------------------------- 0.97s
-2026-12-21T18:58:04.2096944Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.83s
-2026-12-21T18:58:04.2097209Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.62s
-2026-12-21T18:58:04.2097470Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.62s
-2026-12-21T18:58:04.2097713Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T18:58:04.2098301Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T18:58:04.2098562Z nfs : include_tasks ----------------------------------------------------- 0.07s
-2026-12-21T18:58:04.2098808Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
-2026-12-21T18:58:04.2098990Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
-2026-12-21T18:58:04.3001412Z ##[error]Bash exited with code '2'.
-2026-12-21T18:58:04.3050036Z ##[warning]RetryHelper encountered task failure, will retry (attempt #: 1 out of 2) after 1000 ms
-2026-12-21T18:58:05.4040127Z Generating script.
-2026-12-21T18:58:05.4055768Z ========================== Starting Command Output ===========================
-2026-12-21T18:58:05.4061732Z [command]/bin/bash /opt/ads-agent/_work/_temp/8cd3b49c-ef9e-4708-9d8e-85c6c07e8622.sh
-2026-12-21T18:58:07.9406441Z 
-2026-12-21T18:58:07.9407285Z PLAY [local] *******************************************************************
-2026-12-21T18:58:08.0036599Z 
-2026-12-21T18:58:08.0037370Z PLAY [Configurando o DNS] ******************************************************
-2026-12-21T18:58:08.2187270Z 
-2026-12-21T18:58:08.2188428Z PLAY [local] *******************************************************************
-2026-12-21T18:58:08.2226940Z 
-2026-12-21T18:58:08.2227618Z PLAY [Verificando serviços] ****************************************************
-2026-12-21T18:58:08.2330261Z 
-2026-12-21T18:58:08.2330648Z PLAY [Configuração LDAP] *******************************************************
-2026-12-21T18:58:08.2365528Z [WARNING]: Found variable using reserved name: when
-2026-12-21T18:58:08.2384261Z 
-2026-12-21T18:58:08.2384457Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:08.2469656Z 
-2026-12-21T18:58:08.2469948Z PLAY [Stack Jboss] *************************************************************
-2026-12-21T18:58:08.2498792Z 
-2026-12-21T18:58:08.2499326Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:08.2556684Z 
-2026-12-21T18:58:08.2557221Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:08.2865420Z Monday 21 December 2026  15:58:08 -0300 (0:00:00.407)       0:00:00.407 ******* 
-2026-12-21T18:58:08.8777275Z 
-2026-12-21T18:58:08.8777983Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
-2026-12-21T18:58:08.8778185Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:08.8785651Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:08.8847638Z Monday 21 December 2026  15:58:08 -0300 (0:00:00.598)       0:00:01.005 ******* 
-2026-12-21T18:58:09.4944833Z 
-2026-12-21T18:58:09.4945543Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
-2026-12-21T18:58:09.4945924Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:09.4973679Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:09.5012707Z Monday 21 December 2026  15:58:09 -0300 (0:00:00.616)       0:00:01.621 ******* 
-2026-12-21T18:58:09.5592876Z included: /opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
-2026-12-21T18:58:09.5663711Z Monday 21 December 2026  15:58:09 -0300 (0:00:00.065)       0:00:01.687 ******* 
-2026-12-21T18:58:09.6268477Z 
-2026-12-21T18:58:09.6269447Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T18:58:09.6269659Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:09.6328006Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:09.6390165Z Monday 21 December 2026  15:58:09 -0300 (0:00:00.072)       0:00:01.759 ******* 
-2026-12-21T18:58:10.2271866Z 
-2026-12-21T18:58:10.2272859Z TASK [nfs : Coletar variáveis de ambiente] *************************************
-2026-12-21T18:58:10.2273073Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:10.2277436Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:10.2319954Z Monday 21 December 2026  15:58:10 -0300 (0:00:00.593)       0:00:02.352 ******* 
-2026-12-21T18:58:10.2821811Z Monday 21 December 2026  15:58:10 -0300 (0:00:00.049)       0:00:02.402 ******* 
-2026-12-21T18:58:10.3435992Z 
-2026-12-21T18:58:10.3436955Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T18:58:10.3437162Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:10.3494224Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:10.3551453Z Monday 21 December 2026  15:58:10 -0300 (0:00:00.073)       0:00:02.475 ******* 
-2026-12-21T18:58:11.2701553Z 
-2026-12-21T18:58:11.2702254Z TASK [nfs : execute montagem script] *******************************************
-2026-12-21T18:58:11.2711104Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.432012", "end": "2026-12-21 15:58:11.248470", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:10.816458", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T18:58:11.2747109Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.436588", "end": "2026-12-21 15:58:11.253031", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:10.816443", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:11 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T18:58:11.2754236Z 
-2026-12-21T18:58:11.2754463Z PLAY RECAP *********************************************************************
-2026-12-21T18:58:11.2754815Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T18:58:11.2755120Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T18:58:11.2755235Z 
-2026-12-21T18:58:11.2756515Z Monday 21 December 2026  15:58:11 -0300 (0:00:00.920)       0:00:03.396 ******* 
-2026-12-21T18:58:11.2756736Z =============================================================================== 
-2026-12-21T18:58:11.2757343Z nfs : execute montagem script ------------------------------------------- 0.92s
-2026-12-21T18:58:11.2758018Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.62s
-2026-12-21T18:58:11.2758337Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.60s
-2026-12-21T18:58:11.2758731Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.59s
-2026-12-21T18:58:11.2759007Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T18:58:11.2759602Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T18:58:11.2759860Z nfs : include_tasks ----------------------------------------------------- 0.07s
-2026-12-21T18:58:11.2760104Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
-2026-12-21T18:58:11.2760290Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
-2026-12-21T18:58:11.3731225Z ##[error]Bash exited with code '2'.
-2026-12-21T18:58:11.3777767Z ##[warning]RetryHelper encountered task failure, will retry (attempt #: 2 out of 2) after 4000 ms
-2026-12-21T18:58:15.4805644Z Generating script.
-2026-12-21T18:58:15.4819659Z ========================== Starting Command Output ===========================
-2026-12-21T18:58:15.4828402Z [command]/bin/bash /opt/ads-agent/_work/_temp/1a688d06-bb13-481b-b420-2d72513a62b4.sh
-2026-12-21T18:58:18.0139967Z 
-2026-12-21T18:58:18.0141007Z PLAY [local] *******************************************************************
-2026-12-21T18:58:18.0769361Z 
-2026-12-21T18:58:18.0770019Z PLAY [Configurando o DNS] ******************************************************
-2026-12-21T18:58:18.2832347Z 
-2026-12-21T18:58:18.2833069Z PLAY [local] *******************************************************************
-2026-12-21T18:58:18.2872400Z 
-2026-12-21T18:58:18.2872989Z PLAY [Verificando serviços] ****************************************************
-2026-12-21T18:58:18.2973306Z 
-2026-12-21T18:58:18.2973825Z PLAY [Configuração LDAP] *******************************************************
-2026-12-21T18:58:18.3007379Z [WARNING]: Found variable using reserved name: when
-2026-12-21T18:58:18.3025311Z 
-2026-12-21T18:58:18.3025685Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:18.3111158Z 
-2026-12-21T18:58:18.3111726Z PLAY [Stack Jboss] *************************************************************
-2026-12-21T18:58:18.3139000Z 
-2026-12-21T18:58:18.3139184Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:18.3196852Z 
-2026-12-21T18:58:18.3197158Z PLAY [jboss] *******************************************************************
-2026-12-21T18:58:18.3499832Z Monday 21 December 2026  15:58:18 -0300 (0:00:00.397)       0:00:00.397 ******* 
-2026-12-21T18:58:18.9466005Z 
-2026-12-21T18:58:18.9466718Z TASK [Verifica se o arquivo nfs_config.json existe] ****************************
-2026-12-21T18:58:18.9466927Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:18.9487002Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:18.9547569Z Monday 21 December 2026  15:58:18 -0300 (0:00:00.604)       0:00:01.001 ******* 
-2026-12-21T18:58:19.5376457Z 
-2026-12-21T18:58:19.5377185Z TASK [nfs : Remover arquivo exportado de volumes NFS stale] ********************
-2026-12-21T18:58:19.5377381Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:19.5381435Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:19.5419119Z Monday 21 December 2026  15:58:19 -0300 (0:00:00.587)       0:00:01.589 ******* 
-2026-12-21T18:58:19.5995689Z included: /opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/tasks/get_nfs.yml for caddeapllx1214.agil.nprd.caixa.gov.br, caddeapllx2798.agil.nprd.caixa.gov.br
-2026-12-21T18:58:19.6064769Z Monday 21 December 2026  15:58:19 -0300 (0:00:00.064)       0:00:01.653 ******* 
-2026-12-21T18:58:19.6660822Z 
-2026-12-21T18:58:19.6661695Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T18:58:19.6661961Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:19.6725149Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:19.6778474Z Monday 21 December 2026  15:58:19 -0300 (0:00:00.071)       0:00:01.725 ******* 
-2026-12-21T18:58:20.2576566Z 
-2026-12-21T18:58:20.2577504Z TASK [nfs : Coletar variáveis de ambiente] *************************************
-2026-12-21T18:58:20.2577724Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:20.2592332Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:20.2634102Z Monday 21 December 2026  15:58:20 -0300 (0:00:00.585)       0:00:02.310 ******* 
-2026-12-21T18:58:20.3148910Z Monday 21 December 2026  15:58:20 -0300 (0:00:00.051)       0:00:02.361 ******* 
-2026-12-21T18:58:20.3754047Z 
-2026-12-21T18:58:20.3754922Z TASK [nfs : Criar variáveis] ***************************************************
-2026-12-21T18:58:20.3755131Z ok: [caddeapllx1214.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:20.3812474Z ok: [caddeapllx2798.agil.nprd.caixa.gov.br]
-2026-12-21T18:58:20.3868407Z Monday 21 December 2026  15:58:20 -0300 (0:00:00.072)       0:00:02.434 ******* 
-2026-12-21T18:58:21.2989624Z 
-2026-12-21T18:58:21.2990263Z TASK [nfs : execute montagem script] *******************************************
-2026-12-21T18:58:21.3000289Z fatal: [caddeapllx2798.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.442844", "end": "2026-12-21 15:58:21.276579", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:20.833735", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T18:58:21.3014945Z fatal: [caddeapllx1214.agil.nprd.caixa.gov.br]: FAILED! => {"changed": true, "cmd": ["python", "/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py", "montagem"], "delta": "0:00:00.444464", "end": "2026-12-21 15:58:21.277938", "msg": "non-zero return code", "rc": 1, "start": "2026-12-21 15:58:20.833474", "stderr": "Traceback (most recent call last):\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>\n    mount(nfs_endpoints,nfs_mount_points)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount\n    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao\n    nfs_export_id = getExportId(zone,path)\n  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId\n    return api_response_id.exports[0].id\nUnboundLocalError: local variable 'api_response_id' referenced before assignment", "stderr_lines": ["Traceback (most recent call last):", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 665, in <module>", "    mount(nfs_endpoints,nfs_mount_points)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 528, in mount", "    configuracao_nfs, nfs_id = getConfiguracao(zona, endpoint)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 584, in getConfiguracao", "    nfs_export_id = getExportId(zone,path)", "  File \"/opt/ads-agent/_work/r13921/a/esteira-jboss-vm-v2/roles/nfs/files/nfs.py\", line 581, in getExportId", "    return api_response_id.exports[0].id", "UnboundLocalError: local variable 'api_response_id' referenced before assignment"], "stdout": "[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]\nNome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nnfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                \nException when callin ProtocolsApi->list_nfs_exports: (401)\nReason: Unauthorized\nHTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})\nHTTP response body: {\"message\":\"Username or password is incorrect.\"}", "stdout_lines": ["[{u'NFS_MOUNT_POINT_ISILON': u'/SIIFX', u'NFS_ENDPOINT_ISILON': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH'}, {u'NFS_MOUNT_POINT_ISILON_3': u'/SIIFX_SIISF', u'NFS_ENDPOINT_ISILON_3': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF'}, {u'NFS_MOUNT_POINT_ISILON_2': u'/SIIFX_B2B', u'NFS_ENDPOINT_ISILON_2': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX'}, {u'NFS_ENDPOINT_ISILON_4': u'nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA', u'NFS_MOUNT_POINT_ISILON_4': u'/SIIFX_SIGMS'}]", "Nome                                Endpoint                            Mountpoint                          Tipo                                Ip                                  Ambiente                           ", "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "nfsctcnprd.ctc.caixa                /ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH /SIIFX                              ISILON                              nfsctcnprd.ctc.caixa                des                                ", "Exception when callin ProtocolsApi->list_nfs_exports: (401)", "Reason: Unauthorized", "HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 21 Dec 2026 18:58:21 GMT', 'X-Frame-Options': 'sameorigin', 'Content-Type': 'application/json', 'Content-Length': '49', 'Server': 'Apache'})", "HTTP response body: {\"message\":\"Username or password is incorrect.\"}"]}
-2026-12-21T18:58:21.3023084Z 
-2026-12-21T18:58:21.3023715Z PLAY RECAP *********************************************************************
-2026-12-21T18:58:21.3023986Z caddeapllx1214.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T18:58:21.3024229Z caddeapllx2798.agil.nprd.caixa.gov.br : ok=6    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
-2026-12-21T18:58:21.3024346Z 
-2026-12-21T18:58:21.3025416Z Monday 21 December 2026  15:58:21 -0300 (0:00:00.915)       0:00:03.349 ******* 
-2026-12-21T18:58:21.3025633Z =============================================================================== 
-2026-12-21T18:58:21.3026394Z nfs : execute montagem script ------------------------------------------- 0.92s
-2026-12-21T18:58:21.3026655Z Verifica se o arquivo nfs_config.json existe ---------------------------- 0.60s
-2026-12-21T18:58:21.3027000Z nfs : Remover arquivo exportado de volumes NFS stale -------------------- 0.59s
-2026-12-21T18:58:21.3027295Z nfs : Coletar variáveis de ambiente ------------------------------------- 0.59s
-2026-12-21T18:58:21.3027558Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T18:58:21.3027812Z nfs : Criar variáveis --------------------------------------------------- 0.07s
-2026-12-21T18:58:21.3028148Z nfs : include_tasks ----------------------------------------------------- 0.06s
-2026-12-21T18:58:21.3028390Z nfs : Exibir resultado em JSON ------------------------------------------ 0.05s
-2026-12-21T18:58:21.3028569Z Playbook run took 0 days, 0 hours, 0 minutes, 3 seconds
-2026-12-21T18:58:21.3965966Z ##[error]Bash exited with code '2'.
-2026-12-21T18:58:21.4013322Z ##[section]Finishing: Configura Control-M
+
+
+
+
+
+All pipelines
+
+SIIFX
+
+SIIFX-batch
+Predefined variables
+Filter by keywords
+Scope
+
+
+AGCMNDATA
+18008
+AGCMNDATA
+8008
+ATCMNDATA
+18007
+ATCMNDATA
+8007
+CGC_UNIDADE_DES
+7390
+CGC_UNIDADE_OPS
+7261
+CTMPERMHOSTS
+sspdeaprlx0028
+CTMPERMHOSTS
+sspdeaprlx0028
+CTMPERMHOSTS
+sspdeaprlx0028
+CTMPERMHOSTS
+sspdeaprlx0028
+CTMPERMHOSTS
+dt7261lx444
+CTMSHOST
+sspdeaprlx0028
+CTMSHOST
+sspdeaprlx0028
+CTMSHOST
+sspdeaprlx0028
+CTMSHOST
+sspdeaprlx0028
+CTMSHOST
+dt7261lx444
+http_context_additional
+http_context_default
+/siifx-batch
+http_sso
+no
+HTTPS_PROXY
+http://proxynuvem.caixa:80
+PASSWORD_TRUSTSTORE
+changeit
+produto_nome_vm
+Jboss EAP
+produto_versao_vm
+7.1
+sistema_ambiente
+des
+sistema_ambiente
+tqs
+sistema_ambiente
+des
+sistema_ambiente
+des
+sistema_ambiente
+hmp
+sistema_ambiente
+prd
+sistema_ambiente
+prd
+sistema_nome
+siifx-batch-vm
+sistema_nome
+siifx-batch-vm-tge
+sistema_nome
+siifx-batch-vm-tgs
+site
+ctc_nprd
+site
+ctc_nprd
+site
+ctc_nprd
+site
+ctc_nprd
+site
+dtc_pcn
+site
+ctc_npcn
+tf_var_farm
+1
+tf_var_quant
+1
+tf_var_template_name
+controlm9p-openjdk17-rhel93-v006
+tf_var_template_name
+controlm9p-openjdk17-rhel93-v006
+tf_var_template_name
+controlm9p-openjdk17-rhel93-v006
+vm_destroy_before_create
+
+Select a release pipeline to view its releases
+
+1 pipelines found
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Expanded
+
+Collapsed
+
+No pipelines match your search
+
+Select a release pipeline to view its releases
+
+4 pipelines found
+
+Row 2
+
+Row 2
+
+Row 9
+
+Row 2
+
+Row 3
+
+Showing 26 deployments
+
+Row 2
+
+Row 8
+
+Row 2
+
+Showing filters 1 through 2
+
+Skip to main content
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIIFX-batch
+Search
+
+
+
+
+
+
+
+
+All pipelines
+
+SIIFX
+
+SIIFX-batch
+Predefined variables
+Usuario-Azure-DevOps (12)
+Scopes: Release
+OKD-PRODUTOS (8)
+Credenciais para o Cluster OKD4 de PRODUTOS
+Scopes: Release
+SonarQube Variables (1)
+Variáveis com dados do SonarQube
+Scopes: Release
+MONITORACAO_LOGS (4)
+REQ000143540550 - Conforme autorizado na req por FLAVIO ALMEIDA GAGLIARDI, removido as variáveis JAVA_OPTS_MONITORING e URL_APM_SERVER, por entrar em conflitos com releases que utilizam o Application Insights
+Scopes: Release
+TERRAFORM-ESTEIRA-COMMON (8)
+WO0000079295714 - add variável INFRAFACIL
+Scopes: Release
+ANSIBLE_JBOSS_VM_VERSION_3 (11)
+WO0000072264656 - Config Portal Infrafácil NO_PROXY cadsvgerap027-1.intra.caixa.gov.br, 10.122.144.168
+Scopes: Release
+Compartilhamentos (4)
+Scopes: Release
+TERRAFORM-ESTEIRA-NPRD (15)
+Variáveis do terraform para automação de ambientes
+Scopes: EC DES,EC TQS,EC TGE,EC TGS,EC HMP
+sample-java-des (13)
+WO0000081293906 - SISME
+Scopes: EC DES,EC TQS,EC TGE,EC TGS
+JVM_HEAP_MAX
+4096m
+JVM_HEAP_MIN
+4096m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+512M
+PASSWORD_TRUSTSTORE
+changeit
+PATH_DESTINO
+/sample
+PATH_NFS
+/ifs/CADSVISISD4/SERVIDORES/CESTI/SAMPLE_DES
+SERVER_NFS
+nfsctcnprd.ctc.caixa
+SIZE_VOLUME
+50Gi
+SSO_URL_INTERNET
+https://login.des.caixa.gov.br
+SSO_URL_INTRANET
+https://login.des.caixa
+TESTE_TRUST
+caixa-truststore-acteste-nprd.jks
+VERSAO
+$(Build.BuildNumber)
+SIIFX-batch-des (40)
+
+Scopes: EC DES
+DB_ALIAS
+alias_sifxds01
+DB_IDLE
+3
+DB_PASS
+********
+DB_POOL_MAX
+32
+DB_POOL_MIN
+8
+DB_URL
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=cnpexdadvm01-scan8.extra.caixa.gov.br)(PORT=1521)))(CONNECT_DATA=(SERVICE_NAME=orad01bc)))
+DB_USER
+SIFXDS01
+DEEP_LINK_SIGMS
+/SIIBC/internamobile#!/rendaFixa_consulta_aplica_resgata.processa
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-acteste-nprd.jks -Djavax.net.ssl.trustStorePassword=changeit
+JVM_HEAP_MAX
+2048m
+JVM_HEAP_MIN
+1024m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+256m
+KEYSTORE
+/opt/jboss/standalone/configuration/dskeystore_des_siifx.jceks
+LOG_LEVEL
+ERROR
+NFS_ENDPOINT_ISILON
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH
+NFS_ENDPOINT_ISILON_2
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX
+NFS_ENDPOINT_ISILON_3
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF
+NFS_ENDPOINT_ISILON_4
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA
+NFS_MOUNT_POINT_ISILON
+/SIIFX
+NFS_MOUNT_POINT_ISILON_2
+/SIIFX_B2B
+NFS_MOUNT_POINT_ISILON_3
+/SIIFX_SIISF
+NFS_MOUNT_POINT_ISILON_4
+/SIIFX_SIGMS
+NSGD_DESFAZ_CREDITO
+https://api.des.caixa:8443/conta-deposito/lancamentos-financeiros/v1/desfazimento/credito
+NSGD_DESFAZ_DEBITO
+https://api.des.caixa:8443/conta-deposito/lancamentos-financeiros/v1/desfazimento/debito
+NSGD_KEY
+********
+ORA_DRIVE
+oracle.jdbc.driver.OracleDriver
+PARALLEL
+8
+SERVER_LOG_LEVEL
+INFO
+SICLI_LISTA_SEGMENTO
+https://api.des.caixa:8443/cadastro/dominios/v1/segmentos
+SIIFX_DATAGRID_HOST
+caddeapllx2221.agil.nprd.caixa.gov.br
+SIIFX_DATAGRID_PASS
+********
+SIIFX_DATAGRID_PORT
+11222
+SIIFX_DATAGRID_USER
+sifxds04
+SIZE_GERA_RENDIMENTOS
+1000
+TASK_CORE_POOL_SIZE
+16
+TASK_MAX_POOL_SIZE
+32
+TASK_QUEUE_CAPACITY
+32
+TOKEN_HOST
+https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token
+TOKEN_KEY
+********
+SIIFX-batch-tqs (40)
+Scopes: EC TQS
+SIIFX-batch-tge (38)
+Scopes: EC TGE
+SIIFX-batch-tgs (40)
+Scopes: EC TGS
+sample-java-hmp (13)
+WO0000081430821
+Scopes: EC HMP
+SIIFX-batch-hmp (14)
+Scopes: EC HMP
+TERRAFORM-ESTEIRA-PRD-DTC-PCN (13)
+Variáveis do terraform para automação de ambientes
+Scopes: EC PRD DTC
+sample-java-prd (10)
+Scopes: EC PRD CTC
+SIIFX-batch-prd (51)
+Scopes: EC PRD CTC
+TERRAFORM-ESTEIRA-PRD-CTC-NPCN (17)
+Variáveis do terraform para automação de ambientes TERRAFORM_VSPHERE_POOL - RP_ESTEIRAS_AGEIS_NPCN_CTC_V7 13/03/2025
+Scopes: EC PRD CTC
+|Manage variable groups
+Select a release pipeline to view its releases
+
+1 pipelines found
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Expanded
+
+Collapsed
+
+No pipelines match your search
+
+Select a release pipeline to view its releases
+
+4 pipelines found
+
+Row 2
+
+Row 2
+
+Row 9
+
+Row 2
+
+Row 3
+
+Showing 26 deployments
+
+Row 2
+
+Row 8
+
+Row 2
+
+Showing filters 1 through 2
+
+
+Skip to main content
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIIFX-batch
+Search
+
+
+
+
+
+
+
+
+All pipelines
+
+SIIFX
+
+SIIFX-batch
+Predefined variables
+Usuario-Azure-DevOps (12)
+Scopes: Release
+OKD-PRODUTOS (8)
+Credenciais para o Cluster OKD4 de PRODUTOS
+Scopes: Release
+SonarQube Variables (1)
+Variáveis com dados do SonarQube
+Scopes: Release
+MONITORACAO_LOGS (4)
+REQ000143540550 - Conforme autorizado na req por FLAVIO ALMEIDA GAGLIARDI, removido as variáveis JAVA_OPTS_MONITORING e URL_APM_SERVER, por entrar em conflitos com releases que utilizam o Application Insights
+Scopes: Release
+TERRAFORM-ESTEIRA-COMMON (8)
+WO0000079295714 - add variável INFRAFACIL
+Scopes: Release
+ANSIBLE_JBOSS_VM_VERSION_3 (11)
+WO0000072264656 - Config Portal Infrafácil NO_PROXY cadsvgerap027-1.intra.caixa.gov.br, 10.122.144.168
+Scopes: Release
+Compartilhamentos (4)
+Scopes: Release
+TERRAFORM-ESTEIRA-NPRD (15)
+Variáveis do terraform para automação de ambientes
+Scopes: EC DES,EC TQS,EC TGE,EC TGS,EC HMP
+sample-java-des (13)
+WO0000081293906 - SISME
+Scopes: EC DES,EC TQS,EC TGE,EC TGS
+JVM_HEAP_MAX
+4096m
+JVM_HEAP_MIN
+4096m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+512M
+PASSWORD_TRUSTSTORE
+changeit
+PATH_DESTINO
+/sample
+PATH_NFS
+/ifs/CADSVISISD4/SERVIDORES/CESTI/SAMPLE_DES
+SERVER_NFS
+nfsctcnprd.ctc.caixa
+SIZE_VOLUME
+50Gi
+SSO_URL_INTERNET
+https://login.des.caixa.gov.br
+SSO_URL_INTRANET
+https://login.des.caixa
+TESTE_TRUST
+caixa-truststore-acteste-nprd.jks
+VERSAO
+$(Build.BuildNumber)
+SIIFX-batch-des (40)
+
+Scopes: EC DES
+DB_ALIAS
+alias_sifxds01
+DB_IDLE
+3
+DB_PASS
+********
+DB_POOL_MAX
+32
+DB_POOL_MIN
+8
+DB_URL
+jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=cnpexdadvm01-scan8.extra.caixa.gov.br)(PORT=1521)))(CONNECT_DATA=(SERVICE_NAME=orad01bc)))
+DB_USER
+SIFXDS01
+DEEP_LINK_SIGMS
+/SIIBC/internamobile#!/rendaFixa_consulta_aplica_resgata.processa
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-acteste-nprd.jks -Djavax.net.ssl.trustStorePassword=changeit
+JVM_HEAP_MAX
+2048m
+JVM_HEAP_MIN
+1024m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+256m
+KEYSTORE
+/opt/jboss/standalone/configuration/dskeystore_des_siifx.jceks
+LOG_LEVEL
+ERROR
+NFS_ENDPOINT_ISILON
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH
+NFS_ENDPOINT_ISILON_2
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX
+NFS_ENDPOINT_ISILON_3
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF
+NFS_ENDPOINT_ISILON_4
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA
+NFS_MOUNT_POINT_ISILON
+/SIIFX
+NFS_MOUNT_POINT_ISILON_2
+/SIIFX_B2B
+NFS_MOUNT_POINT_ISILON_3
+/SIIFX_SIISF
+NFS_MOUNT_POINT_ISILON_4
+/SIIFX_SIGMS
+NSGD_DESFAZ_CREDITO
+https://api.des.caixa:8443/conta-deposito/lancamentos-financeiros/v1/desfazimento/credito
+NSGD_DESFAZ_DEBITO
+https://api.des.caixa:8443/conta-deposito/lancamentos-financeiros/v1/desfazimento/debito
+NSGD_KEY
+********
+ORA_DRIVE
+oracle.jdbc.driver.OracleDriver
+PARALLEL
+8
+SERVER_LOG_LEVEL
+INFO
+SICLI_LISTA_SEGMENTO
+https://api.des.caixa:8443/cadastro/dominios/v1/segmentos
+SIIFX_DATAGRID_HOST
+caddeapllx2221.agil.nprd.caixa.gov.br
+SIIFX_DATAGRID_PASS
+********
+SIIFX_DATAGRID_PORT
+11222
+SIIFX_DATAGRID_USER
+sifxds04
+SIZE_GERA_RENDIMENTOS
+1000
+TASK_CORE_POOL_SIZE
+16
+TASK_MAX_POOL_SIZE
+32
+TASK_QUEUE_CAPACITY
+32
+TOKEN_HOST
+https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token
+TOKEN_KEY
+********
+SIIFX-batch-tqs (40)
+Scopes: EC TQS
+SIIFX-batch-tge (38)
+Scopes: EC TGE
+SIIFX-batch-tgs (40)
+Scopes: EC TGS
+sample-java-hmp (13)
+WO0000081430821
+Scopes: EC HMP
+SIIFX-batch-hmp (14)
+Scopes: EC HMP
+TERRAFORM-ESTEIRA-PRD-DTC-PCN (13)
+Variáveis do terraform para automação de ambientes
+Scopes: EC PRD DTC
+sample-java-prd (10)
+Scopes: EC PRD CTC
+SIIFX-batch-prd (51)
+Scopes: EC PRD CTC
+TERRAFORM-ESTEIRA-PRD-CTC-NPCN (17)
+Variáveis do terraform para automação de ambientes TERRAFORM_VSPHERE_POOL - RP_ESTEIRAS_AGEIS_NPCN_CTC_V7 13/03/2025
+Scopes: EC PRD CTC
+|Manage variable groups
+Select a release pipeline to view its releases
+
+1 pipelines found
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Showing filters 1 through 2
+
+Expanded
+
+Collapsed
+
+No pipelines match your search
+
+Select a release pipeline to view its releases
+
+4 pipelines found
+
+Row 2
+
+Row 2
+
+Row 9
+
+Row 2
+
+Row 3
+
+Showing 26 deployments
+
+Row 2
+
+Row 8
+
+Row 2
+
+Showing filters 1 through 2
+
