@@ -1,320 +1,38 @@
+Corrigir no DC e subir
 
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get rc sigpd-frontend-tqs-86 -n sigpd-tqs -o jsonpath='{.status.conditions[*].message}{"\n"}'
-pods "sigpd-frontend-tqs-86-9rrsr" is forbidden: minimum cpu usage per Container is 200m, but request is 30m
--sh-4.2$
+bash
+oc rollout cancel dc/sigpd-frontend-tqs -n sigpd-tqs
 
+oc set resources dc/sigpd-frontend-tqs -n sigpd-tqs -c sigpd-frontend-tqs \
+  --requests=cpu=200m,memory=512Mi --limits=cpu=500m,memory=1Gi
 
-Skip to main content
-Azure DevOps
-projetos
-/
-Caixa
-/
-Pipelines
-/
-Releases
-/
-SIGPD-frontend-okd4
-Search
+oc get rc -n sigpd-tqs | grep sigpd-frontend-tqs
 
+Se não surgir uma RC nova:
 
-Caixa
+bash
+oc rollout latest dc/sigpd-frontend-tqs -n sigpd-tqs
 
-Overview
+Acompanhe até concluir:
 
-Boards
+bash
+oc rollout status dc/sigpd-frontend-tqs -n sigpd-tqs
 
-Repos
+2. Reexecutar o stage EC TQS e conferir se o valor se mantém
 
-Pipelines
-Pipelines
-Environments
-Releases
-Library
-Task groups
-Deployment groups
-Portal Infra
+bash
+oc get dc sigpd-frontend-tqs -n sigpd-tqs -o jsonpath='{.spec.template.spec.containers[*].resources}{"\n"}'
+Continuou 200m: o valor antigo estava só no DC, e está resolvido.
+Voltou para 30m: a release está regravando. Aí a correção é na origem, no passo 3.
 
-Test Plans
+3. Só se voltar para 30m: achar a origem
 
-Artifacts
-Project settings
-All pipelines
-
-SIGPD
-
-SIGPD-frontend-okd4
-Predefined variables
-Usuario-Azure-DevOps (12)
-Scopes: Release
-SonarQube Variables (1)
-Variáveis com dados do SonarQube
+bash
+oc get templates --all-namespaces | grep angular-caixa-release
+oc get template angular-caixa-release -n <namespace> -o yaml | grep -n -iE -B3 -A3 "cpu|30m"
 
-Scopes: Release
-SONAR_URL
-http://sonar.produtos.caixa
-EGRESS_IP_OKD (88)
-WO0000072264656 - Config Portal Infrafácil NO_PROXY
-Scopes: Release
-ALOCAIP_AMBIENTE
-Aplicacao
-ALOCAIP_AMBIENTE_APL4_DTC
-Aplicacao
-ALOCAIP_AMBIENTE_OCP
-Aplicacao
-ALOCAIP_AMBIENTE_OCP_LOTERIAS_PRD
-Cloud
-ALOCAIP_AMBIENTE_OCP_PRD
-Cloud
-ALOCAIP_AMBIENTE_OKD4
-Aplicacao
-ALOCAIP_AMBIENTE_OKD4_PRD_CTC
-Cloud
-ALOCAIP_AMBIENTE_OPENSHIFT_LOTERIAS_NPRD
-Desenvolvimento
-ALOCAIP_AMBIENTE_OPENSHIFT_LOTERIAS_PRD
-Cloud
-ALOCAIP_AMBIENTE_PRD_CANAIS
-Cloud
-ALOCAIP_AMBIENTE_PRD_DTC
-Cloud
-ALOCAIP_CATEGORIA
-Linux
-ALOCAIP_CATEGORIA_OKD4_PRD_CTC
-Linux
-ALOCAIP_FIM_RANGE_APL4_DTC
-10.212.20.249
-ALOCAIP_FIM_RANGE_OCP
-10.116.223.250
-ALOCAIP_FIM_RANGE_OCP_LOTERIAS_PRD
-10.190.64.200
-ALOCAIP_FIM_RANGE_OCP_PRD
-10.118.121.250
-ALOCAIP_FIM_RANGE_OKD4
-10.116.215.250
-ALOCAIP_FIM_RANGE_OKD4_PRD_CTC
-10.121.103.250
-ALOCAIP_FIM_RANGE_OPENSHIFT_LOTERIAS_NPRD
-10.190.160.254
-ALOCAIP_FIM_RANGE_OPENSHIFT_LOTERIAS_PRD
-10.190.255.253
-ALOCAIP_FIM_RANGE_PRD_CANAIS_CTC
-10.118.97.255
-ALOCAIP_FIM_RANGE_PRD_CANAIS_CTC_OB
-10.118.97.254
-ALOCAIP_FIM_RANGE_PRD_CANAIS_DTC
-10.220.225.255
-ALOCAIP_FIM_RANGE_PRD_DTC
-10.221.101.250
-ALOCAIP_ID
-"C&t@d02"
-ALOCAIP_INICIO_RANGE_APL4_DTC
-10.212.20.201
-ALOCAIP_INICIO_RANGE_OCP
-10.116.223.1
-ALOCAIP_INICIO_RANGE_OCP_LOTERIAS_PRD
-10.190.64.161
-ALOCAIP_INICIO_RANGE_OCP_PRD
-10.118.121.1
-ALOCAIP_INICIO_RANGE_OKD4
-10.116.209.0
-ALOCAIP_INICIO_RANGE_OKD4_PRD_CTC
-10.121.101.1
-ALOCAIP_INICIO_RANGE_OPENSHIFT_LOTERIAS_NPRD
-10.190.160.201
-ALOCAIP_INICIO_RANGE_OPENSHIFT_LOTERIAS_PRD
-10.190.255.241
-ALOCAIP_INICIO_RANGE_PRD_CANAIS_CTC
-10.118.96.100
-ALOCAIP_INICIO_RANGE_PRD_CANAIS_CTC_OB
-10.118.97.100
-ALOCAIP_INICIO_RANGE_PRD_CANAIS_DTC
-10.220.224.100
-ALOCAIP_INICIO_RANGE_PRD_DTC
-10.221.100.100
-ALOCAIP_RED_NUM
-3022
-ALOCAIP_RED_NUM_APL4_DTC
-14666
-ALOCAIP_RED_NUM_OCP
-4995
-ALOCAIP_RED_NUM_OCP_LOTERIAS_PRD
-13616
-ALOCAIP_RED_NUM_OCP_PRD
-6053
-ALOCAIP_RED_NUM_OKD4
-4995
-ALOCAIP_RED_NUM_OKD4_PRD_CTC
-4996
-ALOCAIP_RED_NUM_OPENSHIFT_LOTERIAS_NPRD
-14583
-ALOCAIP_RED_NUM_OPENSHIFT_LOTERIAS_PRD
-14582
-ALOCAIP_RED_NUM_PRD
-4104
-ALOCAIP_RED_NUM_PRD_CANAIS_CTC
-6053
-ALOCAIP_RED_NUM_PRD_CANAIS_DTC
-6055
-ALOCAIP_RED_NUM_PRD_DTC
-5199
-ALOCAIP_SENHA
-********
-ALOCAIP_SITE
-CTC
-ALOCAIP_SITE_APL4_DTC
-DTC
-ALOCAIP_SITE_DTC
-DTC
-ALOCAIP_SITE_OCP
-CTC
-ALOCAIP_SITE_OCP_LOTERIAS_PRD
-CTC
-ALOCAIP_SITE_OCP_PRD
-CTC
-ALOCAIP_SITE_OKD4
-CTC
-ALOCAIP_SITE_OKD4_PRD_CTC
-CTC
-ALOCAIP_SITE_OPENSHIFT_LOTERIAS_NPRD
-CTC
-ALOCAIP_SITE_OPENSHIFT_LOTERIAS_PRD
-CTC
-ALOCAIP_UNIDADE
-CEPTIBR
-ALOCAIP_UNIDADE_APL4_DTC
-CETAD
-ALOCAIP_UNIDADE_OCP
-CEPTI
-ALOCAIP_UNIDADE_OCP_LOTERIAS_PRD
-CETAD
-ALOCAIP_UNIDADE_OCP_PRD
-CETAD
-ALOCAIP_UNIDADE_OKD4
-CEPTI
-ALOCAIP_UNIDADE_OKD4_PRD_CTC
-CETAD
-ALOCAIP_UNIDADE_OPENSHIFT_LOTERIAS_NPRD
-CETAD
-ALOCAIP_UNIDADE_OPENSHIFT_LOTERIAS_PRD
-CETAD
-ALOCAIP_UNIDADE_PRD_CANAIS
-CETAD
-ALOCAIP_UNIDADE_PRD_DTC
-CETAD
-ALOCAIP_VERTICAL
-Desenvolvimento
-ALOCAIP_VERTICAL_APL4_DTC
-"Disaster Recovery"
-ALOCAIP_VERTICAL_OCP
-Desenvolvimento
-ALOCAIP_VERTICAL_OCP_LOTERIAS_PRD
-Cloud
-ALOCAIP_VERTICAL_OCP_PRD
-IBC
-ALOCAIP_VERTICAL_OKD4
-Desenvolvimento
-ALOCAIP_VERTICAL_OKD4_PRD_CTC
-Vertical_Nao_PCN
-ALOCAIP_VERTICAL_OPENSHIFT_LOTERIAS_NPRD
-Cloud
-ALOCAIP_VERTICAL_OPENSHIFT_LOTERIAS_PRD
-Cloud
-ALOCAIP_VERTICAL_PRD_CANAIS
-IBC
-ALOCAIP_VERTICAL_PRD_DTC
-Vertical Nao PCN
-APIALOCAIP
-https://api.alocaip.telecom.caixa
-PASSWORD_CGC
-********
-PORTALIF
-https://infradevops-novoportal-backend-prd.apps.produtos4.caixa
-USER_CGC
-USR_CETADPOR1
-MONITORACAO_LOGS (4)
-REQ000143540550 - Conforme autorizado na req por FLAVIO ALMEIDA GAGLIARDI, removido as variáveis JAVA_OPTS_MONITORING e URL_APM_SERVER, por entrar em conflitos com releases que utilizam o Application Insights
-Scopes: Release
-DIR_LOGS
-/opt/ads-agent/esteira-logs
-GRAYLOG_PASSWORD
-********
-GRAYLOG_USERNAME
-API_CLIENT
-REPOSITORY_LOGS
-https://devops.caixa/projetos/Infraestrutura/_git/esteira-logs
-OKD-REGISTRY-CENTRALIZADO (6)
-Credenciais para o Registry Centralizado - Produtos 4 (OKD)
-Scopes: Release
-OKD_API_REGISTRY
-api.produtos4.caixa:6443
-OKD_REGISTRY
-default-route-openshift-image-registry.apps.produtos4.caixa
-OKD_TOKEN_REGISTRY
-********
-OKD_USER_SERVICE_REGISTRY
-svc-ads-produtos
-ProjetoBuild
-build-images-ads
-TIMEOUT_DEPLOY
-300
-OKD-4-NPRD (12)
-Credenciais para o Cluster OKD4 de NPRD (DES/TQS/HMP)
-Scopes: EC DES,EC TQS,EC HMP
-CI_NAME
-7366CLU-OKD4-NPRD
-KIND_DEPLOY
-deploymentconfig
-OKD_4_API
-api.nprd.caixa:6443
-OKD_4_REGISTRY
-default-route-openshift-image-registry.apps.nprd.caixa
-OKD_4_TOKEN
-********
-OKD_4_URL_SUFFIX
-apps.nprd.caixa
-OKD_4_USER_SERVICE
-ads-sa
-OKD_URL_SUFFIX
-apps.nprd.caixa
-OKD_USER_SERVICE
-ads-sa
-TIMEOUT_DEPLOY
-600
-TOKEN_CRQ
-********
-URL_CRQ
-https://infradevops-novoportal-backend-prd.apps.produtos4.caixa/api.php?acao=devopsCaixacriarMudancaPadrao
-SIGPD-FRONTEND-DES (5)
-Grupo de variáveis de Desenvolvimento
-Scopes: EC DES
-HTTP_SERVICE_API
-https://sigpd-backend.esteiras.des.caixa/sigpd-api/
-VERSION
-$(version.app)
-_ENV.CLI-WEB-GPD
-cli-web-gpd
-_ENV.KEYCLOAK_SSO_API
-https://login.des.caixa/auth
-_ENV.SIGPD_WEB_API
-https://sigpd-backend.esteiras.des.caixa/sigpd-api/
-SIGPD-FRONTEND-TQS (5)
-Grupo de variáveis de TQS
-Scopes: EC TQS
-SIGPD-FRONTEND-HMP (5)
-Grupo de variáveis de HMP
-Scopes: EC HMP
-OKD-4-APL (12)
-Scopes: EC PRD
-SIGPD-FRONTEND-PRD (5)
-Grupo de variáveis de PRD
-Scopes: EC PRD
-|Manage variable groups
-Row 3
+Se não achar o template no cluster, ele deve estar em arquivo: veja o log da task "Criando nova APP". Se for um template compartilhado, não altere o padrão direto, porque isso afeta outros sistemas. Prefira passar 200m por parâmetro só nesta release, se o template permitir.
 
-Showing filters 1 through 2
+Keycloak: abra o grupo SIGPD-FRONTEND-TQS e confira _ENV.KEYCLOAK_SSO_API. A RC-86 subiu com https://login.des.caixa/auth, igual ao grupo de DES. Confirme com o dev se TQS deveria usar https://login.tqs.caixa/auth. Se for trocar, faça antes de reexecutar o stage e aproveite a mesma execução.
 
-
-
+Me manda o resultado do passo 2.
