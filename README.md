@@ -1,104 +1,299 @@
-
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pods -n sigaq-des -w | grep gestao-documental
-sigaq-api-gestao-documental-des-59-deploy   0/1       Completed   0          11d
-sigaq-api-gestao-documental-des-60-deploy   0/1       Completed   0          10d
-sigaq-api-gestao-documental-des-60-tsrtl    1/1       Running     27         3d
-sigaq-api-gestao-documental-des-61-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-62-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-63-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-64-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-65-deploy   0/1       Error       0          1h
-sigaq-api-gestao-documental-des-66-deploy   0/1       Error       0          1h
-sigaq-api-gestao-documental-des-67-deploy   0/1       Error       0          25m
-sigaq-api-gestao-documental-des-68-56zp7    0/1       Running     0          1m
-sigaq-api-gestao-documental-des-68-deploy   1/1       Running     0          1m
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIGAQ-api-gestao-documental
+Search
 
 
-^C
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc logs sigaq-api-gestao-documental-des-68-56zp7 -n sigaq-des
----> Running application ...
-[21/12/2026 12:44:20 WRN] Storing keys in a directory '/opt/app-root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
-[21/12/2026 12:44:20 WRN] No XML encryptor configured. Key {b6226b67-ccf0-4f3c-b1a4-e6f9a8d0658f} may be persisted to storage in unencrypted form.
-[21/12/2026 12:44:20 INF] Próxima atualização diária de unidades agendada para: 22/12/2026 00:00:00
-[21/12/2026 12:44:20 INF] Próxima atualização diária de normas agendada para: 22/12/2026 00:00:00
-[21/12/2026 12:44:20 INF] Próxima atualização diária de feriados agendada para: 22/12/2026 00:00:00
-[21/12/2026 12:44:20 INF] Próxima limpeza de tipologias em rascunho agendada para: 22/12/2026 00:00:00
-[21/12/2026 12:44:20 INF] Now listening on: http://[::]:8080
-[21/12/2026 12:44:20 INF] Application started. Press Ctrl+C to shut down.
-[21/12/2026 12:44:20 INF] Hosting environment: Production
-[21/12/2026 12:44:20 INF] Content root path: /opt/app-root/app
--sh-4.2$ oc describe pod sigaq-api-gestao-documental-des-68-56zp7 -n sigaq-des | tail -30
-E1221 12:46:01.037313   25530 describe.go:612] Unable to construct reference to '&core.Pod{TypeMeta:v1.TypeMeta{Kind:"", APIVersion:""}, ObjectMeta:v1.ObjectMeta{Name:"sigaq-api-gestao-documental-des-68-56zp7", GenerateName:"sigaq-api-gestao-documental-des-68-", Namespace:"sigaq-des", SelfLink:"", UID:"cccc76b5-369e-4a64-a19a-ae3e6d731e2c", ResourceVersion:"2399563887", Generation:0, CreationTimestamp:v1.Time{Time:time.Time{wall:0x0, ext:63933464651, loc:(*time.Location)(0x49403c0)}}, DeletionTimestamp:(*v1.Time)(nil), DeletionGracePeriodSeconds:(*int64)(nil), Labels:map[string]string{"CGC_DES":"7390", "CGC_OPS":"7259", "app":"sigaq-api-gestao-documental-des", "deployment":"sigaq-api-gestao-documental-des-68", "deploymentconfig":"sigaq-api-gestao-documental-des", "name":"sigaq-api-gestao-documental-des"}, Annotations:map[string]string{"k8s.v1.cni.cncf.io/networks-status":"[{\n    \"name\": \"openshift-sdn\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"25.0.41.97\"\n    ],\n    \"default\": true,\n    \"dns\": {}\n}]", "openshift.io/deployment-config.latest-version":"68", "openshift.io/deployment-config.name":"sigaq-api-gestao-documental-des", "openshift.io/deployment.name":"sigaq-api-gestao-documental-des-68", "openshift.io/scc":"anyuid", "k8s.v1.cni.cncf.io/network-status":"[{\n    \"name\": \"openshift-sdn\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"25.0.41.97\"\n    ],\n    \"default\": true,\n    \"dns\": {}\n}]"}, OwnerReferences:[]v1.OwnerReference{v1.OwnerReference{APIVersion:"v1", Kind:"ReplicationController", Name:"sigaq-api-gestao-documental-des-68", UID:"5d26bb04-074d-4e71-8d12-d5cc4301deb8", Controller:(*bool)(0xc42108253a), BlockOwnerDeletion:(*bool)(0xc42108253b)}}, Initializers:(*v1.Initializers)(nil), Finalizers:[]string(nil), ClusterName:""}, Spec:core.PodSpec{Volumes:[]core.Volume{core.Volume{Name:"kube-api-access-tqzm8", VolumeSource:core.VolumeSource{HostPath:(*core.HostPathVolumeSource)(nil), EmptyDir:(*core.EmptyDirVolumeSource)(nil), GCEPersistentDisk:(*core.GCEPersistentDiskVolumeSource)(nil), AWSElasticBlockStore:(*core.AWSElasticBlockStoreVolumeSource)(nil), GitRepo:(*core.GitRepoVolumeSource)(nil), Secret:(*core.SecretVolumeSource)(nil), NFS:(*core.NFSVolumeSource)(nil), ISCSI:(*core.ISCSIVolumeSource)(nil), Glusterfs:(*core.GlusterfsVolumeSource)(nil), PersistentVolumeClaim:(*core.PersistentVolumeClaimVolumeSource)(nil), RBD:(*core.RBDVolumeSource)(nil), Quobyte:(*core.QuobyteVolumeSource)(nil), FlexVolume:(*core.FlexVolumeSource)(nil), Cinder:(*core.CinderVolumeSource)(nil), CephFS:(*core.CephFSVolumeSource)(nil), Flocker:(*core.FlockerVolumeSource)(nil), DownwardAPI:(*core.DownwardAPIVolumeSource)(nil), FC:(*core.FCVolumeSource)(nil), AzureFile:(*core.AzureFileVolumeSource)(nil), ConfigMap:(*core.ConfigMapVolumeSource)(nil), VsphereVolume:(*core.VsphereVirtualDiskVolumeSource)(nil), AzureDisk:(*core.AzureDiskVolumeSource)(nil), PhotonPersistentDisk:(*core.PhotonPersistentDiskVolumeSource)(nil), Projected:(*core.ProjectedVolumeSource)(0xc4219968e0), PortworxVolume:(*core.PortworxVolumeSource)(nil), ScaleIO:(*core.ScaleIOVolumeSource)(nil), StorageOS:(*core.StorageOSVolumeSource)(nil)}}}, InitContainers:[]core.Container(nil), Containers:[]core.Container{core.Container{Name:"sigaq-api-gestao-documental-des", Image:"default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sigaq-api-gestao-documental:0.0.0.71-SNAPSHOT", Command:[]string(nil), Args:[]string(nil), WorkingDir:"", Ports:[]core.ContainerPort{core.ContainerPort{Name:"", HostPort:0, ContainerPort:8080, Protocol:"TCP", HostIP:""}}, EnvFrom:[]core.EnvFromSource(nil), Env:[]core.EnvVar{core.EnvVar{Name:"TZ", Value:"America/Sao_Paulo", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"ALLOWED_HOSTS", Value:"*", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"CODIGO_CONSELHO_ADMINISTRATIVO", Value:"5803", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"CORS_0", Value:"http://localhost", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"CORS_1", Value:"http://localhost:4200", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"CORS_2", Value:"https://sigaq-front-end-des.apps.nprd.caixa/", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_ALLOW_UNTRUSTED_CERTIFICATES", Value:"true", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_CACHE_NAME", Value:"UNIDADES_DOCUMENTAIS", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_DEFAULT_EXPIRATION_MINUTES", Value:"1800", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_ENABLED", Value:"true", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_FERIADOS_CACHE_NAME", Value:"FERIADOS", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_HOST", Value:"rhdg-external-sigaq-datagrid-des.apps.nprd.caixa", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_NORMAS_CACHE_NAME", Value:"NORMAS_VIGENTES", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_PORT", Value:"443", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_SSL", Value:"true", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"DATAGRID_USERNAME", Value:"developer", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"HORA_EXECUCAO_DIARIA", Value:"00:00:00", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"HTTP_PROXY", Value:"http://proxydes.caixa:80", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"HTTPS_PROXY", Value:"http://proxydes.caixa:80", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"JDBC_CONNECTION_PORT", Value:"22100", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"JDBC_CONNECTION_URL", Value:"AGSQLDES100.extra.caixa.gov.br", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"JDBC_DATABASE_NAME", Value:"GAQDB001", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"JDBC_INTEGRATED_SECURITY", Value:"false", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"JDBC_USER_NAME", Value:"SIGAQDB01", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NO_PROXY", Value:".caixa,.nprd.caixa,.des.caixa,.caixa.gov.br,.svc,.cluster.local,localhost,127.0.0.1", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_JOB_DELAY_ENTRE_ERROS", Value:"00:00:30", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_JOB_DELAY_FALHA_CACHE", Value:"00:05:00", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_JOB_DELAY_FALHA_REQUISICAO", Value:"00:00:05", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_JOB_EXPIRATION_CACHE_IN_MINUTES", Value:"10080", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_JOB_HORARIO_EXECUCAO_DIARIA", Value:"00:00:00", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_JOB_HORARIO_MAXIMO_ULTIMA_TENTATIVA", Value:"06:00:00", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_JOB_MAX_TENTATIVAS_POR_PAGINA", Value:"3", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"NORMAS_URL", Value:"https://api.des.caixa:8443/normas/api", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM_ENABLED", Value:"false", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM_IBM_RECORDS", Value:"https://siecm-middleware-des.apps.nprd.caixa/file-plans", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM_LOCAL_GRAVACAO", Value:"PADRAO", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM_MAX_SIZE_BYTES", Value:"20971520", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM_OS", Value:"OS_SIECMTESTE", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM__URLARQUIVOSPEDIDOS", Value:"https://siecm-middleware-des.apps.nprd.caixa/pedidos/arquivos", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM_URL", Value:"https://siecm-middleware-des.apps.nprd.caixa/", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM__URL_METADADOS_DES", Value:"https://siecm-middleware-des.apps.nprd.caixa/v3/modelos/metadados", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIECM__URLRECUPERARDOCUMENTOSMULTIPLOS", Value:"https://siecm-middleware-des.apps.nprd.caixa/documentos-multiplos/recuperar", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIGDA__URL", Value:"https://sigda-api-quarkus-des.apps.nprd.caixa/imagens/v1/dossies/", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIGDA_URL", Value:"https://sigda-api-quarkus-des.apps.nprd.caixa/imagens/v1/dossies/", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIICO_PUB_URL", Value:"https://api.des.caixa:8443/informacoes-corporativas-publicas", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SIICO_URL", Value:"https://api.des.caixa:8443/informacoes-corporativas-privadas", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SSL_CERT_DIR", Value:"/opt/app-root/truststore:/opt/app-root/app/Certificados:/etc/pki/tls/certs", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SSO_CLIENTID", Value:"cli-ser-gdd2", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SSO_GRANT_TYPE", Value:"client_credentials", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SSO_TOKENURI", Value:"https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SWAGGER_CONTACT_EMAIL", Value:"gelos08@caixa.gov.br", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SWAGGER_CONTACT_NAME", Value:"GELOS08", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SWAGGER_CONTACT_URL", Value:"https://devops.caixa/projetos/Caixa/_git/SIGAQ-api-gestao-documental", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SWAGGER_DESCRIPTION", Value:"API de projeto da CD011- Gestão Documental", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SWAGGER_ENABLED", Value:"true", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SWAGGER_TITLE", Value:"API SIGAQ - DES", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"SWAGGER_VERSION", Value:"v1", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TIMEOUTCONFIG__TIMEOUTDOCUMENTOMILISSEGUNDOS", Value:"30000", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TIMEOUT_DOCUMENTOS", Value:"3000", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TIMEOUT_DOCUMENTOS_SIGDA", Value:"30000", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_ALG", Value:"RS256", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AUDS_0", Value:"cli-mob-nbc", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AUDS_1", Value:"cli-mob-nbm", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AUDS_2", Value:"cli-ser-gdd2", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AUDS_3", Value:"cli-web-gaq", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AZP_0", Value:"cli-mob-nbc", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AZP_1", Value:"cli-mob-nbm", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AZP_2", Value:"cli-ser-gdd2", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_AZP_3", Value:"cli-web-gaq", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_E", Value:"AQAB", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_ISSUERS_0", Value:"https://loginxdes.caixa.gov.br/auth/realms/r_inter_siper", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_ISSUERS_1", Value:"https://logindes.caixa.gov.br/auth/realms/internet", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_ISSUERS_2", Value:"https://login.des.caixa/auth/realms/intranet", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_KTY", Value:"RSA", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_USE", Value:"SIG", ValueFrom:(*core.EnvVarSource)(nil)}, core.EnvVar{Name:"TKN_KEYSIPER_KID", Value:"", ValueFrom:(*core.EnvVarSource)(0xc4219965c0)}, core.EnvVar{Name:"TKN_KEYSIPER_N", Value:"", ValueFrom:(*core.EnvVarSource)(0xc4219965e0)}, core.EnvVar{Name:"SIICO_PUB_APIKEY", Value:"", ValueFrom:(*core.EnvVarSource)(0xc421996600)}, core.EnvVar{Name:"SSO__SECRET_GDD2", Value:"", ValueFrom:(*core.EnvVarSource)(0xc421996620)}, core.EnvVar{Name:"TKN_KEYCAIXATEM_KID", Value:"", ValueFrom:(*core.EnvVarSource)(0xc421996640)}, core.EnvVar{Name:"TKN_KEYSERVICO_KID", Value:"", ValueFrom:(*core.EnvVarSource)(0xc421996660)}, core.EnvVar{Name:"TKN_KEYSERVICO_N", Value:"", ValueFrom:(*core.EnvVarSource)(0xc421996680)}, core.EnvVar{Name:"DATAGRID_PASSWORD", Value:"", ValueFrom:(*core.EnvVarSource)(0xc4219966a0)}, core.EnvVar{Name:"JDBC_USER_SECRET", Value:"", ValueFrom:(*core.EnvVarSource)(0xc4219966c0)}, core.EnvVar{Name:"NORMAS_APIKEY", Value:"", ValueFrom:(*core.EnvVarSource)(0xc4219966e0)}, core.EnvVar{Name:"SIICO_APIKEY", Value:"", ValueFrom:(*core.EnvVarSource)(0xc421996700)}, core.EnvVar{Name:"TKN_KEYCAIXATEM_N", Value:"", ValueFrom:(*core.EnvVarSource)(0xc421996720)}}, Resources:core.ResourceRequirements{Limits:core.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:500, scale:-3}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:"500m", Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:268435456, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:"", Format:"BinarySI"}}, Requests:core.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:200, scale:-3}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:"200m", Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:268435456, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:"", Format:"BinarySI"}}}, VolumeMounts:[]core.VolumeMount{core.VolumeMount{Name:"kube-api-access-tqzm8", ReadOnly:true, MountPath:"/var/run/secrets/kubernetes.io/serviceaccount", SubPath:"", MountPropagation:(*core.MountPropagationMode)(nil)}}, VolumeDevices:[]core.VolumeDevice(nil), LivenessProbe:(*core.Probe)(0xc4219948a0), ReadinessProbe:(*core.Probe)(0xc4219948d0), Lifecycle:(*core.Lifecycle)(nil), TerminationMessagePath:"/dev/termination-log", TerminationMessagePolicy:"File", ImagePullPolicy:"Always", SecurityContext:(*core.SecurityContext)(0xc4216982c0), Stdin:false, StdinOnce:false, TTY:false}}, RestartPolicy:"Always", TerminationGracePeriodSeconds:(*int64)(0xc421083fa8), ActiveDeadlineSeconds:(*int64)(nil), DNSPolicy:"ClusterFirst", NodeSelector:map[string]string(nil), ServiceAccountName:"default", AutomountServiceAccountToken:(*bool)(nil), NodeName:"ceadecldlx085.nprd.caixa", SecurityContext:(*core.PodSecurityContext)(0xc421253d50), ImagePullSecrets:[]core.LocalObjectReference{core.LocalObjectReference{Name:"registry-secret"}}, Hostname:"", Subdomain:"", Affinity:(*core.Affinity)(nil), SchedulerName:"default-scheduler", Tolerations:[]core.Toleration{core.Toleration{Key:"node.kubernetes.io/not-ready", Operator:"Exists", Value:"", Effect:"NoExecute", TolerationSeconds:(*int64)(0xc42159e060)}, core.Toleration{Key:"node.kubernetes.io/unreachable", Operator:"Exists", Value:"", Effect:"NoExecute", TolerationSeconds:(*int64)(0xc42159e080)}, core.Toleration{Key:"node.kubernetes.io/memory-pressure", Operator:"Exists", Value:"", Effect:"NoSchedule", TolerationSeconds:(*int64)(nil)}}, HostAliases:[]core.HostAlias(nil), PriorityClassName:"", Priority:(*int32)(0xc42159e0a8), DNSConfig:(*core.PodDNSConfig)(nil), ReadinessGates:[]core.PodReadinessGate(nil)}, Status:core.PodStatus{Phase:"Running", Conditions:[]core.PodCondition{core.PodCondition{Type:"Initialized", Status:"True", LastProbeTime:v1.Time{Time:time.Time{wall:0x0, ext:0, loc:(*time.Location)(nil)}}, LastTransitionTime:v1.Time{Time:time.Time{wall:0x0, ext:63933464651, loc:(*time.Location)(0x49403c0)}}, Reason:"", Message:""}, core.PodCondition{Type:"Ready", Status:"False", LastProbeTime:v1.Time{Time:time.Time{wall:0x0, ext:0, loc:(*time.Location)(nil)}}, LastTransitionTime:v1.Time{Time:time.Time{wall:0x0, ext:63933464651, loc:(*time.Location)(0x49403c0)}}, Reason:"ContainersNotReady", Message:"containers with unready status: [sigaq-api-gestao-documental-des]"}, core.PodCondition{Type:"ContainersReady", Status:"False", LastProbeTime:v1.Time{Time:time.Time{wall:0x0, ext:0, loc:(*time.Location)(nil)}}, LastTransitionTime:v1.Time{Time:time.Time{wall:0x0, ext:63933464651, loc:(*time.Location)(0x49403c0)}}, Reason:"ContainersNotReady", Message:"containers with unready status: [sigaq-api-gestao-documental-des]"}, core.PodCondition{Type:"PodScheduled", Status:"True", LastProbeTime:v1.Time{Time:time.Time{wall:0x0, ext:0, loc:(*time.Location)(nil)}}, LastTransitionTime:v1.Time{Time:time.Time{wall:0x0, ext:63933464651, loc:(*time.Location)(0x49403c0)}}, Reason:"", Message:""}}, Message:"", Reason:"", NominatedNodeName:"", HostIP:"10.116.208.105", PodIP:"25.0.41.97", StartTime:(*v1.Time)(0xc421996860), QOSClass:"Burstable", InitContainerStatuses:[]core.ContainerStatus(nil), ContainerStatuses:[]core.ContainerStatus{core.ContainerStatus{Name:"sigaq-api-gestao-documental-des", State:core.ContainerState{Waiting:(*core.ContainerStateWaiting)(nil), Running:(*core.ContainerStateRunning)(0xc4219968a0), Terminated:(*core.ContainerStateTerminated)(nil)}, LastTerminationState:core.ContainerState{Waiting:(*core.ContainerStateWaiting)(nil), Running:(*core.ContainerStateRunning)(nil), Terminated:(*core.ContainerStateTerminated)(nil)}, Ready:false, RestartCount:0, Image:"default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sigaq-api-gestao-documental:0.0.0.71-SNAPSHOT", ImageID:"default-route-openshift-image-registry.apps.produtos4.caixa/build-images-ads/sigaq-api-gestao-documental@sha256:3b585dca4f3069b2d6faaaa713963625b3e0656b56d0b54d22f12232701595a4", ContainerID:"cri-o://97c2b1a4b2732c6ab922d1fe3f242ba08620ed956d95a03ca24e24adef790e72"}}}}': selfLink was empty, can't make reference
-      TKN_KTY:                                       RSA
-      TKN_USE:                                       SIG
-      TKN_KEYSIPER_KID:                              <set to the key 'TKN_KEYSIPER_KID' in secret 'sigaq-api-gestao-documental-des'>     Optional: false
-      TKN_KEYSIPER_N:                                <set to the key 'TKN_KEYSIPER_N' in secret 'sigaq-api-gestao-documental-des'>       Optional: false
-      SIICO_PUB_APIKEY:                              <set to the key 'SIICO_PUB_APIKEY' in secret 'sigaq-api-gestao-documental-des'>     Optional: false
-      SSO__SECRET_GDD2:                              <set to the key 'SSO__SECRET_GDD2' in secret 'sigaq-api-gestao-documental-des'>     Optional: false
-      TKN_KEYCAIXATEM_KID:                           <set to the key 'TKN_KEYCAIXATEM_KID' in secret 'sigaq-api-gestao-documental-des'>  Optional: false
-      TKN_KEYSERVICO_KID:                            <set to the key 'TKN_KEYSERVICO_KID' in secret 'sigaq-api-gestao-documental-des'>   Optional: false
-      TKN_KEYSERVICO_N:                              <set to the key 'TKN_KEYSERVICO_N' in secret 'sigaq-api-gestao-documental-des'>     Optional: false
-      DATAGRID_PASSWORD:                             <set to the key 'DATAGRID_PASSWORD' in secret 'sigaq-api-gestao-documental-des'>    Optional: false
-      JDBC_USER_SECRET:                              <set to the key 'JDBC_USER_SECRET' in secret 'sigaq-api-gestao-documental-des'>     Optional: false
-      NORMAS_APIKEY:                                 <set to the key 'NORMAS_APIKEY' in secret 'sigaq-api-gestao-documental-des'>        Optional: false
-      SIICO_APIKEY:                                  <set to the key 'SIICO_APIKEY' in secret 'sigaq-api-gestao-documental-des'>         Optional: false
-      TKN_KEYCAIXATEM_N:                             <set to the key 'TKN_KEYCAIXATEM_N' in secret 'sigaq-api-gestao-documental-des'>    Optional: false
-    Mounts:
-      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-tqzm8 (ro)
-Conditions:
-  Type              Status
-  Initialized       True
-  Ready             False
-  ContainersReady   False
-  PodScheduled      True
-Volumes:
-  kube-api-access-tqzm8:
-  <unknown>
-QoS Class:       Burstable
-Node-Selectors:  <none>
-Tolerations:     node.kubernetes.io/memory-pressure:NoSchedule
-                 node.kubernetes.io/not-ready:NoExecute for 300s
-                 node.kubernetes.io/unreachable:NoExecute for 300s
--sh-4.2$
--sh-4.2$
--sh-4.2$ oc get pods -n sigaq-des -w | grep gestao-documental
-sigaq-api-gestao-documental-des-59-deploy   0/1       Completed   0          11d
-sigaq-api-gestao-documental-des-60-deploy   0/1       Completed   0          10d
-sigaq-api-gestao-documental-des-60-tsrtl    1/1       Running     27         3d
-sigaq-api-gestao-documental-des-61-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-62-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-63-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-64-deploy   0/1       Error       0          5d
-sigaq-api-gestao-documental-des-65-deploy   0/1       Error       0          1h
-sigaq-api-gestao-documental-des-66-deploy   0/1       Error       0          1h
-sigaq-api-gestao-documental-des-67-deploy   0/1       Error       0          26m
-sigaq-api-gestao-documental-des-68-56zp7    0/1       Running     0          1m
-sigaq-api-gestao-documental-des-68-deploy   1/1       Running     0          1m
-sigaq-api-gestao-documental-des-68-56zp7   1/1       Running   0         2m
-sigaq-api-gestao-documental-des-60-tsrtl   1/1       Terminating   27        3d
-sigaq-api-gestao-documental-des-60-tsrtl   0/1       Terminating   27        3d
-sigaq-api-gestao-documental-des-60-tsrtl   0/1       Terminating   27        3d
-sigaq-api-gestao-documental-des-60-tsrtl   0/1       Terminating   27        3d
-sigaq-api-gestao-documental-des-68-deploy   0/1       Completed   0         2m
-sigaq-api-gestao-documental-des-68-deploy   0/1       Completed   0         2m
-sigaq-api-gestao-documental-des-59-deploy   0/1       Terminating   0         11d
-sigaq-api-gestao-documental-des-59-deploy   0/1       Terminating   0         11d
-sigaq-api-gestao-documental-des-61-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-61-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-60-deploy   0/1       Terminating   0         10d
-sigaq-api-gestao-documental-des-60-deploy   0/1       Terminating   0         10d
-sigaq-api-gestao-documental-des-63-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-62-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-63-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-62-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-64-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-64-deploy   0/1       Terminating   0         5d
-sigaq-api-gestao-documental-des-65-deploy   0/1       Terminating   0         1h
-sigaq-api-gestao-documental-des-66-deploy   0/1       Terminating   0         1h
-sigaq-api-gestao-documental-des-65-deploy   0/1       Terminating   0         1h
-sigaq-api-gestao-documental-des-66-deploy   0/1       Terminating   0         1h
+Caixa
 
+Overview
+
+Boards
+
+Repos
+
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
+
+Test Plans
+
+Artifacts
+Project settings
+All pipelines
+
+SIGAQ
+
+SIGAQ-api-gestao-documental
+Predefined variables
+SonarQube Variables (1)
+Variáveis com dados do SonarQube
+Scopes: Release
+Usuario-Azure-DevOps (12)
+Scopes: Release
+EGRESS_IP_OKD (88)
+WO0000072264656 - Config Portal Infrafácil NO_PROXY
+Scopes: Release
+MONITORACAO_LOGS (4)
+REQ000143540550 - Conforme autorizado na req por FLAVIO ALMEIDA GAGLIARDI, removido as variáveis JAVA_OPTS_MONITORING e URL_APM_SERVER, por entrar em conflitos com releases que utilizam o Application Insights
+Scopes: Release
+OKD-REGISTRY-CENTRALIZADO (6)
+Credenciais para o Registry Centralizado - Produtos 4 (OKD)
+Scopes: Release
+SIGAQ-API-GESTAO-DOCUMENTAL-DES (99)
+Grupo de variáveis de SIGAQ-API-GESTAO-DOCUMENTAL-DES
+
+Scopes: EC DES
+DATAGRID_PASSWORD
+********
+INIT
+Criado via api
+JDBC_USER_SECRET
+********
+KEYSIPER_KID
+********
+NORMAS_APIKEY
+********
+SIICO_APIKEY
+********
+SSO_CLIENT_SECRET_GDD2
+********
+TKN_KEYCAIXATEM_KID
+********
+TKN_KEYCAIXATEM_N
+********
+TKN_KEYSERVICO_KID
+********
+TKN_KEYSERVICO_N
+********
+TKN_KEYSIPER_N
+********
+TKN_KYSIPER_KID
+********
+_ENV.ALLOWED_HOSTS
+*
+_ENV.CODIGO_CONSELHO_ADMINISTRATIVO
+5803
+_ENV.CORS_0
+http://localhost
+_ENV.CORS_1
+http://localhost:4200
+_ENV.CORS_2
+https://sigaq-front-end-des.apps.nprd.caixa/
+_ENV.DATAGRID_ALLOW_UNTRUSTED_CERTIFICATES
+true
+_ENV.DATAGRID_CACHE_NAME
+UNIDADES_DOCUMENTAIS
+_ENV.DATAGRID_DEFAULT_EXPIRATION_MINUTES
+1800
+_ENV.DATAGRID_ENABLED
+true
+_ENV.DATAGRID_FERIADOS_CACHE_NAME
+FERIADOS
+_ENV.DATAGRID_HOST
+rhdg-external-sigaq-datagrid-des.apps.nprd.caixa
+_ENV.DATAGRID_NORMAS_CACHE_NAME
+NORMAS_VIGENTES
+_ENV.DATAGRID_PORT
+443
+_ENV.DATAGRID_SSL
+true
+_ENV.DATAGRID_USERNAME
+developer
+_ENV.HORA_EXECUCAO_DIARIA
+00:00:00
+_ENV.HTTPS_PROXY
+http://proxydes.caixa:80
+_ENV.HTTP_PROXY
+http://proxydes.caixa:80
+_ENV.JDBC_CONNECTION_PORT
+22100
+_ENV.JDBC_CONNECTION_URL
+AGSQLDES100.extra.caixa.gov.br
+_ENV.JDBC_DATABASE_NAME
+GAQDB001
+_ENV.JDBC_INTEGRATED_SECURITY
+false
+_ENV.JDBC_USER_NAME
+SIGAQDB01
+_ENV.NORMAS_JOB_DELAY_ENTRE_ERROS
+00:00:30
+_ENV.NORMAS_JOB_DELAY_FALHA_CACHE
+00:05:00
+_ENV.NORMAS_JOB_DELAY_FALHA_REQUISICAO
+00:00:05
+_ENV.NORMAS_JOB_EXPIRATION_CACHE_IN_MINUTES
+10080
+_ENV.NORMAS_JOB_HORARIO_EXECUCAO_DIARIA
+00:00:00
+_ENV.NORMAS_JOB_HORARIO_MAXIMO_ULTIMA_TENTATIVA
+06:00:00
+_ENV.NORMAS_JOB_MAX_TENTATIVAS_POR_PAGINA
+3
+_ENV.NORMAS_URL
+https://api.des.caixa:8443/normas/api
+_ENV.NO_PROXY
+.caixa,.nprd.caixa,.des.caixa,.caixa.gov.br,.svc,.cluster.local,localhost,127.0.0.1
+_ENV.SIECM_ENABLED
+false
+_ENV.SIECM_IBM_RECORDS
+https://siecm-middleware-des.apps.nprd.caixa/file-plans
+_ENV.SIECM_LOCAL_GRAVACAO
+PADRAO
+_ENV.SIECM_MAX_SIZE_BYTES
+20971520
+_ENV.SIECM_OS
+OS_SIECMTESTE
+_ENV.SIECM_URL
+https://siecm-middleware-des.apps.nprd.caixa/
+_ENV.SIECM__URL_METADADOS_DES
+https://siecm-middleware-des.apps.nprd.caixa/v3/modelos/metadados
+_ENV.SIECM__UrlArquivosPedidos
+https://siecm-middleware-des.apps.nprd.caixa/pedidos/arquivos
+_ENV.SIECM__UrlRecuperarDocumentosMultiplos
+https://siecm-middleware-des.apps.nprd.caixa/documentos-multiplos/recuperar
+_ENV.SIGDA_URL
+https://sigda-api-quarkus-des.apps.nprd.caixa/imagens/v1/dossies/
+_ENV.SIGDA__URL
+https://sigda-api-quarkus-des.apps.nprd.caixa/imagens/v1/dossies/
+_ENV.SIICO_PUB_URL
+https://api.des.caixa:8443/informacoes-corporativas-publicas
+_ENV.SIICO_URL
+https://api.des.caixa:8443/informacoes-corporativas-privadas
+_ENV.SSL_CERT_DIR
+/opt/app-root/truststore:/opt/app-root/app/Certificados:/etc/pki/tls/certs
+_ENV.SSO_CLIENTID
+cli-ser-gdd2
+_ENV.SSO_GRANT_TYPE
+client_credentials
+_ENV.SSO_TOKENURI
+https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token
+_ENV.SWAGGER_CONTACT_EMAIL
+gelos08@caixa.gov.br
+_ENV.SWAGGER_CONTACT_NAME
+GELOS08
+_ENV.SWAGGER_CONTACT_URL
+https://devops.caixa/projetos/Caixa/_git/SIGAQ-api-gestao-documental
+_ENV.SWAGGER_DESCRIPTION
+"API de projeto da CD011- Gestão Documental"
+_ENV.SWAGGER_ENABLED
+true
+_ENV.SWAGGER_TITLE
+"API SIGAQ - DES"
+_ENV.SWAGGER_VERSION
+"v1"
+_ENV.TIMEOUT_DOCUMENTOS
+3000
+_ENV.TIMEOUT_DOCUMENTOS_SIGDA
+30000
+_ENV.TKN_ALG
+RS256
+_ENV.TKN_AUDS_0
+cli-mob-nbc
+_ENV.TKN_AUDS_1
+cli-mob-nbm
+_ENV.TKN_AUDS_2
+cli-ser-gdd2
+_ENV.TKN_AUDS_3
+cli-web-gaq
+_ENV.TKN_AZP_0
+cli-mob-nbc
+_ENV.TKN_AZP_1
+cli-mob-nbm
+_ENV.TKN_AZP_2
+cli-ser-gdd2
+_ENV.TKN_AZP_3
+cli-web-gaq
+_ENV.TKN_E
+AQAB
+_ENV.TKN_ISSUERS_0
+https://loginxdes.caixa.gov.br/auth/realms/r_inter_siper
+_ENV.TKN_ISSUERS_1
+https://logindes.caixa.gov.br/auth/realms/internet
+_ENV.TKN_ISSUERS_2
+https://login.des.caixa/auth/realms/intranet
+_ENV.TKN_KTY
+RSA
+_ENV.TKN_USE
+SIG
+_ENV.TimeoutConfig__TimeoutDocumentoMilissegundos
+30000
+_SECRET.DATAGRID_PASSWORD
+#{DATAGRID_PASSWORD}#
+_SECRET.JDBC_USER_SECRET
+#{JDBC_USER_SECRET}#
+_SECRET.NORMAS_APIKEY
+#{NORMAS_APIKEY}#
+_SECRET.SIICO_APIKEY
+#{SIICO_APIKEY}#
+_SECRET.SIICO_PUB_APIKEY
+#{SIICO_APIKEY}#
+_SECRET.SSO__SECRET_GDD2
+#{SSO_CLIENT_SECRET_GDD2}#
+_SECRET.TKN_KEYCAIXATEM_KID
+#{TKN_KEYCAIXATEM_KID}#
+_SECRET.TKN_KEYCAIXATEM_N
+#{TKN_KEYCAIXATEM_N}#
+_SECRET.TKN_KEYSERVICO_KID
+#{TKN_KEYSERVICO_KID}#
+_SECRET.TKN_KEYSERVICO_N
+#{TKN_KEYSERVICO_N}#
+_SECRET.TKN_KEYSIPER_KID
+#{KEYSIPER_KID}#
+_SECRET.TKN_KEYSIPER_N
+#{TKN_KEYSIPER_N}#
+ADAPTER_VARIABLES (9)
+Variáveis disponíveis para todas os projetos do tipo ADAPTER.
+
+Scopes: EC DES,EC TQS,EC HMP
+OKD-4-NPRD (11)
+Credenciais para o Cluster OKD4 de NPRD (DES/TQS/HMP)
+Scopes: EC DES,EC TQS,EC HMP
+SIGAQ-API-GESTAO-DOCUMENTAL-TQS (90)
+Grupo de variáveis de SIGAQ-API-GESTAO-DOCUMENTAL-TQS
+Scopes: EC TQS
+SIGAQ-API-GESTAO-DOCUMENTAL-HMP (1)
+Grupo de variáveis de SIGAQ-API-GESTAO-DOCUMENTAL-HMP
+Scopes: EC HMP
+OKD-APL (7)
+Credenciais para o Cluster OKD de Produção (PRD).
+Scopes: EC PRD
+SIGAQ-API-GESTAO-DOCUMENTAL-PRD (1)
+Grupo de variáveis de SIGAQ-API-GESTAO-DOCUMENTAL-PRD
+Scopes: EC PRD
+|Manage variable groups
+Row 4
+
+Showing 26 deployments
+
+Row 2
+
+Showing 26 deployments
+
+Showing 26 deployments
+
+Showing 26 deployments
+
+Showing 26 deployments
+
+Showing filters 1 through 2
+
+
+
+
+
+
+estou rodoando umnovo deploy pela esterias
