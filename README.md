@@ -11,4 +11,11 @@ Na análise do log identificamos o seguinte erro, que se repete em todas as inic
 
 Causa: o sisaq-web utiliza autenticação KEYCLOAK (web.xml) com o security-domain "sisaqSecurityDomain" (jboss-web.xml). Esse domain não está mapeado para o Elytron (application-security-domain nos subsystems undertow e ejb3) no standalone-full-ha.xml. Por isso o JBoss tenta usar a camada de segurança legada, que não é suportada pelo adapter Keycloak instalado no servidor, e o deploy falha.
 
-Recomendamos que a equipe de desenvolvimento avalie o
+Recomendamos que a equipe de desenvolvimento avalie o mapeamento do "sisaqSecurityDomain" para o Elytron na configuração da aplicação, observando que, com o Elytron, os perfis de acesso passam a ser obtidos do token do Keycloak. Caso seja necessário apoio da Esteira DevOps na configuração, solicitamos a abertura de nova demanda específica.
+
+Diante do atendimento da solicitação, esta W.O. será encerrada.
+
+Atenciosamente,
+Jessé Batista
+Analista
+CTIS / CESTI Esteira DEVOPS DES TQS NPRD
