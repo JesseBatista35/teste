@@ -1,38 +1,430 @@
-Corrigir no DC e subir
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc rollout cancel dc/sigpd-frontend-tqs -n sigpd-tqs
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc set resources dc/sigpd-frontend-tqs -n sigpd-tqs -c sigpd-frontend-tqs \
+>   --requests=cpu=200m,memory=512Mi --limits=cpu=500m,memory=1Gi
+deploymentconfig.apps.openshift.io/sigpd-frontend-tqs resource requirements updated
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ -sh-4.2$
+-sh: -sh-4.2$: comando não encontrado
+-sh-4.2$ -sh-4.2$
+-sh: -sh-4.2$: comando não encontrado
+-sh-4.2$ -sh-4.2$ oc get rc sigpd-frontend-tqs-86 -n sigpd-tqs -o jsonpath='{.status.conditions[*].message}{"\n"}'
+-sh: -sh-4.2$: comando não encontrado
+-sh-4.2$ pods "sigpd-frontend-tqs-86-9rrsr" is forbidden: minimum cpu usage per Container is 200m, but request is 30m
+-sh: pods: comando não encontrado
+-sh-4.2$ -sh-4.2$
+-sh: -sh-4.2$: comando não encontrado
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get rc -n sigpd-tqs | grep sigpd-frontend-tqs
+sigpd-frontend-tqs-77             0         0         0         27d
+sigpd-frontend-tqs-78             1         1         1         7d4h
+sigpd-frontend-tqs-86             0         0         0         9m26s
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get rc -n sigpd-tqs | grep sigpd-frontend-tqs
+sigpd-frontend-tqs-77             0         0         0         27d
+sigpd-frontend-tqs-78             1         1         1         7d4h
+sigpd-frontend-tqs-86             0         0         0         9m29s
+-sh-4.2$ oc rollout latest dc/sigpd-frontend-tqs -n sigpd-tqs
+deploymentconfig.apps.openshift.io/sigpd-frontend-tqs rolled out
+-sh-4.2$
+-sh-4.2$
+-sh-4.2$ oc get rc -n sigpd-tqs | grep sigpd-frontend-tqs
+sigpd-frontend-tqs-77             0         0         0         27d
+sigpd-frontend-tqs-78             1         1         1         7d4h
+sigpd-frontend-tqs-86             0         0         0         9m43s
+sigpd-frontend-tqs-87             0         0         0         3s
+-sh-4.2$ oc get rc -n sigpd-tqs | grep sigpd-frontend-tqs
+sigpd-frontend-tqs-77             0         0         0         27d
+sigpd-frontend-tqs-78             1         1         1         7d4h
+sigpd-frontend-tqs-86             0         0         0         9m51s
+sigpd-frontend-tqs-87             1         1         0         11s
+-sh-4.2$
 
-bash
-oc rollout cancel dc/sigpd-frontend-tqs -n sigpd-tqs
 
-oc set resources dc/sigpd-frontend-tqs -n sigpd-tqs -c sigpd-frontend-tqs \
-  --requests=cpu=200m,memory=512Mi --limits=cpu=500m,memory=1Gi
 
-oc get rc -n sigpd-tqs | grep sigpd-frontend-tqs
+OKD
 
-Se não surgir uma RC nova:
 
-bash
-oc rollout latest dc/sigpd-frontend-tqs -n sigpd-tqs
+Jesse Mouta Pereira Batista
 
-Acompanhe até concluir:
+Administrator
+Home
+Operators
+Workloads
+Pods
+Deployments
+DeploymentConfigs
+StatefulSets
+Secrets
+ConfigMaps
+CronJobs
+Jobs
+DaemonSets
+ReplicaSets
+ReplicationControllers
+HorizontalPodAutoscalers
+PodDisruptionBudgets
+Networking
+Storage
+Builds
+Observe
+Compute
+User Management
+Administration
 
-bash
-oc rollout status dc/sigpd-frontend-tqs -n sigpd-tqs
+Project: sigpd-tqs
+DeploymentConfigs
+DeploymentConfig details
+DeploymentConfig
+DC
+sigpd-frontend-tqs
 
-2. Reexecutar o stage EC TQS e conferir se o valor se mantém
+Actions
+Details
+YAML
+ReplicationControllers
+Pods
+Environment
+Events
 
-bash
-oc get dc sigpd-frontend-tqs -n sigpd-tqs -o jsonpath='{.spec.template.spec.containers[*].resources}{"\n"}'
-Continuou 200m: o valor antigo estava só no DC, e está resolvido.
-Voltou para 30m: a release está regravando. Aí a correção é na origem, no passo 3.
+Filter
 
-3. Só se voltar para 30m: achar a origem
+Name
+Search by name...
+/
 
-bash
-oc get templates --all-namespaces | grep angular-caixa-release
-oc get template angular-caixa-release -n <namespace> -o yaml | grep -n -iE -B3 -A3 "cpu|30m"
+Name
 
-Se não achar o template no cluster, ele deve estar em arquivo: veja o log da task "Criando nova APP". Se for um template compartilhado, não altere o padrão direto, porque isso afeta outros sistemas. Prefira passar 200m por parâmetro só nesta release, se o template permitir.
+Status
 
-Keycloak: abra o grupo SIGPD-FRONTEND-TQS e confira _ENV.KEYCLOAK_SSO_API. A RC-86 subiu com https://login.des.caixa/auth, igual ao grupo de DES. Confirme com o dev se TQS deveria usar https://login.tqs.caixa/auth. Se for trocar, faça antes de reexecutar o stage e aproveite a mesma execução.
+Ready
 
-Me manda o resultado do passo 2.
+Restarts
+
+Owner
+
+Memory
+
+CPU
+
+Created
+Pod
+P
+sigpd-frontend-tqs-88-dn42z
+Running
+2/2	0	
+ReplicationController
+RC
+sigpd-frontend-tqs-88
+30,6 MiB	-	
+21 de dez. de 2026, 18:05
+
+
+
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIGPD-frontend-okd4
+/
+SIGPD-frontend-3.8.0.13(6)
+Search
+
+
+Caixa
+
+Overview
+
+Boards
+
+Repos
+
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
+
+Test Plans
+
+Artifacts
+Project settings
+SIGPD-frontend-okd4
+
+SIGPD-frontend-3.8.0.13(6)
+
+
+EC TQS
+
+Succeeded
+
+
+Pipeline
+
+Tasks
+
+Variables
+
+Logs
+
+Tests
+Agent job
+Started: 21/12/2026, 18:04:52
+Pool:
+Release-Linux-OKD4
+·
+Agent: azp-ads-agent-release-5cd876f98-6b57q
+
+1m 30s
+
+Initialize job
+·
+succeeded
+<1s
+
+Download Artifacts
+·
+succeeded
+1 warning
+<1s
+
+Valida Variáveis Obrigatórias
+·
+succeeded
+<1s
+
+Recuperando URL Pacote Nexus
+·
+succeeded
+1s
+
+Recupera Pacote
+·
+succeeded
+<1s
+
+Recuperando nome do repositório
+·
+succeeded
+1s
+
+Convertendo Minúsculo e Definindo nome do Projeto/Repositório
+·
+succeeded
+<1s
+
+Corrigindo Codificação Arquivos dos2unix
+·
+succeeded
+<1s
+
+Alterando Valores placeholders nos arquivos de config
+·
+succeeded
+<1s
+
+Git clone https://devops.caixa/projetos/Infraestrutura/_git/esteira-logs
+·
+succeeded
+<1s
+
+Cria Streams Graylog
+·
+succeeded
+2s
+
+Recupera VEC
+·
+succeeded
+1s
+
+VEC - Aferição
+·
+succeeded
+<1s
+
+Login OpenShift
+·
+succeeded
+<1s
+
+Exportando Variáveis de Ambiente "_ENV."
+·
+succeeded
+<1s
+
+Criando novo Projeto
+·
+succeeded
+<1s
+
+Adicionando ISTIO_INJECTION
+·
+skipped
+
+
+Criando nova APP
+·
+succeeded
+<1s
+
+Atualizando Variáveis de Ambiente
+·
+succeeded
+<1s
+
+Criando Rota Customizada
+·
+succeeded
+<1s
+
+Criando Rota Customizada apl4seguro.caixa
+·
+skipped
+
+
+Aplicando Service Mesh
+·
+skipped
+
+
+Excluindo ConfigMap nginx-conf.d
+·
+succeeded
+<1s
+
+Criando o ConfigMap nginx-conf.d
+·
+succeeded
+
+<1s
+
+Configurando o ConfigMap nginx-conf.d
+·
+succeeded
+<1s
+
+Excluindo ConfigMap nginx-conf.d
+·
+succeeded
+<1s
+
+Criando o ConfigMap nginx-conf.d
+·
+succeeded
+<1s
+
+Configurando o ConfigMap nginx-conf.d
+·
+succeeded
+<1s
+
+Executando Tag na Imagem do ambiente de build OKD3, OKD4 e OCP
+·
+succeeded
+22s
+
+Concedendo Acesso OKD
+·
+succeeded
+<1s
+
+Verificando IP de Saída
+·
+succeeded
+<1s
+
+Configurando IP de Saída - deployment
+·
+skipped
+
+
+Configurando IP de Saída - deploymentconfig
+·
+succeeded
+<1s
+
+Cadastrando no Portal IIF
+·
+succeeded
+<1s
+
+Verificando Status do Deployment
+·
+succeeded
+47s
+
+Logs da Aplicação
+·
+succeeded
+<1s
+
+Resumo da Release
+·
+succeeded
+<1s
+
+Coletando dados da imagem
+·
+succeeded
+4s
+
+Atualizando versão no PortalIF
+·
+succeeded
+<1s
+
+Realizando Logout OKD
+·
+succeeded
+<1s
+
+Finalize Job
+·
+succeeded
+<1s
+View detailed logs
+Row 3
+
+Showing filters 1 through 2
+
+Showing 26 deployments
+
+Row 2
+
+EC TQSDeploy release
+
+Row 2
+
+Row 2
+
+
+
+passou me ajdua com a n ota pra fechar ad emanda
+
