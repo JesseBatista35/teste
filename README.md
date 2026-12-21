@@ -1,263 +1,234 @@
-SIIFX_DES/apikey_siifx_intranet,SIIFX_DES/sifxds01_oracle,SIIFX_DES/cli-ser-ifx_sso_intra,SIIFX_DES/siifx_api,SIIFX_DES/SIFXDS04_DATAGRID,SIIFX_DES/sifxdb02_hsm
+2026-12-21 19:38:14,579 INFO Getting secrets just once, POLLING_WAIT_BETWEEN_REQUESTS_MINUTES was not configured
+2026-12-21 19:38:14,579 INFO (10401380-fd76-11f1-9047-0a581902117a) APP VERSION: 2.1.0
+2026-12-21 19:38:14,580 INFO (10401380-fd76-11f1-9047-0a581902117a) Starting Execution...10401380-fd76-11f1-9047-0a581902117a
+2026-12-21 19:38:14,580 INFO (10401380-fd76-11f1-9047-0a581902117a) You are using: <,> as List delimiter
+2026-12-21 19:38:14,580 WARNING (10401380-fd76-11f1-9047-0a581902117a) InsecureRequestWarning: Unverified HTTPS request is being made to host https://sicsn.caixa/BeyondTrust/api/public/v3'. Adding certificate verification isstrongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+2026-12-21 19:38:14,580 INFO (10401380-fd76-11f1-9047-0a581902117a) Certificate was not configured
+2026-12-21 19:38:14,583 DEBUG (10401380-fd76-11f1-9047-0a581902117a) How long to wait for the server to connect and send data before giving up: connection timeout: 30 seconds, request timeout 30 seconds
+2026-12-21 19:38:14,583 WARNING (10401380-fd76-11f1-9047-0a581902117a) verify_ca=false is insecure, it instructs the caller to not verify the certificate authority when making API calls.
+2026-12-21 19:38:14,632 INFO (10401380-fd76-11f1-9047-0a581902117a) Calling sign_app_in endpoint: https://sicsn.caixa/BeyondTrust/api/public/v3
+2026-12-21 19:38:14,671 ERROR (10401380-fd76-11f1-9047-0a581902117a) Please check credentials (API key/client credentials), error "Failed to authenticate due to one or more authentication rules."
 
 
-SIIFX_DES/apikey_siifx_intranet,SIIFX_DES/sifxds01_oracle,SIIFX_DES/cli-ser-ifx_sso_intra,SIIFX_DES/siifx_api,SIIFX_DES/SIFXDS04_DATAGRID,SIIFX_DES/sifxdb02_hsm
+2026-12-21T19:38:07.8238430Z ##[debug]Evaluating condition for step: 'Configurando IP de Saída - deploymentconfig'
+2026-12-21T19:38:07.8238986Z ##[debug]Evaluating: and(eq(variables['kind'], 'deploymentconfig'), succeeded())
+2026-12-21T19:38:07.8239158Z ##[debug]Evaluating and:
+2026-12-21T19:38:07.8239308Z ##[debug]..Evaluating eq:
+2026-12-21T19:38:07.8239453Z ##[debug]....Evaluating indexer:
+2026-12-21T19:38:07.8239606Z ##[debug]......Evaluating variables:
+2026-12-21T19:38:07.8239784Z ##[debug]......=> Object
+2026-12-21T19:38:07.8239942Z ##[debug]......Evaluating String:
+2026-12-21T19:38:07.8240105Z ##[debug]......=> 'kind'
+2026-12-21T19:38:07.8240376Z ##[debug]....=> 'deploymentconfig'
+2026-12-21T19:38:07.8240541Z ##[debug]....Evaluating String:
+2026-12-21T19:38:07.8240787Z ##[debug]....=> 'deploymentconfig'
+2026-12-21T19:38:07.8240933Z ##[debug]..=> True
+2026-12-21T19:38:07.8241074Z ##[debug]..Evaluating succeeded:
+2026-12-21T19:38:07.8241302Z ##[debug]..=> True
+2026-12-21T19:38:07.8241412Z ##[debug]=> True
+2026-12-21T19:38:07.8241843Z ##[debug]Expanded: and(eq('deploymentconfig', 'deploymentconfig'), True)
+2026-12-21T19:38:07.8242028Z ##[debug]Result: True
+2026-12-21T19:38:07.8242226Z ##[section]Starting: Configurando IP de Saída - deploymentconfig
+2026-12-21T19:38:07.8245288Z ==============================================================================
+2026-12-21T19:38:07.8245366Z Task         : Bash
+2026-12-21T19:38:07.8245411Z Description  : Run a Bash script on macOS, Linux, or Windows
+2026-12-21T19:38:07.8245493Z Version      : 3.227.0
+2026-12-21T19:38:07.8245537Z Author       : Microsoft Corporation
+2026-12-21T19:38:07.8245589Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+2026-12-21T19:38:07.8245682Z ==============================================================================
+2026-12-21T19:38:07.8826975Z ##[debug]Using node path: /opt/ads-agent/externals/node16/bin/node
+2026-12-21T19:38:07.9535060Z ##[debug]agent.TempDirectory=/opt/ads-agent/_work/_temp
+2026-12-21T19:38:07.9546388Z ##[debug]loading inputs and endpoints
+2026-12-21T19:38:07.9556254Z ##[debug]loading INPUT_TARGETTYPE
+2026-12-21T19:38:07.9563652Z ##[debug]loading INPUT_FILEPATH
+2026-12-21T19:38:07.9565056Z ##[debug]loading INPUT_SCRIPT
+2026-12-21T19:38:07.9565649Z ##[debug]loading INPUT_WORKINGDIRECTORY
+2026-12-21T19:38:07.9566298Z ##[debug]loading INPUT_FAILONSTDERR
+2026-12-21T19:38:07.9567027Z ##[debug]loading ENDPOINT_AUTH_SYSTEMVSSCONNECTION
+2026-12-21T19:38:07.9567803Z ##[debug]loading ENDPOINT_AUTH_SCHEME_SYSTEMVSSCONNECTION
+2026-12-21T19:38:07.9569844Z ##[debug]loading ENDPOINT_AUTH_PARAMETER_SYSTEMVSSCONNECTION_ACCESSTOKEN
+2026-12-21T19:38:07.9575279Z ##[debug]loading SECRET_PW_ISILON
+2026-12-21T19:38:07.9576674Z ##[debug]loading SECRET_BT_SECRETS_PATH
+2026-12-21T19:38:07.9578341Z ##[debug]loading SECRET_PW_ALOCAIP
+2026-12-21T19:38:07.9580641Z ##[debug]loading SECRET_OKD_4_TOKEN
+2026-12-21T19:38:07.9582801Z ##[debug]loading SECRET_AZPAT
+2026-12-21T19:38:07.9583527Z ##[debug]loading SECRET_PASS_ORACLE
+2026-12-21T19:38:07.9583902Z ##[debug]loading SECRET__ENV_SMTP_USERNAME
+2026-12-21T19:38:07.9584586Z ##[debug]loading SECRET_OKD_TOKEN_REGISTRY
+2026-12-21T19:38:07.9585283Z ##[debug]loading SECRET_FORTIFY_PASS
+2026-12-21T19:38:07.9585886Z ##[debug]loading SECRET_PASSWORD_CGC
+2026-12-21T19:38:07.9586427Z ##[debug]loading SECRET_TOKEN_CRQ
+2026-12-21T19:38:07.9586987Z ##[debug]loading SECRET_ALOCAIP_SENHA
+2026-12-21T19:38:07.9589626Z ##[debug]loading SECRET_OKD_TOKEN_KAFKA
+2026-12-21T19:38:07.9589878Z ##[debug]loading SECRET_GRAYLOG_PASSWORD
+2026-12-21T19:38:07.9590137Z ##[debug]loading SECRET_BT_CLIENT_SECRET
+2026-12-21T19:38:07.9590397Z ##[debug]loading SECRET_FORTIFY_APITOKEN
+2026-12-21T19:38:07.9590902Z ##[debug]loading SECRET_CLI_SER_SCRT
+2026-12-21T19:38:07.9591505Z ##[debug]loaded 25
+2026-12-21T19:38:07.9596952Z ##[debug]Agent.ProxyUrl=undefined
+2026-12-21T19:38:07.9597731Z ##[debug]Agent.CAInfo=undefined
+2026-12-21T19:38:07.9598050Z ##[debug]Agent.ClientCert=undefined
+2026-12-21T19:38:07.9598310Z ##[debug]Agent.SkipCertValidation=True
+2026-12-21T19:38:07.9611660Z ##[debug]check path : /opt/ads-agent/_work/_tasks/Bash_6c731c3c-3c68-459a-a5c9-bde6e6595b5b/3.227.0/task.json
+2026-12-21T19:38:07.9613575Z ##[debug]adding resource file: /opt/ads-agent/_work/_tasks/Bash_6c731c3c-3c68-459a-a5c9-bde6e6595b5b/3.227.0/task.json
+2026-12-21T19:38:07.9613889Z ##[debug]system.culture=en-US
+2026-12-21T19:38:07.9622408Z ##[debug]failOnStderr=false
+2026-12-21T19:38:07.9623220Z ##[debug]workingDirectory=/opt/ads-agent/_work/r91/a
+2026-12-21T19:38:07.9623496Z ##[debug]check path : /opt/ads-agent/_work/r91/a
+2026-12-21T19:38:07.9623979Z ##[debug]targetType=inline
+2026-12-21T19:38:07.9624233Z ##[debug]bashEnvValue=undefined
+2026-12-21T19:38:07.9626696Z ##[debug]script=#!/bin/bash
+# to do: refatorar para atender ambas necessidades deployment x deploymentconfig em uma task só
+set -e
 
+ALOCAIP_SITE=CTC
+ALOCAIP_VERTICAL="Desenvolvimento"
+ALOCAIP_AMBIENTE=Aplicacao
+ALOCAIP_UNIDADE=CEPTI
+ALOCAIP_RED_NUM=4995
+ALOCAIP_INICIO_RANGE=10.116.209.0
+ALOCAIP_FIM_RANGE=10.116.215.250
 
+echo "ALOCAIP_SITE: $ALOCAIP_SITE"
+echo "ALOCAIP_VERTICAL: $ALOCAIP_VERTICAL"
+echo "ALOCAIP_AMBIENTE: $ALOCAIP_AMBIENTE"
+echo "ALOCAIP_UNIDADE: $ALOCAIP_UNIDADE"
+echo "ALOCAIP_RED_NUM: $ALOCAIP_RED_NUM"
+echo "ALOCAIP_INICIO_RANGE: $ALOCAIP_INICIO_RANGE"
+echo "ALOCAIP_FIM_RANGE: $ALOCAIP_FIM_RANGE"
 
-<img width="1465" height="782" alt="image" src="https://github.com/user-attachments/assets/17a03938-d814-49e2-827d-96dbd7bc3085" />
+is_set=`oc get netnamespaces -l projeto=siifx-des -o=jsonpath='{.items[0].egressIPs}' | tr -d []`
 
-
-estamos com lucas na sala e la nao ta chegando
-
-
-2026-12-21T17:25:19.8752988Z ##[debug]Evaluating condition for step: 'Verificando Status do Deployment'
-2026-12-21T17:25:19.8753503Z ##[debug]Evaluating: succeeded()
-2026-12-21T17:25:19.8753686Z ##[debug]Evaluating succeeded:
-2026-12-21T17:25:19.8754007Z ##[debug]=> True
-2026-12-21T17:25:19.8754196Z ##[debug]Result: True
-2026-12-21T17:25:19.8754392Z ##[section]Starting: Verificando Status do Deployment
-2026-12-21T17:25:19.8757746Z ==============================================================================
-2026-12-21T17:25:19.8757859Z Task         : Bash
-2026-12-21T17:25:19.8757904Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-21T17:25:19.8757971Z Version      : 3.227.0
-2026-12-21T17:25:19.8758047Z Author       : Microsoft Corporation
-2026-12-21T17:25:19.8758103Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-21T17:25:19.8758179Z ==============================================================================
-2026-12-21T17:25:19.9426468Z ##[debug]Using node path: /opt/ads-agent/externals/node16/bin/node
-2026-12-21T17:25:20.0116031Z ##[debug]agent.TempDirectory=/opt/ads-agent/_work/_temp
-2026-12-21T17:25:20.0123139Z ##[debug]loading inputs and endpoints
-2026-12-21T17:25:20.0130778Z ##[debug]loading INPUT_TARGETTYPE
-2026-12-21T17:25:20.0138321Z ##[debug]loading INPUT_FILEPATH
-2026-12-21T17:25:20.0139410Z ##[debug]loading INPUT_SCRIPT
-2026-12-21T17:25:20.0140262Z ##[debug]loading INPUT_WORKINGDIRECTORY
-2026-12-21T17:25:20.0140844Z ##[debug]loading INPUT_FAILONSTDERR
-2026-12-21T17:25:20.0141714Z ##[debug]loading ENDPOINT_AUTH_SYSTEMVSSCONNECTION
-2026-12-21T17:25:20.0142300Z ##[debug]loading ENDPOINT_AUTH_SCHEME_SYSTEMVSSCONNECTION
-2026-12-21T17:25:20.0144284Z ##[debug]loading ENDPOINT_AUTH_PARAMETER_SYSTEMVSSCONNECTION_ACCESSTOKEN
-2026-12-21T17:25:20.0150079Z ##[debug]loading SECRET_PASSWORD_CGC
-2026-12-21T17:25:20.0151929Z ##[debug]loading SECRET_FORTIFY_PASS
-2026-12-21T17:25:20.0153518Z ##[debug]loading SECRET__ENV_SMTP_USERNAME
-2026-12-21T17:25:20.0155400Z ##[debug]loading SECRET_OKD_TOKEN_REGISTRY
-2026-12-21T17:25:20.0157374Z ##[debug]loading SECRET_TOKEN_CRQ
-2026-12-21T17:25:20.0158785Z ##[debug]loading SECRET_BT_CLIENT_SECRET
-2026-12-21T17:25:20.0159605Z ##[debug]loading SECRET_PASS_ORACLE
-2026-12-21T17:25:20.0160238Z ##[debug]loading SECRET_PW_ALOCAIP
-2026-12-21T17:25:20.0160869Z ##[debug]loading SECRET_FORTIFY_APITOKEN
-2026-12-21T17:25:20.0161454Z ##[debug]loading SECRET_AZPAT
-2026-12-21T17:25:20.0162055Z ##[debug]loading SECRET_OKD_4_TOKEN
-2026-12-21T17:25:20.0162631Z ##[debug]loading SECRET_BT_SECRETS_PATH
-2026-12-21T17:25:20.0164079Z ##[debug]loading SECRET_OKD_TOKEN_KAFKA
-2026-12-21T17:25:20.0164657Z ##[debug]loading SECRET_PW_ISILON
-2026-12-21T17:25:20.0165659Z ##[debug]loading SECRET_CLI_SER_SCRT
-2026-12-21T17:25:20.0165926Z ##[debug]loading SECRET_GRAYLOG_PASSWORD
-2026-12-21T17:25:20.0167004Z ##[debug]loading SECRET_ALOCAIP_SENHA
-2026-12-21T17:25:20.0167680Z ##[debug]loaded 25
-2026-12-21T17:25:20.0172625Z ##[debug]Agent.ProxyUrl=undefined
-2026-12-21T17:25:20.0172916Z ##[debug]Agent.CAInfo=undefined
-2026-12-21T17:25:20.0173181Z ##[debug]Agent.ClientCert=undefined
-2026-12-21T17:25:20.0173471Z ##[debug]Agent.SkipCertValidation=True
-2026-12-21T17:25:20.0187364Z ##[debug]check path : /opt/ads-agent/_work/_tasks/Bash_6c731c3c-3c68-459a-a5c9-bde6e6595b5b/3.227.0/task.json
-2026-12-21T17:25:20.0189350Z ##[debug]adding resource file: /opt/ads-agent/_work/_tasks/Bash_6c731c3c-3c68-459a-a5c9-bde6e6595b5b/3.227.0/task.json
-2026-12-21T17:25:20.0189685Z ##[debug]system.culture=en-US
-2026-12-21T17:25:20.0199089Z ##[debug]failOnStderr=false
-2026-12-21T17:25:20.0199818Z ##[debug]workingDirectory=/opt/ads-agent/_work/r96/a
-2026-12-21T17:25:20.0200097Z ##[debug]check path : /opt/ads-agent/_work/r96/a
-2026-12-21T17:25:20.0200699Z ##[debug]targetType=inline
-2026-12-21T17:25:20.0200983Z ##[debug]bashEnvValue=undefined
-2026-12-21T17:25:20.0201490Z ##[debug]script=if [[ -n "$SITE" && "$SITE" =~ (okd4|ocp|openshift|apl4) ]];
+if [[ -n $is_set ]]
 then
-  app="siifx-api-aplicacao-des"
+   echo "O IP de Saída do projeto: siifx-des já estava configurado com o IP: $is_set"
 else
-  app="siifx-api-aplicacao-des-esteiras"
+   echo "Iniciando Configuração do EgressIP no projeto siifx-des"
+   echo "Alocando o IP na API https://api.alocaip.telecom.caixa"
+
+  response_alocaip=`curl -kfSL -w "%{http_code}" --location --request POST ''https://api.alocaip.telecom.caixa'/ApiAlocaIP/Gerar' \
+    --header 'Content-Type: application/json' \
+    --header 'Content-Type: text/plain' \
+    --data '{"id":"'"C&t@d02"'",
+    "senha":"'***'",
+    "site":"'$ALOCAIP_SITE'",
+    "vertical":"'"$ALOCAIP_VERTICAL"'",
+    "ambiente":"'$ALOCAIP_AMBIENTE'",
+    "unidade":"'$ALOCAIP_UNIDADE'",
+    "categoria":"'Linux'",
+    "descricao":"[Esteira Agil] Projeto OKD - 'siifx-des'",
+    "red_num":"'$ALOCAIP_RED_NUM'",
+    "par":"S",
+    "parCriado":"S",
+    "inicioRange":"'$ALOCAIP_INICIO_RANGE'",
+    "fimRange":"'$ALOCAIP_FIM_RANGE'"
+  }'`
+
+  status_code=`echo $response_alocaip | awk -F} '{print $NF}'`
+  if [[ $status_code != 200 ]]
+  then
+    echo "[ERROR] Ocorreu um erro na geração do IP status_code $status_code"
+    exit 1
+  else
+    ip_alocado=`echo "${response_alocaip::-3}" | jq -r '.Gerar[1]'`
+    ## Verificando se o IP alocado via AlocaIP já está configurado em algum projeto
+    for ips_saida in `oc get netnamespaces -o=jsonpath='{range .items[*]}{@.egressIPs}{"\n"}' | tr -sd [] '\n'`
+    do
+      if [[ $ips_saida == $ip_alocado ]]
+      then
+        projeto_ip=`oc get netnamespaces | grep $ip_alocado | awk '{print $1}'`
+        echo "[ERROR] O IP adquirido via alocaIP: $ip_alocado já está configurado para o projeto $projeto_ip no OKD"
+        exit 1
+      fi
+    done
+    echo "Configurando o IP de Saída: $ip_alocado para o projeto: siifx-des"
+    oc patch netnamespace siifx-des --type=merge -p '{"egressIPs": ["'$ip_alocado'"]}'
+  fi
 fi
-
-oc rollout status deploymentconfig/"$app"  --request-timeout=600 -n siifx-des
-if [ "$?" -ne "0" ]; then
-  echo "A aplicação não foi iniciada com sucesso!"
-  echo "Os logs da aplicação estão disponíveis na próxima task: Logs da Aplicação"
-  exit 1
-fi
-2026-12-21T17:25:20.0209756Z Generating script.
-2026-12-21T17:25:20.0211704Z ##[debug]which 'bash'
-2026-12-21T17:25:20.0218432Z ##[debug]found: '/usr/bin/bash'
-2026-12-21T17:25:20.0219107Z ##[debug]Agent.Version=3.236.1
-2026-12-21T17:25:20.0219403Z ##[debug]agent.tempDirectory=/opt/ads-agent/_work/_temp
-2026-12-21T17:25:20.0219682Z ##[debug]check path : /opt/ads-agent/_work/_temp
-2026-12-21T17:25:20.0221842Z ========================== Starting Command Output ===========================
-2026-12-21T17:25:20.0222975Z ##[debug]which '/usr/bin/bash'
-2026-12-21T17:25:20.0223956Z ##[debug]found: '/usr/bin/bash'
-2026-12-21T17:25:20.0224604Z ##[debug]/usr/bin/bash arg: /opt/ads-agent/_work/_temp/bf51e953-b3a1-4751-bab1-b006beeb9215.sh
-2026-12-21T17:25:20.0227151Z ##[debug]exec tool: /usr/bin/bash
-2026-12-21T17:25:20.0227411Z ##[debug]arguments:
-2026-12-21T17:25:20.0227718Z ##[debug]   /opt/ads-agent/_work/_temp/bf51e953-b3a1-4751-bab1-b006beeb9215.sh
-2026-12-21T17:25:20.0229346Z [command]/usr/bin/bash /opt/ads-agent/_work/_temp/bf51e953-b3a1-4751-bab1-b006beeb9215.sh
-2026-12-21T17:25:20.1066052Z Waiting for rollout to finish: 0 out of 2 new replicas have been updated...
-2026-12-21T17:25:20.7635308Z Waiting for rollout to finish: 0 out of 2 new replicas have been updated...
-2026-12-21T17:25:20.8334248Z Waiting for rollout to finish: 0 out of 2 new replicas have been updated...
-2026-12-21T17:25:22.8011102Z Waiting for rollout to finish: 0 out of 2 new replicas have been updated...
-2026-12-21T17:25:22.9187015Z Waiting for rollout to finish: 1 out of 2 new replicas have been updated...
-2026-12-21T17:25:24.1968419Z ##[debug]Agent environment resources - Disk: / Available 70581.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 14.32%
-2026-12-21T17:25:29.1981148Z ##[debug]Agent environment resources - Disk: / Available 70582.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 13.07%
-2026-12-21T17:25:34.1991156Z ##[debug]Agent environment resources - Disk: / Available 70577.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 12.01%
-2026-12-21T17:25:39.1989460Z ##[debug]Agent environment resources - Disk: / Available 70577.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 11.13%
-2026-12-21T17:25:44.2000113Z ##[debug]Agent environment resources - Disk: / Available 70577.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 10.36%
-2026-12-21T17:25:49.2009025Z ##[debug]Agent environment resources - Disk: / Available 70577.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 9.69%
-2026-12-21T17:25:54.2022701Z ##[debug]Agent environment resources - Disk: / Available 70577.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 9.11%
-2026-12-21T17:25:59.2025672Z ##[debug]Agent environment resources - Disk: / Available 70561.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 8.60%
-2026-12-21T17:26:04.2032358Z ##[debug]Agent environment resources - Disk: / Available 70561.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 8.14%
-2026-12-21T17:26:09.2038406Z ##[debug]Agent environment resources - Disk: / Available 70561.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 7.74%
-2026-12-21T17:26:14.2050062Z ##[debug]Agent environment resources - Disk: / Available 70561.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 7.36%
-2026-12-21T17:26:14.3358763Z Waiting for rollout to finish: 0 out of 2 new replicas have been updated...
-2026-12-21T17:26:14.4044669Z Waiting for rollout to finish: 1 out of 2 new replicas have been updated...
-2026-12-21T17:26:19.2070152Z ##[debug]Agent environment resources - Disk: / Available 70561.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 7.03%
-2026-12-21T17:26:24.2082242Z ##[debug]Agent environment resources - Disk: / Available 70561.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 6.73%
-2026-12-21T17:26:27.6785471Z Waiting for rollout to finish: 0 out of 2 new replicas have been updated...
-2026-12-21T17:26:27.6943224Z Waiting for rollout to finish: 1 out of 2 new replicas have been updated...
-2026-12-21T17:26:29.2092406Z ##[debug]Agent environment resources - Disk: / Available 70553.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 6.45%
-2026-12-21T17:26:34.2094847Z ##[debug]Agent environment resources - Disk: / Available 70553.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 6.19%
-2026-12-21T17:26:39.2102786Z ##[debug]Agent environment resources - Disk: / Available 70553.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 5.96%
-2026-12-21T17:26:44.2112549Z ##[debug]Agent environment resources - Disk: / Available 70553.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 5.74%
-2026-12-21T17:26:49.2121364Z ##[debug]Agent environment resources - Disk: / Available 70553.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 5.53%
-2026-12-21T17:26:54.2132856Z ##[debug]Agent environment resources - Disk: / Available 70553.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 5.35%
-2026-12-21T17:26:59.2128408Z ##[debug]Agent environment resources - Disk: / Available 70513.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 5.17%
-2026-12-21T17:27:04.2134673Z ##[debug]Agent environment resources - Disk: / Available 70513.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 5.01%
-2026-12-21T17:27:09.2143323Z ##[debug]Agent environment resources - Disk: / Available 70513.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.85%
-2026-12-21T17:27:14.2143323Z ##[debug]Agent environment resources - Disk: / Available 70513.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.71%
-2026-12-21T17:27:19.2143761Z ##[debug]Agent environment resources - Disk: / Available 70513.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.57%
-2026-12-21T17:27:24.2144977Z ##[debug]Agent environment resources - Disk: / Available 70513.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.44%
-2026-12-21T17:27:29.2144429Z ##[debug]Agent environment resources - Disk: / Available 70505.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.32%
-2026-12-21T17:27:34.2145894Z ##[debug]Agent environment resources - Disk: / Available 70505.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.21%
-2026-12-21T17:27:39.2161297Z ##[debug]Agent environment resources - Disk: / Available 70505.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.10%
-2026-12-21T17:27:44.2163039Z ##[debug]Agent environment resources - Disk: / Available 70497.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 4.00%
-2026-12-21T17:27:49.2171304Z ##[debug]Agent environment resources - Disk: / Available 70497.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.90%
-2026-12-21T17:27:54.2174583Z ##[debug]Agent environment resources - Disk: / Available 70497.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.81%
-2026-12-21T17:27:59.2175090Z ##[debug]Agent environment resources - Disk: / Available 70609.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.72%
-2026-12-21T17:28:04.2176588Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.63%
-2026-12-21T17:28:09.2186167Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.55%
-2026-12-21T17:28:14.2195169Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.48%
-2026-12-21T17:28:19.2185677Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.40%
-2026-12-21T17:28:24.2184677Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.33%
-2026-12-21T17:28:29.2189343Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.27%
-2026-12-21T17:28:34.2201370Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.20%
-2026-12-21T17:28:39.2218290Z ##[debug]Agent environment resources - Disk: / Available 70601.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.14%
-2026-12-21T17:28:44.2232007Z ##[debug]Agent environment resources - Disk: / Available 70603.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.08%
-2026-12-21T17:28:49.2238094Z ##[debug]Agent environment resources - Disk: / Available 70603.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 3.02%
-2026-12-21T17:28:54.2243232Z ##[debug]Agent environment resources - Disk: / Available 70595.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.97%
-2026-12-21T17:28:59.2262666Z ##[debug]Agent environment resources - Disk: / Available 70579.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.92%
-2026-12-21T17:29:04.2269347Z ##[debug]Agent environment resources - Disk: / Available 70578.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.86%
-2026-12-21T17:29:09.2277432Z ##[debug]Agent environment resources - Disk: / Available 70594.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.81%
-2026-12-21T17:29:14.2284003Z ##[debug]Agent environment resources - Disk: / Available 70593.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.77%
-2026-12-21T17:29:19.2282858Z ##[debug]Agent environment resources - Disk: / Available 70594.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.72%
-2026-12-21T17:29:24.2291851Z ##[debug]Agent environment resources - Disk: / Available 70586.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.68%
-2026-12-21T17:29:29.2299130Z ##[debug]Agent environment resources - Disk: / Available 70586.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.64%
-2026-12-21T17:29:34.2305517Z ##[debug]Agent environment resources - Disk: / Available 70586.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.60%
-2026-12-21T17:29:39.2294868Z ##[debug]Agent environment resources - Disk: / Available 70586.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.56%
-2026-12-21T17:29:44.2300185Z ##[debug]Agent environment resources - Disk: / Available 70585.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.52%
-2026-12-21T17:29:49.2312970Z ##[debug]Agent environment resources - Disk: / Available 70586.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.48%
-2026-12-21T17:29:54.2322012Z ##[debug]Agent environment resources - Disk: / Available 70586.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.44%
-2026-12-21T17:29:59.2326696Z ##[debug]Agent environment resources - Disk: / Available 70578.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.41%
-2026-12-21T17:30:04.2339507Z ##[debug]Agent environment resources - Disk: / Available 70570.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.38%
-2026-12-21T17:30:09.2346271Z ##[debug]Agent environment resources - Disk: / Available 70568.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.34%
-2026-12-21T17:30:14.2359131Z ##[debug]Agent environment resources - Disk: / Available 70568.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.31%
-2026-12-21T17:30:19.2377955Z ##[debug]Agent environment resources - Disk: / Available 70568.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.28%
-2026-12-21T17:30:24.2388187Z ##[debug]Agent environment resources - Disk: / Available 70568.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.25%
-2026-12-21T17:30:29.2399264Z ##[debug]Agent environment resources - Disk: / Available 70568.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.22%
-2026-12-21T17:30:34.2410063Z ##[debug]Agent environment resources - Disk: / Available 70567.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.19%
-2026-12-21T17:30:39.2414119Z ##[debug]Agent environment resources - Disk: / Available 70567.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.17%
-2026-12-21T17:30:44.2414432Z ##[debug]Agent environment resources - Disk: / Available 70559.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.14%
-2026-12-21T17:30:49.2413601Z ##[debug]Agent environment resources - Disk: / Available 70559.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.11%
-2026-12-21T17:30:54.2407568Z ##[debug]Agent environment resources - Disk: / Available 70559.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.09%
-2026-12-21T17:30:59.2413186Z ##[debug]Agent environment resources - Disk: / Available 70528.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.07%
-2026-12-21T17:31:04.2419913Z ##[debug]Agent environment resources - Disk: / Available 70520.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.04%
-2026-12-21T17:31:09.2429934Z ##[debug]Agent environment resources - Disk: / Available 70518.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 2.02%
-2026-12-21T17:31:14.2435762Z ##[debug]Agent environment resources - Disk: / Available 70517.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 1.99%
-2026-12-21T17:31:19.2440142Z ##[debug]Agent environment resources - Disk: / Available 70517.00 MB out of 122356.00 MB, Unable to get memory info, exception: "free" utility is unavailable. Exception: An error occurred trying to start process 'free' with working directory '/opt/ads-agent/bin'. No such file or directory, CPU: Usage 1.97%
-2026-12-21T17:31:19.8787025Z ##[debug]Started cancellation of executing script
-2026-12-21T17:31:19.8793386Z ##[debug]Exit code null received from tool '/usr/bin/bash'
-2026-12-21T17:31:27.3842134Z ##[error]The task has timed out.
-2026-12-21T17:31:27.3843204Z ##[section]Finishing: Verificando Status do Deployment
+2026-12-21T19:38:07.9633612Z Generating script.
+2026-12-21T19:38:07.9635387Z ##[debug]which 'bash'
+2026-12-21T19:38:07.9641576Z ##[debug]found: '/usr/bin/bash'
+2026-12-21T19:38:07.9642014Z ##[debug]Agent.Version=3.236.1
+2026-12-21T19:38:07.9642283Z ##[debug]agent.tempDirectory=/opt/ads-agent/_work/_temp
+2026-12-21T19:38:07.9642558Z ##[debug]check path : /opt/ads-agent/_work/_temp
+2026-12-21T19:38:07.9644495Z ========================== Starting Command Output ===========================
+2026-12-21T19:38:07.9645553Z ##[debug]which '/usr/bin/bash'
+2026-12-21T19:38:07.9646432Z ##[debug]found: '/usr/bin/bash'
+2026-12-21T19:38:07.9647004Z ##[debug]/usr/bin/bash arg: /opt/ads-agent/_work/_temp/b0023ef7-665f-40da-b87d-87ab9bf64421.sh
+2026-12-21T19:38:07.9649465Z ##[debug]exec tool: /usr/bin/bash
+2026-12-21T19:38:07.9650202Z ##[debug]arguments:
+2026-12-21T19:38:07.9650456Z ##[debug]   /opt/ads-agent/_work/_temp/b0023ef7-665f-40da-b87d-87ab9bf64421.sh
+2026-12-21T19:38:07.9651706Z [command]/usr/bin/bash /opt/ads-agent/_work/_temp/b0023ef7-665f-40da-b87d-87ab9bf64421.sh
+2026-12-21T19:38:07.9731113Z ALOCAIP_SITE: CTC
+2026-12-21T19:38:07.9731315Z ALOCAIP_VERTICAL: Desenvolvimento
+2026-12-21T19:38:07.9731435Z ALOCAIP_AMBIENTE: Aplicacao
+2026-12-21T19:38:07.9731573Z ALOCAIP_UNIDADE: CEPTI
+2026-12-21T19:38:07.9731697Z ALOCAIP_RED_NUM: 4995
+2026-12-21T19:38:07.9731829Z ALOCAIP_INICIO_RANGE: 10.116.209.0
+2026-12-21T19:38:07.9731965Z ALOCAIP_FIM_RANGE: 10.116.215.250
+2026-12-21T19:38:08.2177633Z O IP de Saída do projeto: siifx-des já estava configurado com o IP: "10.116.220.69"
+2026-12-21T19:38:08.2188908Z ##[debug]Exit code 0 received from tool '/usr/bin/bash'
+2026-12-21T19:38:08.2193116Z ##[debug]STDIO streams have closed for tool '/usr/bin/bash'
+2026-12-21T19:38:08.2198055Z ##[debug]task result: Succeeded
+2026-12-21T19:38:08.2200623Z ##[debug]Processed: ##vso[task.complete result=Succeeded;done=true;]
+2026-12-21T19:38:08.2233468Z ##[section]Finishing: Configurando IP de Saída - deploymentconfig
 
 
 
-2026-12-21T17:24:55.9100053Z ##[debug]Evaluating condition for step: 'Criando Secrets'
-2026-12-21T17:24:55.9100532Z ##[debug]Evaluating: succeeded()
-2026-12-21T17:24:55.9100776Z ##[debug]Evaluating succeeded:
-2026-12-21T17:24:55.9101099Z ##[debug]=> True
-2026-12-21T17:24:55.9101292Z ##[debug]Result: True
-2026-12-21T17:24:55.9101502Z ##[section]Starting: Criando Secrets
-2026-12-21T17:24:55.9105246Z ==============================================================================
-2026-12-21T17:24:55.9105342Z Task         : Bash
-2026-12-21T17:24:55.9105511Z Description  : Run a Bash script on macOS, Linux, or Windows
-2026-12-21T17:24:55.9105580Z Version      : 3.227.0
-2026-12-21T17:24:55.9105626Z Author       : Microsoft Corporation
-2026-12-21T17:24:55.9105714Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
-2026-12-21T17:24:55.9105790Z ==============================================================================
-2026-12-21T17:24:55.9802945Z ##[debug]Using node path: /opt/ads-agent/externals/node16/bin/node
-2026-12-21T17:24:56.0490660Z ##[debug]agent.TempDirectory=/opt/ads-agent/_work/_temp
-2026-12-21T17:24:56.0499127Z ##[debug]loading inputs and endpoints
-2026-12-21T17:24:56.0505788Z ##[debug]loading INPUT_TARGETTYPE
-2026-12-21T17:24:56.0513177Z ##[debug]loading INPUT_FILEPATH
-2026-12-21T17:24:56.0514668Z ##[debug]loading INPUT_WORKINGDIRECTORY
-2026-12-21T17:24:56.0515481Z ##[debug]loading INPUT_FAILONSTDERR
-2026-12-21T17:24:56.0516195Z ##[debug]loading ENDPOINT_AUTH_SYSTEMVSSCONNECTION
-2026-12-21T17:24:56.0517023Z ##[debug]loading ENDPOINT_AUTH_SCHEME_SYSTEMVSSCONNECTION
-2026-12-21T17:24:56.0517749Z ##[debug]loading ENDPOINT_AUTH_PARAMETER_SYSTEMVSSCONNECTION_ACCESSTOKEN
-2026-12-21T17:24:56.0524029Z ##[debug]loading SECRET_PASSWORD_CGC
-2026-12-21T17:24:56.0524909Z ##[debug]loading SECRET_FORTIFY_PASS
-2026-12-21T17:24:56.0526503Z ##[debug]loading SECRET__ENV_SMTP_USERNAME
-2026-12-21T17:24:56.0528088Z ##[debug]loading SECRET_OKD_TOKEN_REGISTRY
-2026-12-21T17:24:56.0530037Z ##[debug]loading SECRET_TOKEN_CRQ
-2026-12-21T17:24:56.0531560Z ##[debug]loading SECRET_BT_CLIENT_SECRET
-2026-12-21T17:24:56.0532848Z ##[debug]loading SECRET_PASS_ORACLE
-2026-12-21T17:24:56.0533465Z ##[debug]loading SECRET_PW_ALOCAIP
-2026-12-21T17:24:56.0534059Z ##[debug]loading SECRET_FORTIFY_APITOKEN
-2026-12-21T17:24:56.0534538Z ##[debug]loading SECRET_AZPAT
-2026-12-21T17:24:56.0535248Z ##[debug]loading SECRET_OKD_4_TOKEN
-2026-12-21T17:24:56.0535923Z ##[debug]loading SECRET_BT_SECRETS_PATH
-2026-12-21T17:24:56.0536242Z ##[debug]loading SECRET_OKD_TOKEN_KAFKA
-2026-12-21T17:24:56.0537746Z ##[debug]loading SECRET_PW_ISILON
-2026-12-21T17:24:56.0538104Z ##[debug]loading SECRET_CLI_SER_SCRT
-2026-12-21T17:24:56.0538709Z ##[debug]loading SECRET_GRAYLOG_PASSWORD
-2026-12-21T17:24:56.0539048Z ##[debug]loading SECRET_ALOCAIP_SENHA
-2026-12-21T17:24:56.0540276Z ##[debug]loaded 24
-2026-12-21T17:24:56.0544890Z ##[debug]Agent.ProxyUrl=undefined
-2026-12-21T17:24:56.0545273Z ##[debug]Agent.CAInfo=undefined
-2026-12-21T17:24:56.0545851Z ##[debug]Agent.ClientCert=undefined
-2026-12-21T17:24:56.0546245Z ##[debug]Agent.SkipCertValidation=True
-2026-12-21T17:24:56.0559134Z ##[debug]check path : /opt/ads-agent/_work/_tasks/Bash_6c731c3c-3c68-459a-a5c9-bde6e6595b5b/3.227.0/task.json
-2026-12-21T17:24:56.0561163Z ##[debug]adding resource file: /opt/ads-agent/_work/_tasks/Bash_6c731c3c-3c68-459a-a5c9-bde6e6595b5b/3.227.0/task.json
-2026-12-21T17:24:56.0561558Z ##[debug]system.culture=en-US
-2026-12-21T17:24:56.0569978Z ##[debug]failOnStderr=false
-2026-12-21T17:24:56.0570743Z ##[debug]workingDirectory=/opt/ads-agent/_work/r96/a
-2026-12-21T17:24:56.0571065Z ##[debug]check path : /opt/ads-agent/_work/r96/a
-2026-12-21T17:24:56.0571648Z ##[debug]targetType=filePath
-2026-12-21T17:24:56.0571988Z ##[debug]bashEnvValue=undefined
-2026-12-21T17:24:56.0572667Z ##[debug]filePath=/opt/ads-agent/_work/r96/a/exec_secret.sh
-2026-12-21T17:24:56.0573033Z ##[debug]arguments=undefined
-2026-12-21T17:24:56.0581970Z Generating script.
-2026-12-21T17:24:56.0583990Z ##[debug]which 'bash'
-2026-12-21T17:24:56.0588952Z ##[debug]found: '/usr/bin/bash'
-2026-12-21T17:24:56.0590188Z ##[debug]Feature flag AZP_75787_ENABLE_NEW_LOGIC_LOG not found. Returning false as default.
-2026-12-21T17:24:56.0590609Z ##[debug]Feature flag AZP_75787_ENABLE_NEW_LOGIC not found. Returning false as default.
-2026-12-21T17:24:56.0591007Z ##[debug]Feature flag AZP_75787_ENABLE_COLLECT not found. Returning false as default.
-2026-12-21T17:24:56.0591523Z Formatted command: exec bash '/opt/ads-agent/_work/r96/a/exec_secret.sh'
-2026-12-21T17:24:56.0591814Z ##[debug]Agent.Version=3.236.1
-2026-12-21T17:24:56.0592138Z ##[debug]agent.tempDirectory=/opt/ads-agent/_work/_temp
-2026-12-21T17:24:56.0592426Z ##[debug]check path : /opt/ads-agent/_work/_temp
-2026-12-21T17:24:56.0593555Z ========================== Starting Command Output ===========================
-2026-12-21T17:24:56.0594521Z ##[debug]which '/usr/bin/bash'
-2026-12-21T17:24:56.0595404Z ##[debug]found: '/usr/bin/bash'
-2026-12-21T17:24:56.0596024Z ##[debug]/usr/bin/bash arg: /opt/ads-agent/_work/_temp/771eefa0-2bdc-4c87-b3c9-5be477aedcbb.sh
-2026-12-21T17:24:56.0598634Z ##[debug]exec tool: /usr/bin/bash
-2026-12-21T17:24:56.0598923Z ##[debug]arguments:
-2026-12-21T17:24:56.0599241Z ##[debug]   /opt/ads-agent/_work/_temp/771eefa0-2bdc-4c87-b3c9-5be477aedcbb.sh
-2026-12-21T17:24:56.0600488Z [command]/usr/bin/bash /opt/ads-agent/_work/_temp/771eefa0-2bdc-4c87-b3c9-5be477aedcbb.sh
-2026-12-21T17:24:56.1383710Z secret "siifx-api-aplicacao-des" deleted
-2026-12-21T17:24:56.2025729Z secret/siifx-api-aplicacao-des created
-2026-12-21T17:24:56.2066196Z ##[debug]Exit code 0 received from tool '/usr/bin/bash'
-2026-12-21T17:24:56.2068798Z ##[debug]STDIO streams have closed for tool '/usr/bin/bash'
-2026-12-21T17:24:56.2073808Z ##[debug]task result: Succeeded
-2026-12-21T17:24:56.2074967Z ##[debug]Processed: ##vso[task.complete result=Succeeded;done=true;]
-2026-12-21T17:24:56.2110323Z ##[section]Finishing: Criando Secrets
+
+lucas falou que ta pegado oputro ip la
+
+Geovane Alessandro dos Santos Freitas
+16:38
+Good job.
+Jesse Mouta Pereira Batista
+16:38
+Ixi, eu nem estou carregando aqui agora, já terminou.
+Chegou aí não, Lucas, também não, né?
+Lucas Vinicius de Almeida Santos
+16:38
+Not the key, yes sir.
+Jesse Mouta Pereira Batista
+16:38
+Mm.
+Lucas Vinicius de Almeida Santos
+16:38
+Nessa última hora não tem hora nenhum.
+Jesse Mouta Pereira Batista
+16:38
+Achei bem estranho aqui que ele já
+Thirty-eight geral for out.
+Lucas Vinicius de Almeida Santos
+16:38
+Take the egg GG.
+Jesse Mouta Pereira Batista
+16:38
+Não, beleza. Ele deu o mesmo erro aqui. Oh, não foi encontrado. Você atualizou, não é?
+Lucas Vinicius de Almeida Santos
+16:39
+Ó, tem um IP que bateu aqui, foi? Deixa eu ver, 438. Acho que ele tá pegando outro IP aí, velho.
+Jesse Mouta Pereira Batista
+16:39
+I got it.
+Mm.
+Lucas Vinicius de Almeida Santos
+16:39
+ele pegou um IP 10 116 20857 pela hora que eu tô olhando entendeu ele pegou 438 ele bateu aqui faz o seguinte eu vou colocar esse cara lá na api só pra gente ver que eu acho que de alguma forma tá tendo aquele problema dele pegar o IP do node é certo
+Jesse Mouta Pereira Batista
+16:39
+bora ver aqui
+tá pegando
+Lucas Vinicius de Almeida Santos
+16:39
+Se for isso, né?
+Jesse Mouta Pereira Batista
+16:39
+É, a gente vai ter que dar uma olhada naquela, acho que naquela ocasião lá, Lucas, acho que tinha algum servidor que tava desligado.
+Aí ele é isso.
+Lucas Vinicius de Almeida Santos
+16:39
+É, não teve isso do também, só que eu lembro que teve um outro caso. Não sei se velho, estão me ligando aqui. Espera aí rapidão, mas.
+Jesse Mouta Pereira Batista
+16:39
+Beleza.
 
