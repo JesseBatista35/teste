@@ -1,77 +1,303 @@
-Realizar a instalação do certificado que será usado para estabelecer comunicações mtls com a fila MQ, para ambiente de DES, conforme detalhamento em REQ
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+/
+Releases
+/
+SIACC-api-pix
+/
+SIACC-API-PIX-1.3.9.30(2)
+Search
 
-siacc.apipix.des.caixa.gov.br
 
-SIACC-API-PIX
+Caixa
 
-Histórico de Informações de Trabalho da Ordem de Trabalho
-ID da Ordem de Trabalho	 WO0000082711530
-Criado em	 21/12/2026 20:42:48
-Criado por	 P558217
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezados,
+Overview
 
-Informamos que, em decorrência da crise de segurança iniciada a duas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
+Boards
 
-Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
+Repos
 
-Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
 
-Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
+Test Plans
 
-Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
+Artifacts
+Project settings
+SIACC-api-pix
+
+SIACC-API-PIX-1.3.9.30(2)
+
 
-Desde já, agradecemos a compreensão e o apoio de todos.
+EC DES
+
+Failed
 
-Atenciosamente,
+
+Pipeline
 
-Esteira DevOps NPRD
-ID da Ordem de Trabalho	 WO0000082711530
-Criado em	 21/12/2026 13:13:15
-Criado por	 P779479
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Campo ''Notas'' ajustado pela Operação Datacenter conforme abaixo:
+Tasks
 
-Realizar a instalação do certificado que será usado para estabelecer comunicações mtls com a fila MQ, para ambiente de DES, conforme detalhamento em REQ
-ID da Ordem de Trabalho	 WO0000082711530
-Criado em	 21/12/2026 13:12:49
-Criado por	 P779479
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento no prazo indicado pelo demandante.
+Variables
 
-[CENTRAL-SID]
-ID da Ordem de Trabalho	 WO0000082711530
-Criado em	 17/12/2026 23:08:55
-Criado por	 P554276
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezados(as),
+Logs
 
-1 – Disponibilizaremos o arquivo PKCS#12 através de compartilhamento de arquivo no OneDrive.
+Tests
+Agent job
+Started: 03/12/2026, 13:30:57
+Pool:
+Release-Linux
+·
+Agent: cadsvaprlx068.intra.caixa.gov.br
 
-2 - Para solicitar o arquivo PKCS#12 e a inserção da senha do certificado no momento da instalação no ambiente o técnico deverá ingressar em um dos canais na equipe criada no Teams para essa finalidade. As orientações de como acessar a equipe e o link para os canais estão disponíveis através do link https://caixa.sharepoint.com/:w:/r/teams/O365GRP-CESET-Inserodesenhas/Documentos%20Compartilhados/General/Instru%C3%A7%C3%B5es%20da%20Equipe.docx?d=w427f7e74198a45bb91f6335e8595bde2&csf=1&web=1&e=0iQbhI
+7s
 
-03 – Caso seja necessário extrair do arquivo PKCS#12 os arquivos .crt e .key, executar os comandos abaixo:
+Initialize job
+·
+succeeded
+<1s
 
-openssl pkcs12 -in INFILE.p12 -out OUTFILE.key -nodes -nocerts
-openssl pkcs12 -in INFILE.p12 -out OUTFILE.crt -nokeys
+Pre-job: Download secure file
+·
+succeeded
+<1s
 
-Obs.: será solicitada a senha do arquivo PKCS#12.
+Download Artifacts
+·
+succeeded
+1 warning
+<1s
 
-Duvidas: https://www.ssl.com/pt/como/chave-privada-de-certificados-de-exporta%C3%A7%C3%A3o-do-arquivo-pkcs12-com-openssl/
+Exportando as variáveis do arquivo Trust Store
+·
+succeeded
+<1s
 
-4 - Informamos que a cadeia de certificados NPRD (ACInternaIcptestes) está disponível em http://icptestes.caixa/ .
+Recuperando nome do repositório
+·
+succeeded
+1s
 
- 
-Atenciosamente,
-CAIXA/CEPRO/CN de Segurança Cibernética
-ID da Ordem de Trabalho	 WO0000082711530
-Criado em	 17/12/2026 23:08:36
-Criado por	 Remedy Application Service
-Origem de Comunicação	 E-mail
-Exibir Acesso	 Interno
-Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
-Impresso por P585600 em Terça-feira, 22/12/2026 13:48:14
+Convertendo Minúsculo e Definindo nome do Projeto/Repositório
+·
+succeeded
+<1s
+
+Git clone https://devops.caixa/projetos/Infraestrutura/_git/esteira-logs
+·
+succeeded
+<1s
+
+Cria Streams Graylog
+·
+succeeded
+2s
+
+Recupera VEC
+·
+succeeded
+<1s
+
+VEC - Aferição
+·
+succeeded
+<1s
+
+Login OpenShift
+·
+1 error
+
+<1s
+Bash exited with code '1'.
+
+Exportando Variáveis de Ambiente "_ENV."
+·
+skipped
+
+
+Criando novo Projeto
+·
+skipped
+
+
+Adicionando ISTIO_INJECTION
+·
+skipped
+
+
+Criando nova APP
+·
+skipped
+
+
+Atualizando Variáveis de Ambiente
+·
+skipped
+
+
+Criando Rota Customizada
+·
+skipped
+
+
+Aplicando Service Mesh
+·
+skipped
+
+
+Exporta Variáveis de Ambiente "_SECRET."
+·
+skipped
+
+
+Alterando valores placeholder no exec_secret.sh
+·
+skipped
+
+
+Criando Secrets
+·
+skipped
+
+
+Vinculando Secrets
+·
+skipped
+
+
+Adicionando Multiplas Secrets
+·
+skipped
+
+
+Executando Tag na Imagem do ambiente de build OKD3, OKD4 e OCP
+·
+skipped
+
+
+Concedendo Acesso OKD
+·
+skipped
+
+
+Verificando IP de Saída
+·
+skipped
+
+
+Configurando IP de Saída - deployment
+·
+skipped
+
+
+Configurando IP de Saída - deploymentconfig
+·
+skipped
+
+
+Cadastrando no Portal IIF
+·
+skipped
+
+
+Verificando Status do Deployment
+·
+skipped
+
+
+Logs da Aplicação
+·
+1 error
+<1s
+Bash exited with code '1'.
+
+Resumo da Release
+·
+skipped
+
+
+Coletando dados da imagem
+·
+skipped
+
+
+Atualizando versão no PortalIF
+·
+skipped
+
+
+Realizando Logout OKD
+·
+1 error
+<1s
+Bash exited with code '1'.
+
+Finalize Job
+·
+succeeded
+<1s
+Expanded
+
+Collapsed
+
+Row 2
+
+Row 3
+
+Row 2
+
+Row 2
+
+Select a release pipeline to view its releases
+
+55 pipelines found
+
+Select a release pipeline to view its releases
+
+11 pipelines found
+
+Select a release pipeline to view its releases
+
+10 pipelines found
+
+Select a release pipeline to view its releases
+
+2 pipelines found
+
+Select a release pipeline to view its releases
+
+2 pipelines found
+
+Row 3
+
+Row 3
+
+Row 2
+
+Row 2
+
+
+
+
+eu acho que esta no okd. me ajda a perguntar.
+
+pois tem duaus release aqui
+
+
+
+SIACC-api-pix
+
+e 
+
+SIACC-api-pix-okd4
