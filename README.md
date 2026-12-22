@@ -1,9 +1,3 @@
-1. No cluster OKD4
-
-Confirme o nome e o namespace:
-
-bash
-oc get dc,deploy -A | grep -i siacc
 Com o namespace, dá para rodar direto. São só comandos de leitura, não alteram nada:
 
 bash
@@ -44,13 +38,3 @@ Só truststore	Adicionar o keystore do mTLS: Secure File, secret, volume e vari�
 Nada de MQ ou SSL	A TAG atual pode não ter o mTLS. Confirmar com o dev antes de instalar
 
 Me cole a saída dos dois blocos que eu monto os comandos finais e o ajuste na release.
-Com eles em mãos (troque dc por deploy se for Deployment):
-
-bash
-NS=<namespace>
-APP=<nome-da-app>
-
-oc get pods -n $NS | grep -i $APP
-oc set volume dc/$APP -n $NS
-oc set env dc/$APP -n $NS --list | grep -iE 'mq|key|trust|ssl|cert' | sed -E '/pass|senha|pwd|secret/I s/=.*/=***/'
-oc get secret -n $NS
