@@ -1,22 +1,64 @@
-2. Log da criação (o mais importante): nas releases SIFES-1628 a 1632, abra o Terraform apply e procure Creation complete. Nessa release, veja o que aparece depois de:
 
-http://10.122.154.12/repos/rhel7/openldap/nslcd.conf
-Tempo esgotado ou Desistindo, e mesmo assim Creation complete: a VM nasceu sem o LDAP. Causa confirmada.
-200 OK e arquivo salvo: o LDAP foi baixado, e o foco passa a ser a credencial.
-Quem pode verificar por dentro
 
-O cadastro mostra CEPTISP, que parece ser a unidade responsável. Peça a eles, ou à INFRA, para olhar pelo console do vCenter:
 
-Olá! Preciso de apoio com a VM CADDEAPLLX981 (10.116.194.209), do SIFES-internet DES, criada pela esteira. O SSH responde, mas recusa tanto o usuário da esteira quanto a minha matrícula, e por isso o deploy não avança.
 
-Conseguem verificar pelo console, por favor:
+<img width="1894" height="1036" alt="image" src="https://github.com/user-attachments/assets/5f822a99-b3f2-41ea-b676-7e4bdd65b977" />
 
-se o arquivo /etc/nslcd.conf existe e está preenchido;
-se o serviço nslcd está ativo;
-o motivo das recusas em /var/log/secure, por volta das 16:29 de hoje.
 
-A suspeita é que a configuração de LDAP não tenha sido aplicada na criação da VM. Obrigado!
 
-Se a VM estiver mesmo sem LDAP, o caminho provável é recriá-la, mas só depois que a CESTI36 indicar o repositório substituto.
+Ir para Conteúdo Principal
+SINCC
+#INTERNO.TODOS
+VMs
+Pesquisar
+Linhas
 
-Comece pelo log da criação, que você consegue ver agora, e me mande o trecho a partir do nslcd.conf.
+50
+Definições do Relatório
+
+Texto da linha contém 'CADDEAPLLX981'
+1 - 1 de 1
+VCenter
+Cluster
+VM Name
+DNS Name
+VM Host
+Serial Number
+Datacenter
+Datastores
+Resource Pool
+Folder
+Status
+IPs
+Subnets
+Tipos
+Nr. de CPUs
+Sistema Operacional
+Tamanho de Disco (GB)
+Notas
+Data da Coleta
+VCenter
+Cluster
+VM Name
+DNS Name
+VM Host
+Serial Number
+Datacenter
+Datastores
+Resource Pool
+Folder
+Status
+IPs
+Subnets
+Tipos
+Nr. de CPUs
+Sistema Operacional
+Tamanho de Disco (GB)
+Notas
+Data da Coleta
+cadsvgerap030-1.intra.caixa.gov.br	CTC_NPRDXF2488HV7_NPRD	CADDEAPLLX981	caddeapllx981.agil.nprd.caixa.gov.br	cadsvgersh600.intra.caixa.gov.br	PI00988800000236	NPRD	CTCHWNPRDC011_0009	RP_TERRAFORM_NPRD	vm	Ligado	10.116.194.209, 192.168.237.37	10.116.192.0/19, 192.168.224.0/19	Vmxnet3, Vmxnet3	2	Red Hat Enterprise Linux 7 (64-bit)	37,08	
+Provisionado via automação : Terraform/Packer - Esteiras Ageis - SIFES-INTERNET-DES - Template: eap71-jdk8-apache24-rhel79-v019 - caddeapllx981.agil.nprd.caixa.gov.br
+
+21/12/2026 23:04:57
+1 - 1 de 1
+v1.2.0 - 12/08/2024 :: v2.2.0 - 21/12/2026
