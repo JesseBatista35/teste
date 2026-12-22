@@ -1,9 +1,6 @@
-1. Adicione em Pipeline variables, com escopo EC DES:
+ip -br a show ens224
+df -hT /sigov
+grep sigov /etc/fstab
+sudo -u jboss sh -c 'touch /sigov/teste && rm /sigov/teste' && echo OK
 
-Nome	Valor
-TERRAFORM_ESX_NETWORK_BCK	tn-BACKUP|BACKUP-NPRD-ap|BACKUP-NPRD-ep
-TERRAFORM_VM_IPNETMASK_BCK	16
 
-Para copiar sem erro:
-
-tn-BACKUP|BACKUP-NPRD-ap|BACKUP-NPRD-ep
