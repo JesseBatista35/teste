@@ -1,13 +1,18 @@
+Prezado(a),
 
-[p585600@cadsvaprlx067 ~]$ ^C
-[p585600@cadsvaprlx067 ~]$ oc scale dc/sideo-backend-des5-des dc/sideo-frontend-des4-des dc/sideo-frontend-des5-des --replicas=1 -n sideo-des
-deploymentconfig.apps.openshift.io/sideo-backend-des5-des scaled
-deploymentconfig.apps.openshift.io/sideo-frontend-des4-des scaled
-deploymentconfig.apps.openshift.io/sideo-frontend-des5-des scaled
-[p585600@cadsvaprlx067 ~]$ sleep 90
-[p585600@cadsvaprlx067 ~]$ oc get pods -n sideo-des | grep -E 'des4|des5' | grep -v deploy
-sideo-backend-des4-des-8-pq6ph               1/1       Running     0          16m
-sideo-backend-des5-des-5-7mdlm               1/1       Running     0          91s
-sideo-frontend-des4-des-3-qlgz2              2/2       Running     0          91s
-sideo-frontend-des5-des-2-qrm4s              2/2       Running     0          91s
-[p585600@cadsvaprlx067 ~]$
+Verificamos que o projeto SIDEO-DES não possui cota de recursos (ResourceQuota/LimitRange) que limite memória ou quantidade de pods. Também não identificamos falta de capacidade nos nodes: no teste realizado, o pod do backend DES4 foi alocado imediatamente. Por isso, não foi necessário aumentar os recursos do projeto.
+
+A indisponibilidade dos ambientes DES4 e DES5 era causada por configuração: as variáveis secretas SECRET_DB2 e SIDEO_CLIENT_SECRET estavam sem valor nos grupos SIDEO-BACKEND-DES4 e SIDEO-BACKEND-DES5. Sem a senha, o backend não conectava ao banco de dados e o deploy não era concluído.
+
+Ações realizadas:
+- Preenchimento das variáveis nos grupos do DES4 e do DES5;
+- Execução da release do SIDEO-backend (20261222.1124-1.0.33.10-SNAPSHOT) nos stages EC DES4 e EC DES5, com sucesso;
+- Ativação dos pods de backend e frontend dos dois ambientes.
+
+Com isso, os 5 ambientes (DES, DES2, DES3, DES4 e DES5) estão em execução.
+
+Recomendamos que a equipe do SIDEO confira os valores de B3_AUTH_CLIENT_SECRET, B3_AUTH_PASSWORD e _ENV.SIDEO_API_KEY nos grupos do DES4 e do DES5, pois também podem estar vazios.
+
+Atenciosamente,
+Jessé Batista
+CTIS / CESTI / Esteiras DevOps
