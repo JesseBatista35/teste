@@ -1,69 +1,43 @@
-Seguindo indicação da resolução da REQ000147398607 , solicito aumento dos recursos disponibilizados para o project: SIDEO-DES.
-Devido ao aumento da equipe, passamos de 3 ambientes em uso para 5, necessitando aumento do número de NODES disponíveis, e aumento da alocação de memória ao projeto para 8 Gb.
+1. Ver o estado atual
 
-Caso a requisição tenha sido aberta em categoria inadequada, favor informar qual a categoria correta.
+bash
+oc get resourcequota,limitrange -n sideo-des
+oc describe resourcequota -n sideo-des
+oc get dc,deploy,pods -n sideo-des
+oc get events -n sideo-des --sort-by=.lastTimestamp | grep -i quota
 
-Caso a requisição não possua informações necessárias ao seu atendimento, favor entrar em contato com C158822 para esclarecimentos.
+Confira no describe:
 
-Desde já grato.
+Nome da quota: no SINEB era quota-resources.
+Chaves usadas: pods, limits.memory, requests.memory e limits.cpu. Altere só as que já existem.
+Used x Hard: mostra qual recurso está travando.
 
-Histórico de Informações de Trabalho da Ordem de Trabalho
-ID da Ordem de Trabalho	 WO0000082695691
-Criado em	 18/12/2026 11:31:15
-Criado por	 P564239
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Favor encaminhar para OKD.
+2. Dimensionar
 
-Atenciosamente,
-Taironne Matos
-CTIS / CESTI / Esteiras DevOps
-ID da Ordem de Trabalho	 WO0000082695691
-Criado em	 16/12/2026 21:38:29
-Criado por	 P537432
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Por favor encaminha essa demanda para os executores da mesma, equipe 36
-ID da Ordem de Trabalho	 WO0000082695691
-Criado em	 16/12/2026 20:05:30
-Criado por	 P545728
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezado(a)    
+Memória: some o limits.memory dos pods de um ambiente e multiplique por 5. Se passar de 8Gi, o valor pedido não comporta os 5 ambientes.
+Pods: 5 ambientes × pods por ambiente, com folga para o rollout, que sobe o pod novo e o -deploy antes de derrubar o antigo.
+CPU: se houver limite, precisa acompanhar. No SIDSC você usou 8Gi com 8 de CPU.
 
-Informamos que sua solicitação foi recebida em nossa fila e seguirá o fluxo de atendimento.    
+3. Aplicar
 
-Trata-se de uma atividade de complexidade baixa e será atendida o mais breve possível.    
+Guarde o backup antes:
 
-Em complemento as informações, destaca-se que:    
+bash
+oc get resourcequota quota-resources -n sideo-des -o yaml > sideo-des-quota-bkp.yaml
 
-Será necessário fazer planejamento para sua execução.    
+Exemplo com 16 pods e 8 de CPU. Ajuste os valores e as chaves conforme os passos 1 e 2:
 
-Informações futuras serão adicionadas a esta WO.    
+bash
+oc patch resourcequota quota-resources -n sideo-des --type=merge \
+  -p '{"spec":{"hard":{"pods":"16","limits.memory":"8Gi","limits.cpu":"8"}}}'
 
-Caso seja identificado que o atendimento não corresponde ao nosso escopo, a solicitação será redirecionada à equipe responsável.  
+4. Validar
 
+bash
+oc describe resourcequota quota-resources -n sideo-des
 
+Se algum deploy estava travado por cota, redispare com oc rollout latest dc/<nome> -n sideo-des. Se for Deployment, use oc rollout restart deploy/<nome>.
 
-Dúvidas, estamos à disposição.
+Vale também olhar a REQ000147398607, porque a resolução dela pode já trazer os valores recomendados. Se não trouxer, confirme com o C158822 quantos pods cada ambiente usa.
 
-
-
-Atenciosamente,  
-
-Beatriz Stella
-
-CTIS /CESTI/Nuvem Pública  
-ID da Ordem de Trabalho	 WO0000082695691
-Criado em	 16/12/2026 16:43:58
-Criado por	 P629977
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento em até 72 horas. [CENTRAL-SID]
-ID da Ordem de Trabalho	 WO0000082695691
-Criado em	 16/12/2026 16:09:54
-Criado por	 C158822
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Anexo do Registro de Solicitação.
-Impresso por P585600 em Terça-feira, 22/12/2026 12:52:28
+Me mande a saída do passo 1 que eu fecho os números com você.
