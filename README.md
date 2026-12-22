@@ -1,16 +1,69 @@
-Situação: Resolvido.
+Seguindo indicação da resolução da REQ000147398607 , solicito aumento dos recursos disponibilizados para o project: SIDEO-DES.
+Devido ao aumento da equipe, passamos de 3 ambientes em uso para 5, necessitando aumento do número de NODES disponíveis, e aumento da alocação de memória ao projeto para 8 Gb.
 
-A release SIIFX-batch-1251, stage EC DES (VMs caddeapllx1214 e caddeapllx2798), foi executada com sucesso em 22/12/2026 às 11:17. Todas as etapas concluíram sem erro, incluindo Configura Control-M (montagem dos NFS e configuração do Control-M), Arquivos de Configuração e Deploy Pacote.
+Caso a requisição tenha sido aberta em categoria inadequada, favor informar qual a categoria correta.
 
-Causa raiz:
-O cluster Isilon nfsctcnprd.ctc.caixa (zona CADSVISISD4) perdeu a integração com o domínio corp.caixa.gov.br. Com isso, a API do Isilon passou a recusar a conta de serviço da esteira (s736651) com 401 – "Username or password is incorrect", e a esteira-jboss-vm-v2 não conseguia consultar os exports para montar os NFS. A falha ocorria desde 18/12. A conta e a credencial estavam corretas no AD e na esteira.
+Caso a requisição não possua informações necessárias ao seu atendimento, favor entrar em contato com C158822 para esclarecimentos.
 
-Solução:
-O time de Storage (Júlio Cezar Peres Teixeira) fez a reinserção do Isilon no domínio. Depois disso, a release foi reexecutada e os NFS abaixo foram montados normalmente:
+Desde já grato.
 
-/ifs/CADSVISISD4/SERVIDORES/CEPTIBR/SIIFX-BATCH → /SIIFX
-/ifs/CADSVISISD4/SERVIDORES/CEPTISP/SIISF → /SIIFX_SIISF
-/ifs/CADSVISISD4/SERVIDORES/CEPTIRJ/NPRD/B2B/SIIFX → /SIIFX_B2B
-/ifs/CADSVISISD4/SERVIDORES/CETAD/SIGMS_ESTEIRA → /SIIFX_SIGMS
+Histórico de Informações de Trabalho da Ordem de Trabalho
+ID da Ordem de Trabalho	 WO0000082695691
+Criado em	 18/12/2026 11:31:15
+Criado por	 P564239
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Favor encaminhar para OKD.
 
-Observação: a correção foi no cluster Isilon. Ela também normaliza outras aplicações da esteira que montam NFS Isilon e estavam afetadas desde 18/12.
+Atenciosamente,
+Taironne Matos
+CTIS / CESTI / Esteiras DevOps
+ID da Ordem de Trabalho	 WO0000082695691
+Criado em	 16/12/2026 21:38:29
+Criado por	 P537432
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Por favor encaminha essa demanda para os executores da mesma, equipe 36
+ID da Ordem de Trabalho	 WO0000082695691
+Criado em	 16/12/2026 20:05:30
+Criado por	 P545728
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Prezado(a)    
+
+Informamos que sua solicitação foi recebida em nossa fila e seguirá o fluxo de atendimento.    
+
+Trata-se de uma atividade de complexidade baixa e será atendida o mais breve possível.    
+
+Em complemento as informações, destaca-se que:    
+
+Será necessário fazer planejamento para sua execução.    
+
+Informações futuras serão adicionadas a esta WO.    
+
+Caso seja identificado que o atendimento não corresponde ao nosso escopo, a solicitação será redirecionada à equipe responsável.  
+
+
+
+Dúvidas, estamos à disposição.
+
+
+
+Atenciosamente,  
+
+Beatriz Stella
+
+CTIS /CESTI/Nuvem Pública  
+ID da Ordem de Trabalho	 WO0000082695691
+Criado em	 16/12/2026 16:43:58
+Criado por	 P629977
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento em até 72 horas. [CENTRAL-SID]
+ID da Ordem de Trabalho	 WO0000082695691
+Criado em	 16/12/2026 16:09:54
+Criado por	 C158822
+Origem de Comunicação	 
+Exibir Acesso	 Público
+Notas	 Anexo do Registro de Solicitação.
+Impresso por P585600 em Terça-feira, 22/12/2026 12:52:28
