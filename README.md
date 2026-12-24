@@ -1,237 +1,516 @@
-Solicitação de Armazenamento
-----------------------------------------------------
-Solicitante: c069605
-Centro de Custo: 5088
-Caixa postal do solicitante: cesoa290@caixa.gov.br
-Opção NAS: Sistema
-Nome Sistema: sipdm
-Ambiente: DES
-VM da Esteira
-Plataforma Armazenamento: OPEN
-Tipo de Disco: NAS
-Compartilhamento NOVO
-Volumetria: 50GB
-Custo Mensal: R$ 9,23
-Custo Anual: R$ 110,67
-----------------------------------------------------
-Ponto de Montagem: /sipdm
-Tipo de Compartilhamento: NFS
-Vai se Comunicar com Mainframe: SIM
-Transformação de Caracteres? (EBC/DIC para ASCII): SIM
-Versão do NFS: 3
----------------------------------
-PARTIÇÕES MAINFRAME
----------------------------------
-Partição: DFD1 - Interface: OSA-A
-IP1: 10.188.5.242
-Partição: DFD1 - Interface: VIPA
-IP1: 10.188.5.241
-Partição: DFD1 - Interface: OSA-B
-IP1: 10.188.5.243
-Partição: DFH1 - Interface: OSA-A
-IP1: 10.188.5.248
-Partição: DFD2 - Interface: OSA-A
-IP1: 10.188.5.245
-Partição: DFD2 - Interface: OSA-B
-IP1: 10.188.5.246
-Partição: DFD2 - Interface: VIPA
-IP1: 10.188.5.244
-Partição: DFH1 - Interface: OSA-B
-IP1: 10.188.5.249
-Partição: DFH1 - Interface: VIPA
-IP1: 10.188.5.247
-Partição: DFH3 - Interface: OSA-A
-IP1: 10.188.5.251
-Partição: DFH3 - Interface: VIPA
-IP1: 10.188.5.250
-Partição: DFH3 - Interface: OSA-B
-IP1: 10.188.5.252
-Partição: RJD1 - Interface: OSA-A
-IP1: 10.188.5.221
-Partição: RJD1 - Interface: OSA-B
-IP1: 10.188.5.222
-Partição: RJD1 - Interface: VIPA
-IP1: 10.188.5.220
-Partição: RJD2 - Interface: OSA-A
-IP1: 10.188.5.218
-Partição: RJD2 - Interface: OSA-B
-IP1: 10.188.5.219
-Partição: RJD2 - Interface: VIPA
-IP1: 10.188.5.217
-Partição: RJH1 - Interface: OSA-A
-IP1: 10.188.5.224
-Partição: RJH1 - Interface: OSA-B
-IP1: 10.188.5.225
-Partição: RJH1 - Interface: VIPA
-IP1: 10.188.5.223
-Partição: RJH2 - Interface: OSA-A
-IP1: 10.188.5.227
-Partição: RJH2 - Interface: OSA-B
-IP1: 10.188.5.228
-Partição: RJH2 - Interface: VIPA
-IP1: 10.188.5.226
-Partição: SPD1 - Interface: OSA-A
-IP1: 10.188.5.230
-Partição: SPD1 - Interface: OSA-B
-IP1: 10.188.5.231
-Partição: SPD1 - Interface: VIPA
-IP1: 10.188.5.229
-Partição: SPD2 - Interface: OSA-A
-IP1: 10.188.5.233
-Partição: SPD2 - Interface: OSA-B
-IP1: 10.188.5.234
-Partição: SPD2 - Interface: VIPA
-IP1: 10.188.5.232
-Partição: SPH1 - Interface: OSA-A
-IP1: 10.188.5.236
-Partição: SPH1 - Interface: OSA-B
-IP1: 10.188.5.237
-Partição: SPH1 - Interface: VIPA
-IP1: 10.188.5.235
-Partição: SPH2 - Interface: OSA-A
-IP1: 10.188.5.239
-Partição: SPH2 - Interface: OSA-B
-IP1: 10.188.5.240
-Partição: SPH2 - Interface: VIPA
-IP1: 10.188.5.238
-
----------------------------------
-HOSTS ESTEIRA
----------------------------------
-Módulo: sipdm-batch-vm
-Ip Real: 10.116.198.220
-Ip de Backup: 192.168.224.155, 10.188.254.127
-Hostname: caddeapllx1958.agil.nprd.caixa.gov.br
-
-Módulo: sipdm-batch-vm - vm - des
-Ip Real: 10.116.198.220
-Ip Backup: 10.188.254.127
-Hostname: caddeapllx1958.agil.nprd.caixa.gov.br
-
-----------------------------------------------------
+Skip to main content
+Azure DevOps
+projetos
+/
+Caixa
+/
+Pipelines
+Search
 
 
+Caixa
 
+Overview
 
-Histórico de Informações de Trabalho da Ordem de Trabalho
-ID da Ordem de Trabalho	 WO0000082739743
-Criado em	 22/12/2026 17:29:02
-Criado por	 P768728
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezados,
- 
-Informamos que, em decorrência da crise de segurança iniciada algumas semanas, diversas medidas emergenciais precisaram ser adotadas, incluindo bloqueios preventivos de máquinas, participação em salas de crise e execução de migrações emergenciais dos sistemas impactados.
- 
-Como consequência, houve um aumento significativo na demanda de WOs direcionadas à equipe, além da mobilização contínua dos analistas em múltiplas frentes críticas para mitigação dos impactos e restabelecimento dos ambientes afetados.
- 
-Esse cenário tem impactado diretamente nossa capacidade de atendimento das demandas regulares dentro do SLA de 24 horas.
- 
-Dessa forma, até que a situação seja normalizada, solicitamos a compreensão de todos em relação a eventuais atrasos nos atendimentos e entregas.
- 
-Ressaltamos que a equipe permanece empenhada em tratar as demandas com a maior brevidade possível, conciliando as atividades operacionais regulares com as ações emergenciais em andamento.
- 
-Desde já, agradecemos a compreensão e o apoio de todos.
- 
-Atenciosamente,
- 
-Patricia Vourakis
-Preposta Sênior
-Esteira DevOps NPRD
-ID da Ordem de Trabalho	 WO0000082739743
-Criado em	 21/12/2026 23:43:50
-Criado por	 P558217
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezado(a),
+Boards
 
- 
+Repos
 
-Informamos que sua solicitação foi recebida.
+Pipelines
+Pipelines
+Environments
+Releases
+Library
+Task groups
+Deployment groups
+Portal Infra
 
- 
+Test Plans
 
-Conforme definição da Coordenação NPRD (CESTI36) e em conformidade com o fluxo de atendimento estabelecido para a Esteira DevOps NPRD, os atendimentos realizados por esta equipe seguem SLAs específicos, distintos dos praticados pelas demais macrocélulas.  
+Artifacts
+Project settings
+All pipelines
+
+sipdm
+
+SIPDM-batch
+Predefined variables
+Usuario-Azure-DevOps (12)
+Scopes: Release
+SonarQube Variables (1)
+Variáveis com dados do SonarQube
+Scopes: Release
+MONITORACAO_LOGS (4)
+REQ000143540550 - Conforme autorizado na req por FLAVIO ALMEIDA GAGLIARDI, removido as variáveis JAVA_OPTS_MONITORING e URL_APM_SERVER, por entrar em conflitos com releases que utilizam o Application Insights
+Scopes: Release
+TERRAFORM-ESTEIRA-COMMON (11)
+WO0000079295714 - add variável INFRAFACIL
+Scopes: Release
+ANSIBLE_JBOSS_VM_VERSION_3 (11)
+WO0000072264656 - Config Portal Infrafácil NO_PROXY cadsvgerap027-1.intra.caixa.gov.br, 10.122.144.168
+Scopes: Release
+Compartilhamentos (4)
+Scopes: Release
+TERRAFORM-ESTEIRA-NPRD (15)
+Variáveis do terraform para automação de ambientes
+Scopes: Release
+sample-java-des (18)
+WO0000081293906 - SISME
+Scopes: EC DES,EC TQS
+APPLICATIONINSIGHTS_CONNECTION_STRING
+InstrumentationKey=f6b9b060-c8fc-4702-a924-a3632ca25bb1;IngestionEndpoint=https://brazilsouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsouth.livediagnostics.monitor.azure.com/
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+INFO
+APPLICATIONINSIGHTS_ROLE_NAME
+SITES-DES
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS_LEVEL
+INFO
+JVM_HEAP_MAX
+4096m
+JVM_HEAP_MIN
+4096m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+512M
+PASSWORD_TRUSTSTORE
+changeit
+PATH_DESTINO
+/sample
+PATH_NFS
+/ifs/CADSVISISD4/SERVIDORES/CESTI/SAMPLE_DES
+SERVER_NFS
+nfsctcnprd.ctc.caixa
+SIZE_VOLUME
+50Gi
+SSO_URL_INTERNET
+https://login.des.caixa.gov.br
+SSO_URL_INTRANET
+https://login.des.caixa
+TESTE_TRUST
+caixa-truststore-acteste-nprd.jks
+VERSAO
+$(Build.BuildNumber)
+SIPDM-BATCH-DES (47)
+INCLUINDO AS VARIAVEIS NFS_DIRETORIO e NFS_DIRETORIO_B2B
+Scopes: EC DES
+AGCMNDATA
+7006
+API_KEY
+l77eb59735a0c1499fb249d918b8587d86
+APPLICATIONINSIGHTS_CONNECTION_STRING
+"InstrumentationKey=99ee6c02-0bc8-4c2e-8109-b744a54e07ae;IngestionEndpoint=https://brazilsouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsouth.livediagnostics.monitor.azure.com/"
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+DEBUG
+APPLICATIONINSIGHTS_PROXY
+http://proxydes.caixa:80
+APPLICATIONINSIGHTS_ROLE_NAME
+SIPDM-batch-des
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS
+DEBUG
+ATCMNDATA
+7005
+CAMINHO_LOG
+log
+CHUNK_QUANT_ITENS_POR_PROCESSO
+10000
+CLIENT_ID
+cli-ser-pdm
+CLIENT_SECRET
+40bf7bd7-c45e-4312-9838-fde68a9a412e
+CTMPERMHOSTS
+10.116.99.99
+CTMSHOST
+10.116.99.99
+DB_INSERT_SIZE
+1000
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-acteste-nprd.jks -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS -Xms1024m -Xmx4096m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+LOG4J_APPENDER_CHAINSAW_APPEND
+false
+LOG4J_APPENDER_CHAINSAW_MAXBACKUPINDEX
+2
+LOG4J_APPENDER_CHAINSAW_MAXFILESIZE
+100MB
+LOG4J_APPENDER_CHAINSAW_THRESHOLD
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_BATCH_SAMPLE
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_JDBC
+info
+LOG_LEVEL
+DEBUG
+NFS_DIRETORIO
+/sistemas/sipdm
+NFS_DIRETORIO_B2B
+/NFS/PARCEIROS/SIPDM
+NFS_ENDPOINT_ISILON
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM
+NFS_ENDPOINT_ISILON_2
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM_TQS_FGW
+NFS_MOUNT_POINT_ISILON
+/sistemas/sipdm
+NFS_MOUNT_POINT_ISILON_2
+/NFS/PARCEIROS/SIPDM
+NSGD_ENDPOINT
+https://api.des.caixa:8443/conta-deposito/bloqueios
+SIPDM_MAIL_ENABLED
+true
+SIPDM_MAIL_FROM
+SIPDM_MAIL_HOST
+smtptest.correiolivre.caixa
+SIPDM_MAIL_PASSWORD
+SIPDM_MAIL_PORT
+25
+SIPDM_MAIL_TO
+SIPDM_MAIL_USERNAME
+SIZE_VOLUME
+2GB
+SPRING_BATCH_JDBC_TABLE_PREFIX
+pdm_bch_
+SPRING_DATASOURCE_PASSWORD
+${SQLSERVER_PASSWORD}
+SPRING_DATASOURCE_TIMEOUT
+600000
+SPRING_DATASOURCE_URL
+"jdbc:sqlserver://10.116.100.127:1433;databaseName=PDMDB001;encrypt=false;"
+SPRING_DATASOURCE_USERNAME
+spdmds01
+SPRING_METRICS_EXPORT_ENABLED
+true
+SQLSERVER_PASSWORD
+********
+URL_ACCESS_TOKEN
+https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token
+SIPDM-BATCH-TQS (41)
+INCLUINDO AS VARIAVEIS NFS_DIRETORIO e NFS_DIRETORIO_B2B
+Scopes: EC TQS
+AGCMNDATA
+7006
+API_KEY
+l77eb59735a0c1499fb249d918b8587d86
+APPLICATIONINSIGHTS_CONNECTION_STRING
+"InstrumentationKey=99ee6c02-0bc8-4c2e-8109-b744a54e07ae;IngestionEndpoint=https://brazilsouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsouth.livediagnostics.monitor.azure.com/"
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+DEBUG
+APPLICATIONINSIGHTS_PROXY
+http://proxydes.caixa:80
+APPLICATIONINSIGHTS_ROLE_NAME
+SIPDM-batch-tqs
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS
+DEBUG
+ATCMNDATA
+7005
+CAMINHO_LOG
+********
+CHUNK_QUANT_ITENS_POR_PROCESSO
+10000
+CLIENT_ID
+cli-ser-pdm
+CLIENT_SECRET
+40bf7bd7-c45e-4312-9838-fde68a9a412e
+CTMPERMHOSTS
+10.116.20.194
+CTMSHOST
+10.116.20.194
+DB_INSERT_SIZE
+1000
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-acteste-nprd.jks -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS -Xms1024m -Xmx4096m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+LOG4J_APPENDER_CHAINSAW_APPEND
+false
+LOG4J_APPENDER_CHAINSAW_MAXBACKUPINDEX
+2
+LOG4J_APPENDER_CHAINSAW_MAXFILESIZE
+100MB
+LOG4J_APPENDER_CHAINSAW_THRESHOLD
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_BATCH_SAMPLE
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_JDBC
+info
+LOG_LEVEL
+DEBUG
+NFS_DIRETORIO
+/sistemas/sipdm
+NFS_DIRETORIO_B2B
+/NFS/PARCEIROS/SIPDM
+NFS_ENDPOINT_ISILON
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM_TQS_BACKEND
+NFS_ENDPOINT_ISILON_2
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM_TQS_FGW
+NFS_MOUNT_POINT_ISILON
+/sistemas/sipdm
+NFS_MOUNT_POINT_ISILON_2
+/NFS/PARCEIROS/SIPDM
+NSGD_ENDPOINT
+https://api.des.caixa:8443/conta-deposito/bloqueios
+SIPDM_APIKEY
+********
+SIZE_VOLUME
+2GB
+SPRING_BATCH_JDBC_TABLE_PREFIX
+pdm_bch_
+SPRING_DATASOURCE_PASSWORD
+${SQLSERVER_PASSWORD}
+SPRING_DATASOURCE_TIMEOUT
+600000
+SPRING_DATASOURCE_URL
+"jdbc:sqlserver://10.116.29.228:1433;databaseName=PDMDB001;encrypt=false;"
+SPRING_DATASOURCE_USERNAME
+SPDMTB001
+SPRING_METRICS_EXPORT_ENABLED
+true
+SQLSERVER_PASSWORD
+********
+URL_ACCESS_TOKEN
+https://login.des.caixa/auth/realms/intranet/protocol/openid-connect/token
+sample-java-hmp (13)
+WO0000081430821
+Scopes: EC HMP
+JVM_HEAP_MAX
+4096m
+JVM_HEAP_MIN
+4096m
+JVM_METASPACE_MAX
+512m
+JVM_METASPACE_MIN
+512M
+PASSWORD_TRUSTSTORE
+changeit
+PATH_DESTINO
+/sample
+PATH_NFS
+/ifs/CADSVISISD4/SERVIDORES/CESTI/SAMPLE_HMP
+SERVER_NFS
+nfsctcnprd.ctc.caixa
+SIZE_VOLUME
+50Gi
+SSO_URL_INTERNET
+https://login.des.caixa.gov.br
+SSO_URL_INTRANET
+https://login.des.caixa
+TESTE_TRUST
+caixa-truststore-acteste-nprd.jks
+VERSAO
+$(Build.BuildNumber)
+SIPDM-BATCH-HMP (38)
+Sistema Pé de Meia CRQ000001059368
+Scopes: EC HMP
+AGCMNDATA
+7006
+APPLICATIONINSIGHTS_CONNECTION_STRING
+"InstrumentationKey=99ee6c02-0bc8-4c2e-8109-b744a54e07ae;IngestionEndpoint=https://brazilsouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://brazilsouth.livediagnostics.monitor.azure.com/"
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+DEBUG
+APPLICATIONINSIGHTS_PROXY
+http://proxydes.caixa:80
+APPLICATIONINSIGHTS_ROLE_NAME
+SIPDM-batch-hmp
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS
+DEBUG
+ATCMNDATA
+7005
+CAMINHO_LOG
+log
+CHUNK_QUANT_ITENS_POR_PROCESSO
+10000
+CLIENT_SECRET
+preencher
+CTMPERMHOSTS
+10.116.114.20:7005
+CTMSHOST
+10.116.114.20:7005
+DB_INSERT_SIZE
+1000
+DIR_NFS_PROCESSADOS_CADASTRADO_SIDEO
+/SIDEO/CADASTRO/PROCESSADOS/
+DIR_NFS_RETORNO_CADASTRO_SIDEO
+/SIDEO/CADASTRO/SAIDA/
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-acteste-nprd.jks -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS -Xms1024m -Xmx4096m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+LOG4J_APPENDER_CHAINSAW_APPEND
+false
+LOG4J_APPENDER_CHAINSAW_MAXBACKUPINDEX
+2
+LOG4J_APPENDER_CHAINSAW_MAXFILESIZE
+100MB
+LOG4J_APPENDER_CHAINSAW_THRESHOLD
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_BATCH_SAMPLE
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_JDBC
+info
+LOG_LEVEL
+DEBUG
+NFS_ENDPOINT_ISILON
+nfsctcnprd.ctc.caixa:/ifs/CADSVISISD4/SERVIDORES/CETAD/SIPDM
+NFS_MOUNT_POINT_ISILON
+/sistemas/projeto/sipdm
+SIISO_ENDPOINT
+https://api.des.caixa:8443/cadastro-receita/v4/pessoas-fisicas/
+SIPDM_APIKEY
+preencher
+SIPDM_CLIENT_ID
+cli-ser-pdm
+SIZE_VOLUME
+2GB
+SPRING_BATCH_JDBC_TABLE_PREFIX
+pdm_bch_
+SPRING_DATASOURCE_PASSWORD
+${SQLSERVER_PASSWORD}
+SPRING_DATASOURCE_TIMEOUT
+600000
+SPRING_DATASOURCE_URL
+"jdbc:sqlserver://10.116.124.91:1433;databaseName=PDMDB001;encrypt=false;"
+SPRING_DATASOURCE_USERNAME
+SPDMHS001
+SPRING_METRICS_EXPORT_ENABLED
+true
+SQLSERVER_PASSWORD
+preencher
+URL_ACCESS_TOKEN
+https://login.hmp.corp.caixa.gov.br/auth/realms/internet/protocol/openid-connect/token
+SIPDM-BATCH-PRD (40)
+Sistema Pé de Meia CRQ000001063125
+Scopes: EC PRD CTC,EC PRD DTC
+AGCMNDATA
+7006
+API_KEY
+********
+APPLICATIONINSIGHTS_CONNECTION_STRING
+"InstrumentationKey=5723f9f4-22f2-4876-aa52-4ee1df5b0137;IngestionEndpoint=https://southcentralus-3.in.applicationinsights.azure.com/"
+APPLICATIONINSIGHTS_INSTRUMENTATION_LOGGING_LEVEL
+INFO
+APPLICATIONINSIGHTS_PROXY
+http://proxyprd.caixa:80
+APPLICATIONINSIGHTS_ROLE_NAME
+SIPDM-batch-prd
+APPLICATIONINSIGHTS_SAMPLING_PERCENTAGE
+100
+APPLICATIONINSIGHTS_SELF_DIAGNOSTICS
+INFO
+ATCMNDATA
+7005
+CAMINHO_LOG
+log
+CHUNK_QUANT_ITENS_POR_PROCESSO
+10000
+CLIENT_ID
+cli-ser-pdm
+CLIENT_SECRET
+********
+CTMPERMHOSTS
+10.122.150.95, 10.122.150.96
+CTMSHOST
+10.122.150.95
+DB_INSERT_SIZE
+1000
+JAVA_OPTIONS_APPEND
+-Djavax.net.ssl.trustStore=/opt/batch/securefiles/caixa-truststore-sipdm-prd.jks -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS -Xms1024m -Xmx4096m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+LOG4J_APPENDER_CHAINSAW_APPEND
+false
+LOG4J_APPENDER_CHAINSAW_MAXBACKUPINDEX
+2
+LOG4J_APPENDER_CHAINSAW_MAXFILESIZE
+100MB
+LOG4J_APPENDER_CHAINSAW_THRESHOLD
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_BATCH_SAMPLE
+debug
+LOG4J_LOGGER_ORG_SPRINGFRAMEWORK_JDBC
+info
+LOG_LEVEL
+INFO
+NFS_DIRETORIO
+/sipdm
+NFS_DIRETORIO_B2B
+/NFS/PARCEIROS/SIPDM
+NFS_ENDPOINT_ISILON
+2nfs20.ctc.caixa:/ifs/CADSVISISD2/SERVIDORES/CETAD/SIPDM
+NFS_ENDPOINT_VM
+h6005v020.ad.caixa:/SIPDM_FGW_PRD
+NFS_MOUNT_POINT_ISILON
+/sipdm
+NFS_MOUNT_POINT_VM
+/NFS/PARCEIROS/SIPDM
+NSGD_ENDPOINT
+https://api.caixa:8443/conta-deposito/bloqueios
+SIZE_VOLUME
+200GB
+SPRING_BATCH_JDBC_TABLE_PREFIX
+pdm_bch_
+SPRING_DATASOURCE_PASSWORD
+${SQLSERVER_PASSWORD}
+SPRING_DATASOURCE_TIMEOUT
+600000
+SPRING_DATASOURCE_URL
+"jdbc:sqlserver://10.120.85.188:1433;databaseName=PDMDB001;encrypt=true;trustServerCertificate=true"
+SPRING_DATASOURCE_USERNAME
+SPDMPR02
+SPRING_METRICS_EXPORT_ENABLED
+true
+SQLSERVER_PASSWORD
+********
+URL_ACCESS_TOKEN
+https://login.prd.caixa/auth/realms/intranet/protocol/openid-connect/token
+TERRAFORM-ESTEIRA-PRD-CTC-NPCN (15)
+Variáveis do terraform para automação de ambientes TERRAFORM_VSPHERE_POOL - RP_ESTEIRAS_AGEIS_NPCN_CTC_V7 13/03/2025
 
- 
+Scopes: EC PRD CTC
+TERRAFORM_CLUSTER
+CTC_PRDXF2488HV7_NPCN
+TERRAFORM_DATACENTER
+DC_NPCN_CTC
+TERRAFORM_DATASTORE
+CTCHW3005_00034
+TERRAFORM_ESX_NETWORK
+tn-NPCN-CTC|APLICACAO|VL1187-ep
+TERRAFORM_ESX_NETWORK_BCK
+tn-BACKUP|BACKUP-CTC-ap|VL0020-ep
+TERRAFORM_ESX_NETWORK_BCK_1
+tn-BACKUP|BACKUP-PROD-ap|BACKUP-PROD-ep
+TERRAFORM_ESX_VCENTER_SERVER
+cadsvgerap027-1.intra.caixa.gov.br
+TERRAFORM_NET_ADAPTER_TYPE
+vmxnet3
+TERRAFORM_VM_DNS
+["10.121.128.203", "10.121.128.204"]
+TERRAFORM_VM_DOMAIN
+agil.caixa.gov.br
+TERRAFORM_VM_IPNETMASK
+19
+TERRAFORM_VM_IPNETMASK_BCK
+20
+TERRAFORM_VM_IPNETMASK_BCK_1
+14
+TERRAFORM_VSPHERE_FOLDER
+/vm
+TERRAFORM_VSPHERE_POOL
+/Resources/RP_ESTEIRAS_AGEIS_NPCN_CTC_V7
+sample-java-prd (10)
+Scopes: EC PRD CTC,EC PRD DTC
+TERRAFORM-ESTEIRA-PRD-DTC-PCN (13)
+Variáveis do terraform para automação de ambientes
+Scopes: EC PRD DTC
+|Manage variable groups
+Expanded
 
-Dessa forma, o SLA desta solicitação foi ajustado para até 24 horas úteis, prazo aplicável à sua classificação.
+Collapsed
 
- 
+6 results found
 
-Nesse período, a demanda será analisada para validação do escopo de atuação da equipe e definição do tratamento adequado.
+4 pipelines found
 
- 
+Row 4
 
-Caso seja identificado que a solicitação não pertence ao escopo de atendimento da Esteira DevOps NPRD, a demanda será direcionada à equipe responsável, observando os fluxos e processos vigentes.
+Showing filters 1 through 2
 
- 
-
-Novas informações e atualizações serão registradas diretamente nesta WO.
-
- 
-
-Atenciosamente,
-
- 
-
-Esteira DevOps NPRD
-ID da Ordem de Trabalho	 WO0000082739743
-Criado em	 21/12/2026 21:39:47
-Criado por	 P694128
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 À esteiras, segue para verificação conforme nota anterior
-ID da Ordem de Trabalho	 WO0000082739743
-Criado em	 21/12/2026 18:32:03
-Criado por	 P765995
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezados, foi criado o NFS /fs_sipdm_des, quota de 50 GBs, evidência em anexo,  os seguintes IPs foram adiconado:
-
-10.188.5.242,10.188.5.241,10.188.5.243,10.188.5.248,10.188.5.245,10.188.5.246,10.188.5.244,10.188.5.249,10.188.5.247,10.188.5.251,10.188.5.250,10.188.5.252,10.188.5.221,10.188.5.222,10.188.5.220,10.188.5.218,10.188.5.219,10.188.5.217,10.188.5.224,10.188.5.225,10.188.5.223,10.188.5.227,10.188.5.228,10.188.5.226,10.188.5.230,10.188.5.231,10.188.5.229,10.188.5.233,10.188.5.234,10.188.5.232,10.188.5.236,10.188.5.237,10.188.5.235,10.188.5.239,10.188.5.240,10.188.5.238,10.188.254.127
-
-
-
-nprdnfs01.ad.caixa - 10.184.0.0/14
-ID da Ordem de Trabalho	 WO0000082739743
-Criado em	 21/12/2026 16:18:13
-Criado por	 P694128
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Prezado(a)
-
- 
-
-Acusamos o recebimento desta WO.
-
-- Informamos que sua solicitação entrou em fila de atendimento.
-
-- Informações futuras serão adicionadas a esta WO.
-
- 
-
- 
-
-Att,
-
-CESTI53
-
-Nivisson Oliveira
-
- 
-ID da Ordem de Trabalho	 WO0000082739743
-Criado em	 21/12/2026 16:07:34
-Criado por	 P674318
-Origem de Comunicação	 
-Exibir Acesso	 Público
-Notas	 Demanda inicial sem viés de falha, erro, degradação ou esgotamento de infraestrutura, serviço, máquina, armazenamento, rotina ou situação que não esteja na iminência de tornar-se incidente. Previsto atendimento em até 72 horas. [CENTRAL-SID]
-
-  Demanda ordinária com prazo de atendimento em até 72 horas.[CENTRAL-SID]
-ID da Ordem de Trabalho	 WO0000082739743
-Criado em	 21/12/2026 15:44:21
-Criado por	 Remedy Application Service
-Origem de Comunicação	 E-mail
-Exibir Acesso	 Interno
-Notas	 Este ticket foi criado a partir do sistema de solicitação de serviço.
-Impresso por P585600 em Quinta-feira, 24/12/2026 12:49:42
